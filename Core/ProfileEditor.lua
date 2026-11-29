@@ -828,7 +828,7 @@ local exportHint = exportPopup:CreateFontString(nil, "OVERLAY", "GameFontHighlig
 exportHint:SetPoint("TOP", exportSubtitle, "BOTTOM", 0, -8)
 exportHint:SetWidth(380)
 exportHint:SetJustifyH("CENTER")
-exportHint:SetText("Already selected -- press Ctrl+C to copy. The button switches the format.")
+exportHint:SetText("Already selected -- press Ctrl+C to copy.")
 exportHint:SetTextColor(unpack(PARCHMENT))
 
 local exportBoxPanel, exportEditBox = CreateScrollingTextPanel(exportPopup, 388, 190)
@@ -846,30 +846,9 @@ exportEditBox:SetScript("OnTextChanged", function(self, userInput)
     end
 end)
 
--- sixtyupgrades is the default: it is what other tools read. The EverGear
--- format keeps every weight (resistances, ranged DPS, ...) for sharing between
--- EverGear users.
-local exportFormat = "sixtyupgrades"
-local exportClassToken, exportSpecName, exportProfileName, exportWeights
-local exportFormatButton = CreateFrame("Button", nil, exportPopup, "UIPanelButtonTemplate")
-exportFormatButton:SetSize(150, 22)
-exportFormatButton:SetPoint("BOTTOMLEFT", 24, 14)
-
-local function RefreshExportText()
-    currentExportText = EverGear:SerializeProfileAs(exportFormat, exportClassToken, exportSpecName, exportProfileName, exportWeights)
-    exportEditBox:SetText(currentExportText)
-    exportFormatButton:SetText(exportFormat == "sixtyupgrades" and "Format: sixtyupgrades" or "Format: EverGear")
-    exportEditBox:SetFocus()
-    exportEditBox:HighlightText()
-end
-exportFormatButton:SetScript("OnClick", function()
-    exportFormat = (exportFormat == "sixtyupgrades") and "evergear" or "sixtyupgrades"
-    RefreshExportText()
-end)
-
 local exportDoneButton = CreateFrame("Button", nil, exportPopup, "UIPanelButtonTemplate")
 exportDoneButton:SetSize(100, 22)
-exportDoneButton:SetPoint("BOTTOMRIGHT", -24, 14)
+exportDoneButton:SetPoint("BOTTOM", 0, 14)
 exportDoneButton:SetText("Done")
 exportDoneButton:SetScript("OnClick", function() exportPopup:Hide() end)
 
@@ -880,10 +859,12 @@ function EverGear:ShowExportProfilePopup(classToken, specName, profileId, weight
         if p.id == profileId then profileName = p.name end
     end
     exportSubtitle:SetText(HumanizeClassToken(classToken) .. " - " .. specName .. " - " .. profileName)
-    exportClassToken, exportSpecName, exportProfileName, exportWeights = classToken, specName, profileName, weights
+    currentExportText = self:SerializeProfileAs("sixtyupgrades", classToken, specName, profileName, weights)
+    exportEditBox:SetText(currentExportText)
     CloseOtherProfilePopups(exportPopup)
     exportPopup:Show()
-    RefreshExportText()
+    exportEditBox:SetFocus()
+    exportEditBox:HighlightText()
 end
 
 -- ----- Import -----
@@ -922,7 +903,7 @@ local importHint = importPopup:CreateFontString(nil, "OVERLAY", "GameFontHighlig
 importHint:SetPoint("TOP", importSubtitle, "BOTTOM", 0, -8)
 importHint:SetWidth(380)
 importHint:SetJustifyH("CENTER")
-importHint:SetText("Paste profile JSON below (sixtyupgrades or EverGear format), then click Import.")
+importHint:SetText("Paste exported profile JSON below, then click Import.")
 importHint:SetTextColor(unpack(PARCHMENT))
 
 local importBoxPanel, importEditBox = CreateScrollingTextPanel(importPopup, 388, 160)
