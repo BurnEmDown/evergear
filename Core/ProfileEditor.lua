@@ -828,7 +828,7 @@ local exportHint = exportPopup:CreateFontString(nil, "OVERLAY", "GameFontHighlig
 exportHint:SetPoint("TOP", exportSubtitle, "BOTTOM", 0, -8)
 exportHint:SetWidth(380)
 exportHint:SetJustifyH("CENTER")
-exportHint:SetText("Already selected -- press Ctrl+C to copy, then paste it into a file of your own.")
+exportHint:SetText("Already selected -- press Ctrl+C to copy. The button switches the format.")
 exportHint:SetTextColor(unpack(PARCHMENT))
 
 local exportBoxPanel, exportEditBox = CreateScrollingTextPanel(exportPopup, 388, 190)
@@ -846,9 +846,30 @@ exportEditBox:SetScript("OnTextChanged", function(self, userInput)
     end
 end)
 
+-- sixtyupgrades is the default: it is what other tools read. The EverGear
+-- format keeps every weight (resistances, ranged DPS, ...) for sharing between
+-- EverGear users.
+local exportFormat = "sixtyupgrades"
+local exportClassToken, exportSpecName, exportProfileName, exportWeights
+local exportFormatButton = CreateFrame("Button", nil, exportPopup, "UIPanelButtonTemplate")
+exportFormatButton:SetSize(150, 22)
+exportFormatButton:SetPoint("BOTTOMLEFT", 24, 14)
+
+local function RefreshExportText()
+    currentExportText = EverGear:SerializeProfileAs(exportFormat, exportClassToken, exportSpecName, exportProfileName, exportWeights)
+    exportEditBox:SetText(currentExportText)
+    exportFormatButton:SetText(exportFormat == "sixtyupgrades" and "Format: sixtyupgrades" or "Format: EverGear")
+    exportEditBox:SetFocus()
+    exportEditBox:HighlightText()
+end
+exportFormatButton:SetScript("OnClick", function()
+    exportFormat = (exportFormat == "sixtyupgrades") and "evergear" or "sixtyupgrades"
+    RefreshExportText()
+end)
+
 local exportDoneButton = CreateFrame("Button", nil, exportPopup, "UIPanelButtonTemplate")
 exportDoneButton:SetSize(100, 22)
-exportDoneButton:SetPoint("BOTTOM", 0, 14)
+exportDoneButton:SetPoint("BOTTOMRIGHT", -24, 14)
 exportDoneButton:SetText("Done")
 exportDoneButton:SetScript("OnClick", function() exportPopup:Hide() end)
 
@@ -859,12 +880,10 @@ function EverGear:ShowExportProfilePopup(classToken, specName, profileId, weight
         if p.id == profileId then profileName = p.name end
     end
     exportSubtitle:SetText(HumanizeClassToken(classToken) .. " - " .. specName .. " - " .. profileName)
-    currentExportText = self:SerializeProfile(classToken, specName, profileName, weights)
-    exportEditBox:SetText(currentExportText)
+    exportClassToken, exportSpecName, exportProfileName, exportWeights = classToken, specName, profileName, weights
     CloseOtherProfilePopups(exportPopup)
     exportPopup:Show()
-    exportEditBox:SetFocus()
-    exportEditBox:HighlightText()
+    RefreshExportText()
 end
 
 -- ----- Import -----
@@ -903,7 +922,7 @@ local importHint = importPopup:CreateFontString(nil, "OVERLAY", "GameFontHighlig
 importHint:SetPoint("TOP", importSubtitle, "BOTTOM", 0, -8)
 importHint:SetWidth(380)
 importHint:SetJustifyH("CENTER")
-importHint:SetText("Paste exported profile JSON below, then click Import.")
+importHint:SetText("Paste profile JSON below (sixtyupgrades or EverGear format), then click Import.")
 importHint:SetTextColor(unpack(PARCHMENT))
 
 local importBoxPanel, importEditBox = CreateScrollingTextPanel(importPopup, 388, 160)
@@ -987,12 +1006,20 @@ StaticPopupDialogs["EVERGEAR_IMPORT_NAME_COLLISION"] = {
 }
 
 importImportButton:SetScript("OnClick", function()
-    local data, err = EverGear:DeserializeProfile(importEditBox:GetText())
+    local data, err = EverGear:DeserializeProfile(importEditBox:GetText(), editorClassToken, editorSpecName)
     if not data then
         importErrorText:SetText(err or "Couldn't import that profile.")
         return
     end
     importErrorText:SetText("")
+    -- A sixtyupgrades import can carry keys this addon has no stat for; say so
+    -- rather than dropping them silently.
+    if data.ignored and #data.ignored > 0 then
+        print("|cffffd100EverGear:|r ignored unrecognized keys in the imported weights: " .. table.concat(data.ignored, ", "))
+    end
+    for _, note in ipairs(data.notes or {}) do
+        print("|cffffd100EverGear:|r " .. note)
+    end
     local name = TrimToLength(strtrim(data.name or ""), EverGear.MAX_PROFILE_NAME_LENGTH)
     if name == "" then name = "Imported Profile" end
     if ImportNameCollides(editorClassToken, editorSpecName, name) then

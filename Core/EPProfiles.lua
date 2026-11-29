@@ -518,6 +518,135 @@ local SCALAR_WEIGHT_KEYS = {
 }
 local SUBTABLE_WEIGHT_KEYS = { "stats", "secondary" }
 
+-- ===== sixtyupgrades flat JSON =====
+-- sixtyupgrades.com's weight export is one flat object of camelCase keys
+-- ({ "stamina": 1, "hit": 6.858, "dps": 3.084, ... }), in its own scale. The
+-- built-in defaults are stored in that same scale, so converting either way
+-- is a plain key rename: no rescaling. A stat the JSON leaves out is an
+-- explicit 0 (the same convention the defaults use).
+--
+-- hit/crit/haste mean the physical stats for melee/ranged specs and the spell
+-- stats for caster/healer specs, so those three are mapped per role.
+-- "armor" and "armorBonus" are both just Armor in this game (there is one
+-- Armor value per item), so both read into armorWeight.
+local SU_STATS = {
+    strength = "STRENGTH", agility = "AGILITY", stamina = "STAMINA",
+    intellect = "INTELLECT", spirit = "SPIRIT",
+}
+local SU_SECONDARY = {
+    attackPower = "ATTACK_POWER", expertise = "DODGE_PARRY_REDUCTION",
+    defense = "DEFENSE", dodge = "DODGE_CHANCE",
+    spellDamage = "SPELL_DAMAGE", healing = "SPELL_HEALING",
+    arcaneDamage = "ARCANE_DAMAGE", fireDamage = "FIRE_DAMAGE", frostDamage = "FROST_DAMAGE",
+    natureDamage = "NATURE_DAMAGE", shadowDamage = "SHADOW_DAMAGE",
+    spellPen = "SPELL_PENETRATION", mp5 = "MP5", mana = "MANA_REGEN", health = "HEALTH",
+}
+local SU_PHYSICAL = { hit = "HIT_CHANCE", crit = "CRIT_CHANCE", haste = "HASTE" }
+local SU_SPELL = { hit = "SPELL_HIT_CHANCE", crit = "SPELL_CRIT_CHANCE", haste = "SPELL_HASTE" }
+-- "armor" is listed first so it wins if "armor" and "armorBonus" ever differ.
+local SU_SCALARS = {
+    { "armor", "armorWeight" }, { "armorBonus", "armorWeight" },
+    { "dps", "dpsWeight" }, { "weaponDamage", "avgDamageWeight" },
+}
+
+local function SuUsesSpellStats(classToken, specName)
+    local role = EverGear:GetRoleForSpec(classToken, specName)
+    return role == "Caster DPS" or role == "Healer"
+end
+
+local function IsSixtyUpgradesTable(decoded)
+    if decoded.weights ~= nil then return false end
+    local function known(key)
+        if SU_STATS[key] or SU_SECONDARY[key] or SU_PHYSICAL[key] then return true end
+        for _, pair in ipairs(SU_SCALARS) do if pair[1] == key then return true end end
+        return false
+    end
+    for key in pairs(decoded) do
+        if known(key) then return true end
+    end
+    return false
+end
+
+-- sixtyupgrades flat table -> weights for classToken/specName, or nil + error.
+-- Second result is a list of keys it didn't recognize (left out of the
+-- profile), third a list of notes (e.g. armor/armorBonus disagreeing).
+function EverGear:SixtyUpgradesToWeights(su, classToken, specName)
+    if not classToken or not specName then
+        return nil, "Can't import sixtyupgrades weights without a class and spec."
+    end
+    -- Every key the target spec has starts at 0 so a stat the JSON omits is 0,
+    -- not the old default.
+    local base = self:GetBuiltinProfile(classToken, specName)
+    local weights = { stats = {}, secondary = { HEALTH = 0 } }
+    for key in pairs(base.stats) do weights.stats[key] = 0 end
+    for key in pairs(base.secondary) do weights.secondary[key] = 0 end
+    for _, key in ipairs(SCALAR_WEIGHT_KEYS) do weights[key] = 0 end
+
+    local hitMap = SuUsesSpellStats(classToken, specName) and SU_SPELL or SU_PHYSICAL
+    local ignored, notes, seen = {}, {}, {}
+    local keys = {}
+    for key in pairs(su) do keys[#keys + 1] = key end
+    table.sort(keys)
+    for _, key in ipairs(keys) do
+        local value = su[key]
+        if type(value) ~= "number" then
+            return nil, "\"" .. key .. "\" must be a number."
+        end
+        local clamped = self:ClampWeight(value)
+        if SU_STATS[key] then
+            weights.stats[SU_STATS[key]] = clamped
+        elseif SU_SECONDARY[key] then
+            weights.secondary[SU_SECONDARY[key]] = clamped
+        elseif hitMap[key] then
+            weights.secondary[hitMap[key]] = clamped
+        else
+            local handled = false
+            for _, pair in ipairs(SU_SCALARS) do
+                if pair[1] == key then
+                    handled = true
+                    if seen[pair[2]] and weights[pair[2]] ~= clamped then
+                        notes[#notes + 1] = "\"" .. key .. "\" differs from \"" .. seen[pair[2]] .. "\"; used \"" .. seen[pair[2]] .. "\"."
+                    elseif not seen[pair[2]] then
+                        weights[pair[2]] = clamped
+                        seen[pair[2]] = key
+                    end
+                end
+            end
+            if not handled then ignored[#ignored + 1] = key end
+        end
+    end
+    return weights, ignored, notes
+end
+
+-- Weights -> sixtyupgrades flat table. Only non-zero weights are written, as
+-- sixtyupgrades does. Anything sixtyupgrades has no key for (ranged weapon
+-- DPS, resistances, the per-creature attack power bonuses, ...) is left out;
+-- the EverGear format exports those.
+function EverGear:WeightsToSixtyUpgrades(weights, classToken, specName)
+    local out = {}
+    local function put(key, value)
+        if type(value) == "number" and value ~= 0 then out[key] = self:ClampWeight(value) end
+    end
+    for suKey, key in pairs(SU_STATS) do put(suKey, weights.stats and weights.stats[key]) end
+    for suKey, key in pairs(SU_SECONDARY) do put(suKey, weights.secondary and weights.secondary[key]) end
+    local hitMap = SuUsesSpellStats(classToken, specName) and SU_SPELL or SU_PHYSICAL
+    for suKey, key in pairs(hitMap) do put(suKey, weights.secondary and weights.secondary[key]) end
+    put("armor", weights.armorWeight)
+    put("armorBonus", weights.armorWeight)
+    put("dps", weights.dpsWeight)
+    put("weaponDamage", weights.avgDamageWeight)
+    return out
+end
+
+-- format: "sixtyupgrades" (flat, what sixtyupgrades.com reads) or "evergear"
+-- (the full profile, including class/spec/name and every weight).
+function EverGear:SerializeProfileAs(format, classToken, specName, profileName, weights)
+    if format == "sixtyupgrades" then
+        return self.JSON.encode(self:WeightsToSixtyUpgrades(weights, classToken, specName))
+    end
+    return self:SerializeProfile(classToken, specName, profileName, weights)
+end
+
 -- JSON string -> { class, spec, name, weights }. Self-describing (carries
 -- the class/spec/name it was exported from) rather than a bare number blob,
 -- so an imported profile doesn't need the player to re-specify what it's
@@ -547,13 +676,18 @@ end
 -- weight fields themselves: if a field is present at all, it must be the
 -- right type, or the import is rejected outright rather than silently
 -- dropping/zeroing a value the player presumably meant to set.
-function EverGear:DeserializeProfile(jsonString)
+function EverGear:DeserializeProfile(jsonString, classToken, specName)
     local ok, decoded = pcall(self.JSON.decode, jsonString)
     if not ok then
         return nil, "Couldn't parse that as JSON (" .. tostring(decoded) .. ")."
     end
     if type(decoded) ~= "table" then
         return nil, "Expected a JSON object, not a bare value."
+    end
+    if IsSixtyUpgradesTable(decoded) then
+        local weights, ignored, notes = self:SixtyUpgradesToWeights(decoded, classToken, specName)
+        if not weights then return nil, ignored end
+        return { weights = weights, ignored = ignored, notes = notes }
     end
     if type(decoded.weights) ~= "table" then
         return nil, "Missing or invalid \"weights\" object."
@@ -722,7 +856,7 @@ function EverGear:GetWeightFieldLayout(weights)
         DODGE_CHANCE = "Defensive", PARRY_CHANCE = "Defensive", BLOCK_CHANCE = "Defensive",
         BLOCK_VALUE = "Defensive", DEFENSE = "Defensive",
         MOVEMENT_IMPAIRING_REDUCTION = "Defensive", SPELL_DAMAGE_REDUCTION = "Defensive",
-        HP5 = "Defensive", THREAT_REDUCTION = "Defensive",
+        HP5 = "Defensive", THREAT_REDUCTION = "Defensive", HEALTH = "Defensive",
         -- Resistances (last of all -- see comment on SECONDARY_CATEGORY_ORDER)
         ARCANE_RESISTANCE = "Resistances", FIRE_RESISTANCE = "Resistances", FROST_RESISTANCE = "Resistances",
         NATURE_RESISTANCE = "Resistances", SHADOW_RESISTANCE = "Resistances",
