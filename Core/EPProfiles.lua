@@ -539,7 +539,7 @@ local SU_SECONDARY = {
     defense = "DEFENSE", dodge = "DODGE_CHANCE",
     spellDamage = "SPELL_DAMAGE", healing = "SPELL_HEALING",
     arcaneDamage = "ARCANE_DAMAGE", fireDamage = "FIRE_DAMAGE", frostDamage = "FROST_DAMAGE",
-    natureDamage = "NATURE_DAMAGE", shadowDamage = "SHADOW_DAMAGE",
+    natureDamage = "NATURE_DAMAGE", shadowDamage = "SHADOW_DAMAGE", holyDamage = "HOLY_DAMAGE",
     spellPen = "SPELL_PENETRATION", mp5 = "MP5", mana = "MANA_REGEN", health = "HEALTH",
     rangedAttackPower = "RANGED_ATTACK_POWER",
 }
@@ -550,6 +550,8 @@ local SU_SCALARS = {
     { "armor", "armorWeight" }, { "armorBonus", "armorWeight" },
     { "dps", "dpsWeight" }, { "weaponDamage", "avgDamageWeight" },
     { "rangedDps", "rangedDpsWeight" }, { "rangedSpeed", "rangedSpeedWeight" },
+    -- Melee weapon speed (per point of speed, so a higher weight prefers a slower weapon).
+    { "speed", "slowWeaponWeight" },
 }
 
 local function SuUsesSpellStats(classToken, specName)
@@ -642,6 +644,7 @@ function EverGear:WeightsToSixtyUpgrades(weights, classToken, specName)
     put("weaponDamage", weights.avgDamageWeight)
     put("rangedDps", weights.rangedDpsWeight)
     put("rangedSpeed", weights.rangedSpeedWeight)
+    put("speed", weights.slowWeaponWeight)
     return out
 end
 
@@ -857,7 +860,7 @@ function EverGear:GetWeightFieldLayout(weights)
         SPELL_CRIT_CHANCE = "Spell Damage", SPELL_HASTE = "Spell Damage", MANA_REGEN = "Spell Damage",
         SPELL_PENETRATION = "Spell Damage", SPELL_DAMAGE = "Spell Damage", FIRE_DAMAGE = "Spell Damage",
         SHADOW_DAMAGE = "Spell Damage", ARCANE_DAMAGE = "Spell Damage", FROST_DAMAGE = "Spell Damage",
-        NATURE_DAMAGE = "Spell Damage", MP5 = "Spell Damage",
+        NATURE_DAMAGE = "Spell Damage", HOLY_DAMAGE = "Spell Damage", MP5 = "Spell Damage",
         -- Defensive (mitigation/avoidance, and HP5/threat reduction --
         -- survivability, not offense; resistances used to live here too,
         -- see "Resistances" below)
