@@ -504,68 +504,51 @@ EverGear.SPEC_PROFILES = {
     },
     SHAMAN = {
         ["Elemental"] = {  -- role: Caster DPS
-            -- sixtyupgrades-derived weights: every key the source JSON
-            -- omitted is an explicit 0 here (confirmed convention), not a
-            -- mechanically-rescaled placeholder. (SPELL_POWER has no weight of
-            -- its own: ScoreItem scores it as SPELL_DAMAGE plus
-            -- SPELL_HEALING.)
-            stats = { STRENGTH = 0, AGILITY = 0, STAMINA = 0, INTELLECT = 0.13, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 0,
+            -- sixtyupgrades default weights, in sixtyupgrades' own scale (not rescaled).
+            -- A stat the source JSON omits is an explicit 0.
+            stats = { STRENGTH = 0, AGILITY = 0, STAMINA = 0, INTELLECT = 0.29, SPIRIT = 0.05 }, armorWeight = 0, dpsWeight = 0, rangedDpsWeight = 0, avgDamageWeight = 0, slowWeaponWeight = 0, rangedSpeedWeight = 0,
             secondary = {
-                ATTACK_POWER = 0, HIT_CHANCE = 0, DODGE_PARRY_REDUCTION = 0, CRIT_CHANCE = 0, HASTE = 0,
-                ARMOR_PENETRATION = 0, DODGE_CHANCE = 0,
-                PARRY_CHANCE = 0, BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0,
-                ATTACK_POWER_VS_BEASTS = 0, ATTACK_POWER_VS_HUMANOIDS = 0, ATTACK_POWER_VS_UNDEAD = 0, RANGED_ATTACK_POWER = 0,
-                DEFENSE = 0,
-                ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0, FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0,
-                SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0, SPELL_DAMAGE_REDUCTION = 0,
-                SPELL_HIT_CHANCE = 10, SPELL_CRIT_CHANCE = 8, SPELL_HASTE = 0,
-                MANA_REGEN = 0, SPELL_PENETRATION = 2.7, SPELL_DAMAGE = 1,
-                FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0, FROST_DAMAGE = 0,
-                NATURE_DAMAGE = 1, THREAT_REDUCTION = 0,
-                HP5 = 0, MP5 = 0,
+                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 14.99, SPELL_CRIT_CHANCE = 10.72, SPELL_HASTE = 10.65,
+                MANA_REGEN = 0, SPELL_PENETRATION = 2.28, SPELL_DAMAGE = 1, FIRE_DAMAGE = 0.12, SHADOW_DAMAGE = 0,
+                ARCANE_DAMAGE = 0, FROST_DAMAGE = 0, NATURE_DAMAGE = 0.88, ARCANE_RESISTANCE = 0,
+                FIRE_RESISTANCE = 0, FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0,
+                MOVEMENT_IMPAIRING_REDUCTION = 0, SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 0, HIT_CHANCE = 0,
+                DODGE_PARRY_REDUCTION = 0, CRIT_CHANCE = 0, HASTE = 0, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0,
+                PARRY_CHANCE = 0, BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
+                ATTACK_POWER_VS_HUMANOIDS = 0, ATTACK_POWER_VS_UNDEAD = 0, RANGED_ATTACK_POWER = 0, DEFENSE = 0,
+                THREAT_REDUCTION = 0, HP5 = 0, MP5 = 0.14, HEALTH = 0, HOLY_DAMAGE = 0,
             },
         },
-        ["Enhancement"] = {  -- role: Physical DPS (Strength-primary for Shaman -- see CLASS_ROLE_PRIMARY_STAT)
-            -- sixtyupgrades-derived weights: every key the source JSON
-            -- omitted is an explicit 0 here (confirmed convention), not a
-            -- mechanically-rescaled placeholder. HASTE stands in for
-            -- sixtyupgrades' "speed" (confirmed to mean the Haste stat).
-            stats = { STRENGTH = 2, AGILITY = 1.17, STAMINA = 0, INTELLECT = 0, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 14, rangedDpsWeight = 0,
+        ["Enhancement"] = {  -- role: Physical DPS
+            -- sixtyupgrades default weights, in sixtyupgrades' own scale (not rescaled).
+            -- A stat the source JSON omits is an explicit 0.
+            stats = { STRENGTH = 2.2, AGILITY = 1.66, STAMINA = 0, INTELLECT = 2.24, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 14.42, rangedDpsWeight = 0, avgDamageWeight = 0, slowWeaponWeight = 50, rangedSpeedWeight = 0,
             secondary = {
-                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0,
-                SPELL_HASTE = 0, MANA_REGEN = 0, SPELL_PENETRATION = 0, SPELL_DAMAGE = 0,
-                FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0, FROST_DAMAGE = 0,
-                NATURE_DAMAGE = 0,
-                ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0, FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0,
-                SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0, SPELL_DAMAGE_REDUCTION = 0,
-                ATTACK_POWER = 1, HIT_CHANCE = 24, DODGE_PARRY_REDUCTION = 36, CRIT_CHANCE = 23.38, HASTE = 50,
-                ARMOR_PENETRATION = 0, DODGE_CHANCE = 0,
-                PARRY_CHANCE = 0, BLOCK_CHANCE = 0, BLOCK_VALUE = 0,
-                PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0, ATTACK_POWER_VS_HUMANOIDS = 0, ATTACK_POWER_VS_UNDEAD = 0,
-                RANGED_ATTACK_POWER = 0, DEFENSE = 0, THREAT_REDUCTION = 0,
-                HP5 = 0, MP5 = 0,
+                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
+                SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
+                FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
+                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
+                SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 1, HIT_CHANCE = 23.82, DODGE_PARRY_REDUCTION = 51.28,
+                CRIT_CHANCE = 40.25, HASTE = 24.58, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
+                BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
+                ATTACK_POWER_VS_HUMANOIDS = 0, ATTACK_POWER_VS_UNDEAD = 0, RANGED_ATTACK_POWER = 0, DEFENSE = 0,
+                THREAT_REDUCTION = 0, HP5 = 0, MP5 = 0, HEALTH = 0, HOLY_DAMAGE = 0,
             },
         },
-        ["Restoration"] = {  -- role: Healer (Spirit-primary for Shaman -- see CLASS_ROLE_PRIMARY_STAT)
-            -- sixtyupgrades-derived weights: every key the source JSON
-            -- omitted is an explicit 0 here (confirmed convention), not a
-            -- mechanically-rescaled placeholder. (SPELL_POWER has no weight of
-            -- its own: ScoreItem scores it as SPELL_DAMAGE plus
-            -- SPELL_HEALING.) The source JSON's "mana" (0.07) is folded into
-            -- MANA_REGEN, same as Priest Holy/Discipline.
-            stats = { STRENGTH = 0, AGILITY = 0, STAMINA = 0, INTELLECT = 0.5, SPIRIT = 0.5 }, armorWeight = 0, dpsWeight = 0,
+        ["Restoration"] = {  -- role: Healer
+            -- sixtyupgrades default weights, in sixtyupgrades' own scale (not rescaled).
+            -- A stat the source JSON omits is an explicit 0.
+            stats = { STRENGTH = 0, AGILITY = 0, STAMINA = 0, INTELLECT = 0.5, SPIRIT = 0.5 }, armorWeight = 0, dpsWeight = 0, rangedDpsWeight = 0, avgDamageWeight = 0, slowWeaponWeight = 0, rangedSpeedWeight = 0,
             secondary = {
-                ATTACK_POWER = 0, HIT_CHANCE = 0, DODGE_PARRY_REDUCTION = 0, CRIT_CHANCE = 0, HASTE = 0,
-                ARMOR_PENETRATION = 0, DODGE_CHANCE = 0,
-                PARRY_CHANCE = 0, BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0,
-                ATTACK_POWER_VS_BEASTS = 0, ATTACK_POWER_VS_HUMANOIDS = 0, ATTACK_POWER_VS_UNDEAD = 0, RANGED_ATTACK_POWER = 0,
-                DEFENSE = 0,
-                ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0, FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0,
-                SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0, SPELL_DAMAGE_REDUCTION = 0,
-                SPELL_HEALING = 1, SPELL_HIT_CHANCE = 0,
-                SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0.07, SPELL_PENETRATION = 0,
-                SPELL_DAMAGE = 1, THREAT_REDUCTION = 0,
-                HP5 = 0, MP5 = 3,
+                SPELL_HEALING = 1, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 10, SPELL_HASTE = 12, MANA_REGEN = 0.07,
+                SPELL_PENETRATION = 0, SPELL_DAMAGE = 1, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
+                FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
+                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
+                SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 0, HIT_CHANCE = 0, DODGE_PARRY_REDUCTION = 0,
+                CRIT_CHANCE = 0, HASTE = 0, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
+                BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
+                ATTACK_POWER_VS_HUMANOIDS = 0, ATTACK_POWER_VS_UNDEAD = 0, RANGED_ATTACK_POWER = 0, DEFENSE = 0,
+                THREAT_REDUCTION = 0, HP5 = 0, MP5 = 2, HEALTH = 0, HOLY_DAMAGE = 0,
             },
         },
     },
