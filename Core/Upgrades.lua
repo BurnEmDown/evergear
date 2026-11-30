@@ -358,14 +358,14 @@ EverGear.SPEC_PROFILES = {
         ["Beast Mastery"] = {  -- role: Physical DPS
             -- sixtyupgrades default weights, in sixtyupgrades' own scale (not rescaled).
             -- A stat the source JSON omits is an explicit 0.
-            stats = { STRENGTH = 0, AGILITY = 2.94, STAMINA = 0, INTELLECT = 1.88, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 0, rangedDpsWeight = 9.68, avgDamageWeight = 0,
+            stats = { STRENGTH = 0, AGILITY = 2.94, STAMINA = 0, INTELLECT = 1.88, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 0, rangedDpsWeight = 9.68, avgDamageWeight = 0, rangedSpeedWeight = 100,
             secondary = {
                 SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
                 SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
                 FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
                 FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 1, HIT_CHANCE = 37.06, DODGE_PARRY_REDUCTION = 0,
-                CRIT_CHANCE = 35.82, HASTE = 100, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
+                CRIT_CHANCE = 35.82, HASTE = 22.06, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
                 BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
                 ATTACK_POWER_VS_HUMANOIDS = 0, ATTACK_POWER_VS_UNDEAD = 0, RANGED_ATTACK_POWER = 1, DEFENSE = 0,
                 THREAT_REDUCTION = 0, HP5 = 0, MP5 = 1.2, HEALTH = 0,
@@ -374,14 +374,14 @@ EverGear.SPEC_PROFILES = {
         ["Marksmanship"] = {  -- role: Physical DPS
             -- sixtyupgrades default weights, in sixtyupgrades' own scale (not rescaled).
             -- A stat the source JSON omits is an explicit 0.
-            stats = { STRENGTH = 0, AGILITY = 2.94, STAMINA = 0, INTELLECT = 1.88, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 0, rangedDpsWeight = 9.68, avgDamageWeight = 0,
+            stats = { STRENGTH = 0, AGILITY = 2.94, STAMINA = 0, INTELLECT = 1.88, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 0, rangedDpsWeight = 9.68, avgDamageWeight = 0, rangedSpeedWeight = 100,
             secondary = {
                 SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
                 SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
                 FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
                 FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 1, HIT_CHANCE = 37.06, DODGE_PARRY_REDUCTION = 0,
-                CRIT_CHANCE = 35.82, HASTE = 100, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
+                CRIT_CHANCE = 35.82, HASTE = 22.06, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
                 BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
                 ATTACK_POWER_VS_HUMANOIDS = 0, ATTACK_POWER_VS_UNDEAD = 0, RANGED_ATTACK_POWER = 1, DEFENSE = 0,
                 THREAT_REDUCTION = 0, HP5 = 0, MP5 = 1.2, HEALTH = 0,
@@ -964,6 +964,11 @@ local function ScoreItem(stats, profile, armorValue, dps, isRanged)
         score = score + (avgDamage * (profile.avgDamageWeight or 0))
         score = score + ((1 / weaponSpeed) * (profile.fastWeaponWeight or 0))
         score = score + (weaponSpeed * (profile.slowWeaponWeight or 0))
+        -- Speed of a ranged-slot weapon only (sixtyupgrades' "rangedSpeed"):
+        -- per point of speed, so a higher weight prefers a slower bow/gun.
+        if isRanged then
+            score = score + (weaponSpeed * (profile.rangedSpeedWeight or 0))
+        end
 
         local _, maxDamage = ParseWeaponDamageRange(stats.WEAPON_DAMAGE)
         if maxDamage then
