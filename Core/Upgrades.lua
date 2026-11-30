@@ -604,66 +604,51 @@ EverGear.SPEC_PROFILES = {
     },
     WARLOCK = {
         ["Affliction"] = {  -- role: Caster DPS
-            -- sixtyupgrades-derived weights (same JSON given for all 3
-            -- Warlock specs): every key the source JSON omitted is an
-            -- explicit 0 here (confirmed convention), not a mechanically-
-            -- rescaled placeholder. (SPELL_POWER has no weight of
-            -- its own: ScoreItem scores it as SPELL_DAMAGE plus
-            -- SPELL_HEALING.)
-            stats = { STRENGTH = 0, AGILITY = 0, STAMINA = 0, INTELLECT = 0.28, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 0, rangedDpsWeight = 2.0,
+            -- sixtyupgrades default weights, in sixtyupgrades' own scale (not rescaled).
+            -- A stat the source JSON omits is an explicit 0.
+            stats = { STRENGTH = 0, AGILITY = 0, STAMINA = 0, INTELLECT = 0.33, SPIRIT = 0.05 }, armorWeight = 0, dpsWeight = 0, rangedDpsWeight = 0, avgDamageWeight = 0, slowWeaponWeight = 0, rangedSpeedWeight = 0,
             secondary = {
-                ATTACK_POWER = 0, HIT_CHANCE = 0, DODGE_PARRY_REDUCTION = 0, CRIT_CHANCE = 0, HASTE = 0,
-                ARMOR_PENETRATION = 0, DODGE_CHANCE = 0,
-                PARRY_CHANCE = 0, BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0,
-                ATTACK_POWER_VS_BEASTS = 0, ATTACK_POWER_VS_HUMANOIDS = 0, ATTACK_POWER_VS_UNDEAD = 0, RANGED_ATTACK_POWER = 0,
-                DEFENSE = 0,
-                ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0, FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0,
-                SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0, SPELL_DAMAGE_REDUCTION = 0,
-                SPELL_HIT_CHANCE = 19.53, SPELL_CRIT_CHANCE = 12.64, SPELL_HASTE = 0,
-                MANA_REGEN = 0, SPELL_PENETRATION = 0, SPELL_DAMAGE = 1,
-                FIRE_DAMAGE = 0, SHADOW_DAMAGE = 1, ARCANE_DAMAGE = 0, FROST_DAMAGE = 0,
-                NATURE_DAMAGE = 0, THREAT_REDUCTION = 0,
-                HP5 = 0, MP5 = 0,
+                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 6.4, SPELL_CRIT_CHANCE = 9.79, SPELL_HASTE = 3.66,
+                MANA_REGEN = 0, SPELL_PENETRATION = 0.19, SPELL_DAMAGE = 1, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 1,
+                ARCANE_DAMAGE = 0, FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
+                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
+                SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 0, HIT_CHANCE = 0, DODGE_PARRY_REDUCTION = 0,
+                CRIT_CHANCE = 0, HASTE = 0, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
+                BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
+                ATTACK_POWER_VS_HUMANOIDS = 0, ATTACK_POWER_VS_UNDEAD = 0, RANGED_ATTACK_POWER = 0, DEFENSE = 0,
+                THREAT_REDUCTION = 0, HP5 = 0, MP5 = 0.24, HEALTH = 0, HOLY_DAMAGE = 0,
             },
         },
         ["Demonology"] = {  -- role: Caster DPS
-            -- Same sixtyupgrades-derived weights as Affliction (one JSON
-            -- was given for all 3 Warlock specs) -- see Affliction's comment
-            -- for the zero-fill convention.
-            stats = { STRENGTH = 0, AGILITY = 0, STAMINA = 0, INTELLECT = 0.28, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 0, rangedDpsWeight = 2.0,
+            -- sixtyupgrades default weights, in sixtyupgrades' own scale (not rescaled).
+            -- A stat the source JSON omits is an explicit 0.
+            stats = { STRENGTH = 0, AGILITY = 0, STAMINA = 0, INTELLECT = 0.4, SPIRIT = 0.17 }, armorWeight = 0, dpsWeight = 0, rangedDpsWeight = 0, avgDamageWeight = 0, slowWeaponWeight = 0, rangedSpeedWeight = 0,
             secondary = {
-                ATTACK_POWER = 0, HIT_CHANCE = 0, DODGE_PARRY_REDUCTION = 0, CRIT_CHANCE = 0, HASTE = 0,
-                ARMOR_PENETRATION = 0, DODGE_CHANCE = 0,
-                PARRY_CHANCE = 0, BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0,
-                ATTACK_POWER_VS_BEASTS = 0, ATTACK_POWER_VS_HUMANOIDS = 0, ATTACK_POWER_VS_UNDEAD = 0, RANGED_ATTACK_POWER = 0,
-                DEFENSE = 0,
-                ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0, FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0,
-                SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0, SPELL_DAMAGE_REDUCTION = 0,
-                SPELL_HIT_CHANCE = 19.53, SPELL_CRIT_CHANCE = 12.64, SPELL_HASTE = 0,
-                MANA_REGEN = 0, SPELL_PENETRATION = 0, SPELL_DAMAGE = 1,
-                FIRE_DAMAGE = 0, SHADOW_DAMAGE = 1, ARCANE_DAMAGE = 0, FROST_DAMAGE = 0,
-                NATURE_DAMAGE = 0, THREAT_REDUCTION = 0,
-                HP5 = 0, MP5 = 0,
+                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 11.86, SPELL_CRIT_CHANCE = 9.76, SPELL_HASTE = 8.18,
+                MANA_REGEN = 0, SPELL_PENETRATION = 1.2, SPELL_DAMAGE = 1, FIRE_DAMAGE = 0.17, SHADOW_DAMAGE = 0.81,
+                ARCANE_DAMAGE = 0, FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
+                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
+                SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 0, HIT_CHANCE = 0, DODGE_PARRY_REDUCTION = 0,
+                CRIT_CHANCE = 0, HASTE = 0, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
+                BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
+                ATTACK_POWER_VS_HUMANOIDS = 0, ATTACK_POWER_VS_UNDEAD = 0, RANGED_ATTACK_POWER = 0, DEFENSE = 0,
+                THREAT_REDUCTION = 0, HP5 = 0, MP5 = 0.37, HEALTH = 0, HOLY_DAMAGE = 0,
             },
         },
         ["Destruction"] = {  -- role: Caster DPS
-            -- Same sixtyupgrades-derived weights as Affliction (one JSON
-            -- was given for all 3 Warlock specs) -- see Affliction's comment
-            -- for the zero-fill convention.
-            stats = { STRENGTH = 0, AGILITY = 0, STAMINA = 0, INTELLECT = 0.28, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 0, rangedDpsWeight = 2.0,
+            -- sixtyupgrades default weights, in sixtyupgrades' own scale (not rescaled).
+            -- A stat the source JSON omits is an explicit 0.
+            stats = { STRENGTH = 0, AGILITY = 0, STAMINA = 0, INTELLECT = 0.33, SPIRIT = 0.14 }, armorWeight = 0, dpsWeight = 0, rangedDpsWeight = 0, avgDamageWeight = 0, slowWeaponWeight = 0, rangedSpeedWeight = 0,
             secondary = {
-                ATTACK_POWER = 0, HIT_CHANCE = 0, DODGE_PARRY_REDUCTION = 0, CRIT_CHANCE = 0, HASTE = 0,
-                ARMOR_PENETRATION = 0, DODGE_CHANCE = 0,
-                PARRY_CHANCE = 0, BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0,
-                ATTACK_POWER_VS_BEASTS = 0, ATTACK_POWER_VS_HUMANOIDS = 0, ATTACK_POWER_VS_UNDEAD = 0, RANGED_ATTACK_POWER = 0,
-                DEFENSE = 0,
-                ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0, FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0,
-                SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0, SPELL_DAMAGE_REDUCTION = 0,
-                SPELL_HIT_CHANCE = 19.53, SPELL_CRIT_CHANCE = 12.64, SPELL_HASTE = 0,
-                MANA_REGEN = 0, SPELL_PENETRATION = 0, SPELL_DAMAGE = 1,
-                FIRE_DAMAGE = 0, SHADOW_DAMAGE = 1, ARCANE_DAMAGE = 0, FROST_DAMAGE = 0,
-                NATURE_DAMAGE = 0, THREAT_REDUCTION = 0,
-                HP5 = 0, MP5 = 0,
+                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 10.68, SPELL_CRIT_CHANCE = 9.66, SPELL_HASTE = 7.24,
+                MANA_REGEN = 0, SPELL_PENETRATION = 1.37, SPELL_DAMAGE = 1, FIRE_DAMAGE = 0.64, SHADOW_DAMAGE = 0.34,
+                ARCANE_DAMAGE = 0, FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
+                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
+                SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 0, HIT_CHANCE = 0, DODGE_PARRY_REDUCTION = 0,
+                CRIT_CHANCE = 0, HASTE = 0, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
+                BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
+                ATTACK_POWER_VS_HUMANOIDS = 0, ATTACK_POWER_VS_UNDEAD = 0, RANGED_ATTACK_POWER = 0, DEFENSE = 0,
+                THREAT_REDUCTION = 0, HP5 = 0, MP5 = 0.28, HEALTH = 0, HOLY_DAMAGE = 0,
             },
         },
     },
