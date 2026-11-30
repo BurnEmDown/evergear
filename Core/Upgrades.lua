@@ -154,114 +154,56 @@ end
 EverGear.SPEC_PROFILES = {
     WARRIOR = {
         ["Arms"] = {  -- role: Physical DPS
-            -- Same sixtyupgrades-derived weights as Fury (both are the same
-            -- physical-DPS role for this class, and only Fury's JSON was
-            -- provided) -- every key the source JSON omitted is an explicit
-            -- 0 here (confirmed convention), not a mechanically-rescaled
-            -- placeholder. Revisit if Arms ever gets its own distinct set.
-            stats = { STRENGTH = 2, AGILITY = 1, STAMINA = 0, INTELLECT = 0, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 14, rangedDpsWeight = 0,
+            -- sixtyupgrades default weights, in sixtyupgrades' own scale (not rescaled).
+            -- A stat the source JSON omits is an explicit 0.
+            stats = { STRENGTH = 2.2, AGILITY = 1.91, STAMINA = 0, INTELLECT = 0, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 16.65, rangedDpsWeight = 0, avgDamageWeight = 0, slowWeaponWeight = 50, rangedSpeedWeight = 0,
             secondary = {
-                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0,
-                SPELL_HASTE = 0, MANA_REGEN = 0, SPELL_PENETRATION = 0, SPELL_DAMAGE = 0,
-                FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0, FROST_DAMAGE = 0,
-                NATURE_DAMAGE = 0,
-                ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0, FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0,
-                SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0, SPELL_DAMAGE_REDUCTION = 0,
-                -- HASTE here stands in for sixtyupgrades' "speed" --
-                -- confirmed to mean the Haste stat, not the weapon's own
-                -- base speed (already fully captured by dpsWeight/WEAPON_DPS).
-                ATTACK_POWER = 1, HIT_CHANCE = 20, DODGE_PARRY_REDUCTION = 30, CRIT_CHANCE = 20, HASTE = 50,
-                ARMOR_PENETRATION = 0, DODGE_CHANCE = 0,
-                PARRY_CHANCE = 0, BLOCK_CHANCE = 0, BLOCK_VALUE = 0,
-                PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0, ATTACK_POWER_VS_HUMANOIDS = 0, ATTACK_POWER_VS_UNDEAD = 0,
-                RANGED_ATTACK_POWER = 0, DEFENSE = 0, THREAT_REDUCTION = 0,
-                HP5 = 0, MP5 = 0,
+                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
+                SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
+                FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
+                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
+                SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 1, HIT_CHANCE = 51.6, DODGE_PARRY_REDUCTION = 15.88,
+                CRIT_CHANCE = 34.81, HASTE = 10.24, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
+                BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
+                ATTACK_POWER_VS_HUMANOIDS = 0, ATTACK_POWER_VS_UNDEAD = 0, RANGED_ATTACK_POWER = 0, DEFENSE = 0,
+                THREAT_REDUCTION = 0, HP5 = 0, MP5 = 0, HEALTH = 0, HOLY_DAMAGE = 0,
             },
         },
         ["Fury"] = {  -- role: Physical DPS
-            -- sixtyupgrades-derived weights: every key the source JSON
-            -- omitted is an explicit 0 here (confirmed convention), not a
-            -- mechanically-rescaled placeholder.
-            stats = { STRENGTH = 2, AGILITY = 1, STAMINA = 0, INTELLECT = 0, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 14, rangedDpsWeight = 0,
+            -- sixtyupgrades default weights, in sixtyupgrades' own scale (not rescaled).
+            -- A stat the source JSON omits is an explicit 0.
+            stats = { STRENGTH = 2.2, AGILITY = 1.98, STAMINA = 0, INTELLECT = 0, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 10.5, rangedDpsWeight = 0, avgDamageWeight = 0, slowWeaponWeight = 50, rangedSpeedWeight = 0,
             secondary = {
-                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0,
-                SPELL_HASTE = 0, MANA_REGEN = 0, SPELL_PENETRATION = 0, SPELL_DAMAGE = 0,
-                FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0, FROST_DAMAGE = 0,
-                NATURE_DAMAGE = 0,
-                ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0, FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0,
-                SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0, SPELL_DAMAGE_REDUCTION = 0,
-                -- HASTE here stands in for sixtyupgrades' "speed" --
-                -- confirmed to mean the Haste stat, not the weapon's own
-                -- base speed (already fully captured by dpsWeight/WEAPON_DPS).
-                ATTACK_POWER = 1, HIT_CHANCE = 20, DODGE_PARRY_REDUCTION = 30, CRIT_CHANCE = 20, HASTE = 50,
-                ARMOR_PENETRATION = 0, DODGE_CHANCE = 0,
-                PARRY_CHANCE = 0, BLOCK_CHANCE = 0, BLOCK_VALUE = 0,
-                PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0, ATTACK_POWER_VS_HUMANOIDS = 0, ATTACK_POWER_VS_UNDEAD = 0,
-                RANGED_ATTACK_POWER = 0, DEFENSE = 0, THREAT_REDUCTION = 0,
-                HP5 = 0, MP5 = 0,
+                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
+                SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
+                FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
+                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
+                SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 1, HIT_CHANCE = 17.64, DODGE_PARRY_REDUCTION = 24.22,
+                CRIT_CHANCE = 35.24, HASTE = 18.75, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
+                BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
+                ATTACK_POWER_VS_HUMANOIDS = 0, ATTACK_POWER_VS_UNDEAD = 0, RANGED_ATTACK_POWER = 0, DEFENSE = 0,
+                THREAT_REDUCTION = 0, HP5 = 0, MP5 = 0, HEALTH = 0, HOLY_DAMAGE = 0,
             },
         },
         ["Protection"] = {  -- role: Tank
-            -- Two sixtyupgrades-derived default profiles, not one blended
-            -- set: Mitigation (survive the hit) and Threat (hold aggro) pull
-            -- in genuinely different directions for a tank (e.g. Mitigation
-            -- wants Stamina/Dodge/Parry/Defense/Block Value for
-            -- damage-reduction, Threat wants Attack Power/Hit/Crit/DPS to
-            -- generate aggro), so the player picks whichever matches what
-            -- they're optimizing for instead of EverGear guessing a
-            -- compromise. Both are zero-filled per the sixtyupgrades
-            -- convention -- every key the source JSON omitted (including
-            -- Block Chance, which both sets omit) is an explicit 0, not the
-            -- old mechanically-rescaled placeholder.
+            -- sixtyupgrades default weights, in sixtyupgrades' own scale (not rescaled).
+            -- A stat the source JSON omits is an explicit 0.
             variants = {
                 {
                     id = "mitigation",
                     name = "Mitigation",
                     profile = {
-                        -- dpsWeight was 0 in the original sixtyupgrades-derived
-                        -- set (pure "ignore the weapon's own damage, only its
-                        -- bonus stats matter" survival scoring) -- confirmed
-                        -- with the player this made ANY weapon with zero bonus
-                        -- stats score a flat 0 regardless of its actual damage,
-                        -- so a plain high-DPS weapon could never beat a
-                        -- low-DPS one with a trivial stat bonus (e.g. a few
-                        -- points of Stamina). 1.0 gives weapon damage a small,
-                        -- real say -- on the same order of magnitude as a
-                        -- Stamina/Dodge/Parry point, not dominant the way it
-                        -- is for the Threat variant (7.5) or pure-DPS specs
-                        -- (14) -- while survival stats still carry the bulk
-                        -- of the score.
-                        --
-                        -- STRENGTH was 0.02 in the original sixtyupgrades set
-                        -- (pure "doesn't reduce damage taken" discounting) --
-                        -- confirmed with the player this let a 2-point
-                        -- Stamina edge outweigh a 5-point Strength edge
-                        -- between two otherwise-comparable weapons, which
-                        -- doesn't match how they want Mitigation to value a
-                        -- str/stam tank weapon. Raised to 1 (player's
-                        -- explicit ask: "should still be worth at least 1")
-                        -- -- same per-point weight as Stamina now, rather
-                        -- than nearly irrelevant.
-                        stats = { STRENGTH = 1, AGILITY = 0.91, STAMINA = 1, INTELLECT = 0, SPIRIT = 0 }, armorWeight = 0.05, dpsWeight = 1.0, rangedDpsWeight = 0,
+                        stats = { STRENGTH = 0.02, AGILITY = 0.91, STAMINA = 1, INTELLECT = 0, SPIRIT = 0 }, armorWeight = 0.05, dpsWeight = 0, rangedDpsWeight = 0, avgDamageWeight = 0, slowWeaponWeight = 0, rangedSpeedWeight = 0,
                         secondary = {
-                            SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0,
-                            SPELL_HASTE = 0, MANA_REGEN = 0, SPELL_PENETRATION = 0, SPELL_DAMAGE = 0,
-                            FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0, FROST_DAMAGE = 0,
-                            NATURE_DAMAGE = 0,
-                            ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0, FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0,
-                            SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0, SPELL_DAMAGE_REDUCTION = 0,
-                            DODGE_CHANCE = 16.29, PARRY_CHANCE = 16.29, BLOCK_CHANCE = 0,
-                            BLOCK_VALUE = 0.43, ATTACK_POWER = 0, HIT_CHANCE = 0, DODGE_PARRY_REDUCTION = 0,
-                            CRIT_CHANCE = 0, HASTE = 0, ARMOR_PENETRATION = 0,
-                            DEFENSE = 2.61, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0, ATTACK_POWER_VS_HUMANOIDS = 0,
-                            ATTACK_POWER_VS_UNDEAD = 0, RANGED_ATTACK_POWER = 0, THREAT_REDUCTION = 0,
-                            -- sixtyupgrades' Mitigation set also lists a flat
-                            -- "health" weight distinct from Stamina -- no
-                            -- equivalent stat exists in this game's data
-                            -- model (never confirmed as a real itemized
-                            -- stat), so it's dropped rather than folded into
-                            -- HP5/Stamina.
-                            HP5 = 0, MP5 = 0,
+                            SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
+                            SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
+                            FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
+                            FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
+                            SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 0, HIT_CHANCE = 0, DODGE_PARRY_REDUCTION = 0,
+                            CRIT_CHANCE = 0, HASTE = 0, ARMOR_PENETRATION = 0, DODGE_CHANCE = 16.29, PARRY_CHANCE = 16.29,
+                            BLOCK_CHANCE = 0, BLOCK_VALUE = 0.43, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
+                            ATTACK_POWER_VS_HUMANOIDS = 0, ATTACK_POWER_VS_UNDEAD = 0, RANGED_ATTACK_POWER = 0, DEFENSE = 2.61,
+                            THREAT_REDUCTION = 0, HP5 = 0, MP5 = 0, HEALTH = 0.1, HOLY_DAMAGE = 0,
                         },
                     },
                 },
@@ -269,20 +211,17 @@ EverGear.SPEC_PROFILES = {
                     id = "threat",
                     name = "Threat",
                     profile = {
-                        stats = { STRENGTH = 2, AGILITY = 1.05, STAMINA = 0, INTELLECT = 0, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 7.5, rangedDpsWeight = 0,
+                        stats = { STRENGTH = 2, AGILITY = 1.05, STAMINA = 0, INTELLECT = 0, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 7.5, rangedDpsWeight = 0, avgDamageWeight = 0, slowWeaponWeight = 0, rangedSpeedWeight = 0,
                         secondary = {
-                            SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0,
-                            SPELL_HASTE = 0, MANA_REGEN = 0, SPELL_PENETRATION = 0, SPELL_DAMAGE = 0,
-                            FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0, FROST_DAMAGE = 0,
-                            NATURE_DAMAGE = 0,
-                            ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0, FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0,
-                            SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0, SPELL_DAMAGE_REDUCTION = 0,
-                            DODGE_CHANCE = 0, PARRY_CHANCE = 7.47, BLOCK_CHANCE = 0,
-                            BLOCK_VALUE = 0.9, ATTACK_POWER = 1, HIT_CHANCE = 27, DODGE_PARRY_REDUCTION = 40.5,
-                            CRIT_CHANCE = 22, HASTE = 0, ARMOR_PENETRATION = 0,
-                            DEFENSE = 0.22, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0, ATTACK_POWER_VS_HUMANOIDS = 0,
-                            ATTACK_POWER_VS_UNDEAD = 0, RANGED_ATTACK_POWER = 0, THREAT_REDUCTION = 0,
-                            HP5 = 0, MP5 = 0,
+                            SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
+                            SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
+                            FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
+                            FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
+                            SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 1, HIT_CHANCE = 27, DODGE_PARRY_REDUCTION = 0,
+                            CRIT_CHANCE = 22, HASTE = 0, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 7.47,
+                            BLOCK_CHANCE = 0, BLOCK_VALUE = 0.9, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
+                            ATTACK_POWER_VS_HUMANOIDS = 0, ATTACK_POWER_VS_UNDEAD = 0, RANGED_ATTACK_POWER = 0, DEFENSE = 0.22,
+                            THREAT_REDUCTION = 0, HP5 = 0, MP5 = 0, HEALTH = 0, HOLY_DAMAGE = 0,
                         },
                     },
                 },

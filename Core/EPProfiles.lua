@@ -541,7 +541,7 @@ local SU_SECONDARY = {
     arcaneDamage = "ARCANE_DAMAGE", fireDamage = "FIRE_DAMAGE", frostDamage = "FROST_DAMAGE",
     natureDamage = "NATURE_DAMAGE", shadowDamage = "SHADOW_DAMAGE", holyDamage = "HOLY_DAMAGE",
     spellPen = "SPELL_PENETRATION", mp5 = "MP5", mana = "MANA_REGEN", health = "HEALTH",
-    rangedAttackPower = "RANGED_ATTACK_POWER",
+    rangedAttackPower = "RANGED_ATTACK_POWER", parry = "PARRY_CHANCE", blockValue = "BLOCK_VALUE",
 }
 local SU_PHYSICAL = { hit = "HIT_CHANCE", crit = "CRIT_CHANCE", haste = "HASTE" }
 local SU_SPELL = { hit = "SPELL_HIT_CHANCE", crit = "SPELL_CRIT_CHANCE", haste = "SPELL_HASTE" }
@@ -562,7 +562,7 @@ end
 local function IsSixtyUpgradesTable(decoded)
     if decoded.weights ~= nil then return false end
     local function known(key)
-        if SU_STATS[key] or SU_SECONDARY[key] or SU_PHYSICAL[key] then return true end
+        if SU_STATS[key] or SU_SECONDARY[key] or SU_PHYSICAL[key] or key == "blockValueBonus" then return true end
         for _, pair in ipairs(SU_SCALARS) do if pair[1] == key then return true end end
         return false
     end
@@ -589,6 +589,19 @@ function EverGear:SixtyUpgradesToWeights(su, classToken, specName)
 
     local hitMap = SuUsesSpellStats(classToken, specName) and SU_SPELL or SU_PHYSICAL
     local ignored, notes, seen = {}, {}, {}
+    -- "blockValueBonus" is just Block Value (like armorBonus is just Armor);
+    -- "blockValue" wins if both are present and differ.
+    if su.blockValueBonus ~= nil then
+        local copy = {}
+        for key, value in pairs(su) do copy[key] = value end
+        if copy.blockValue == nil then
+            copy.blockValue = su.blockValueBonus
+        elseif copy.blockValue ~= su.blockValueBonus then
+            notes[#notes + 1] = "\"blockValueBonus\" differs from \"blockValue\"; used \"blockValue\"."
+        end
+        copy.blockValueBonus = nil
+        su = copy
+    end
     local keys = {}
     for key in pairs(su) do keys[#keys + 1] = key end
     table.sort(keys)
@@ -638,6 +651,7 @@ function EverGear:WeightsToSixtyUpgrades(weights, classToken, specName)
     for suKey, key in pairs(hitMap) do
         put(suKey, weights.secondary and weights.secondary[key])
     end
+    if out.blockValue then out.blockValueBonus = out.blockValue end
     put("armor", weights.armorWeight)
     put("armorBonus", weights.armorWeight)
     put("dps", weights.dpsWeight)
