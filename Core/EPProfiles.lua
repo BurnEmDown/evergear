@@ -540,6 +540,7 @@ local SU_SECONDARY = {
     arcaneDamage = "ARCANE_DAMAGE", fireDamage = "FIRE_DAMAGE", frostDamage = "FROST_DAMAGE",
     natureDamage = "NATURE_DAMAGE", shadowDamage = "SHADOW_DAMAGE",
     spellPen = "SPELL_PENETRATION", mp5 = "MP5", mana = "MANA_REGEN", health = "HEALTH",
+    rangedAttackPower = "RANGED_ATTACK_POWER",
 }
 local SU_PHYSICAL = { hit = "HIT_CHANCE", crit = "CRIT_CHANCE", haste = "HASTE" }
 local SU_SPELL = { hit = "SPELL_HIT_CHANCE", crit = "SPELL_CRIT_CHANCE", haste = "SPELL_HASTE" }
@@ -547,7 +548,14 @@ local SU_SPELL = { hit = "SPELL_HIT_CHANCE", crit = "SPELL_CRIT_CHANCE", haste =
 local SU_SCALARS = {
     { "armor", "armorWeight" }, { "armorBonus", "armorWeight" },
     { "dps", "dpsWeight" }, { "weaponDamage", "avgDamageWeight" },
+    { "rangedDps", "rangedDpsWeight" },
 }
+-- Hunters' Haste weight is sixtyupgrades' "rangedSpeed" (it means the Haste
+-- stat, not the weapon's own speed). If a Hunter JSON has both "haste" and
+-- "rangedSpeed", rangedSpeed is the one used. Other classes only have "haste".
+local function SuHasteKey(classToken)
+    return classToken == "HUNTER" and "rangedSpeed" or "haste"
+end
 
 local function SuUsesSpellStats(classToken, specName)
     local role = EverGear:GetRoleForSpec(classToken, specName)
@@ -557,7 +565,7 @@ end
 local function IsSixtyUpgradesTable(decoded)
     if decoded.weights ~= nil then return false end
     local function known(key)
-        if SU_STATS[key] or SU_SECONDARY[key] or SU_PHYSICAL[key] then return true end
+        if SU_STATS[key] or SU_SECONDARY[key] or SU_PHYSICAL[key] or key == "rangedSpeed" then return true end
         for _, pair in ipairs(SU_SCALARS) do if pair[1] == key then return true end end
         return false
     end
@@ -584,6 +592,17 @@ function EverGear:SixtyUpgradesToWeights(su, classToken, specName)
 
     local hitMap = SuUsesSpellStats(classToken, specName) and SU_SPELL or SU_PHYSICAL
     local ignored, notes, seen = {}, {}, {}
+    -- rangedSpeed is the Haste weight (see SuHasteKey); when it is present
+    -- it replaces a plain "haste" value.
+    if su.rangedSpeed ~= nil then
+        local copy = {}
+        for key, value in pairs(su) do copy[key] = value end
+        if copy.haste ~= nil then
+            notes[#notes + 1] = "\"haste\" ignored; \"rangedSpeed\" is used as the Haste weight."
+        end
+        copy.haste, copy.rangedSpeed = su.rangedSpeed, nil
+        su = copy
+    end
     local keys = {}
     for key in pairs(su) do keys[#keys + 1] = key end
     table.sort(keys)
@@ -630,11 +649,15 @@ function EverGear:WeightsToSixtyUpgrades(weights, classToken, specName)
     for suKey, key in pairs(SU_STATS) do put(suKey, weights.stats and weights.stats[key]) end
     for suKey, key in pairs(SU_SECONDARY) do put(suKey, weights.secondary and weights.secondary[key]) end
     local hitMap = SuUsesSpellStats(classToken, specName) and SU_SPELL or SU_PHYSICAL
-    for suKey, key in pairs(hitMap) do put(suKey, weights.secondary and weights.secondary[key]) end
+    for suKey, key in pairs(hitMap) do
+        if suKey == "haste" then suKey = SuHasteKey(classToken) end
+        put(suKey, weights.secondary and weights.secondary[key])
+    end
     put("armor", weights.armorWeight)
     put("armorBonus", weights.armorWeight)
     put("dps", weights.dpsWeight)
     put("weaponDamage", weights.avgDamageWeight)
+    put("rangedDps", weights.rangedDpsWeight)
     return out
 end
 
