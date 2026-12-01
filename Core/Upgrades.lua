@@ -158,9 +158,9 @@ EverGear.SPEC_PROFILES = {
             -- A stat the source JSON omits is an explicit 0.
             stats = { STRENGTH = 2.2, AGILITY = 1.91, STAMINA = 0, INTELLECT = 0, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 16.65, rangedDpsWeight = 0, avgDamageWeight = 0, slowWeaponWeight = 50, rangedSpeedWeight = 0,
             secondary = {
-                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 51.6, SPELL_CRIT_CHANCE = 34.81, SPELL_HASTE = 10.24,
-                MANA_REGEN = 0, SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0,
-                ARCANE_DAMAGE = 0, FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
+                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
+                SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
+                FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
                 FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 1, HIT_CHANCE = 51.6, DODGE_PARRY_REDUCTION = 15.88,
                 CRIT_CHANCE = 34.81, HASTE = 10.24, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
@@ -174,9 +174,9 @@ EverGear.SPEC_PROFILES = {
             -- A stat the source JSON omits is an explicit 0.
             stats = { STRENGTH = 2.2, AGILITY = 1.98, STAMINA = 0, INTELLECT = 0, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 10.5, rangedDpsWeight = 0, avgDamageWeight = 0, slowWeaponWeight = 50, rangedSpeedWeight = 0,
             secondary = {
-                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 17.64, SPELL_CRIT_CHANCE = 35.24, SPELL_HASTE = 18.75,
-                MANA_REGEN = 0, SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0,
-                ARCANE_DAMAGE = 0, FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
+                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
+                SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
+                FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
                 FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 1, HIT_CHANCE = 17.64, DODGE_PARRY_REDUCTION = 24.22,
                 CRIT_CHANCE = 35.24, HASTE = 18.75, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
@@ -213,7 +213,7 @@ EverGear.SPEC_PROFILES = {
                     profile = {
                         stats = { STRENGTH = 2, AGILITY = 1.05, STAMINA = 0, INTELLECT = 0, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 7.5, rangedDpsWeight = 0, avgDamageWeight = 0, slowWeaponWeight = 0, rangedSpeedWeight = 0,
                         secondary = {
-                            SPELL_HEALING = 0, SPELL_HIT_CHANCE = 27, SPELL_CRIT_CHANCE = 22, SPELL_HASTE = 0, MANA_REGEN = 0,
+                            SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
                             SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
                             FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
                             FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
@@ -271,9 +271,9 @@ EverGear.SPEC_PROFILES = {
             -- A stat the source JSON omits is an explicit 0.
             stats = { STRENGTH = 2.4, AGILITY = 1.91, STAMINA = 0, INTELLECT = 1.48, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 14.14, rangedDpsWeight = 0, avgDamageWeight = 0, slowWeaponWeight = 50, rangedSpeedWeight = 0,
             secondary = {
-                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 8.9, SPELL_CRIT_CHANCE = 38.07, SPELL_HASTE = 36.14,
-                MANA_REGEN = 0, SPELL_PENETRATION = 0, SPELL_DAMAGE = 1.95, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0,
-                ARCANE_DAMAGE = 0, FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
+                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
+                SPELL_PENETRATION = 0, SPELL_DAMAGE = 1.95, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
+                FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
                 FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 1, HIT_CHANCE = 8.9, DODGE_PARRY_REDUCTION = 54.42,
                 CRIT_CHANCE = 38.07, HASTE = 36.14, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
@@ -289,9 +289,9 @@ EverGear.SPEC_PROFILES = {
             -- A stat the source JSON omits is an explicit 0.
             stats = { STRENGTH = 0, AGILITY = 2.94, STAMINA = 0, INTELLECT = 1.88, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 0, rangedDpsWeight = 9.68, avgDamageWeight = 0, slowWeaponWeight = 0, rangedSpeedWeight = 100,
             secondary = {
-                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 37.06, SPELL_CRIT_CHANCE = 35.82, SPELL_HASTE = 22.06,
-                MANA_REGEN = 0, SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0,
-                ARCANE_DAMAGE = 0, FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
+                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
+                SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
+                FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
                 FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 1, HIT_CHANCE = 37.06, DODGE_PARRY_REDUCTION = 0,
                 CRIT_CHANCE = 35.82, HASTE = 22.06, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
@@ -305,9 +305,9 @@ EverGear.SPEC_PROFILES = {
             -- A stat the source JSON omits is an explicit 0.
             stats = { STRENGTH = 0, AGILITY = 2.94, STAMINA = 0, INTELLECT = 1.88, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 0, rangedDpsWeight = 9.68, avgDamageWeight = 0, slowWeaponWeight = 0, rangedSpeedWeight = 100,
             secondary = {
-                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 37.06, SPELL_CRIT_CHANCE = 35.82, SPELL_HASTE = 22.06,
-                MANA_REGEN = 0, SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0,
-                ARCANE_DAMAGE = 0, FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
+                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
+                SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
+                FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
                 FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 1, HIT_CHANCE = 37.06, DODGE_PARRY_REDUCTION = 0,
                 CRIT_CHANCE = 35.82, HASTE = 22.06, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
@@ -347,9 +347,9 @@ EverGear.SPEC_PROFILES = {
             -- A stat the source JSON omits is an explicit 0.
             stats = { STRENGTH = 1.1, AGILITY = 1.96, STAMINA = 0, INTELLECT = 0, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 7.34, rangedDpsWeight = 0, avgDamageWeight = 9.61, slowWeaponWeight = 50, rangedSpeedWeight = 0,
             secondary = {
-                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 20.25, SPELL_CRIT_CHANCE = 26.53, SPELL_HASTE = 14.78,
-                MANA_REGEN = 0, SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0,
-                ARCANE_DAMAGE = 0, FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
+                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
+                SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
+                FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
                 FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 1, HIT_CHANCE = 20.25, DODGE_PARRY_REDUCTION = 25.62,
                 CRIT_CHANCE = 26.53, HASTE = 14.78, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
@@ -363,9 +363,9 @@ EverGear.SPEC_PROFILES = {
             -- A stat the source JSON omits is an explicit 0.
             stats = { STRENGTH = 1.1, AGILITY = 1.89, STAMINA = 0, INTELLECT = 0, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 10.1, rangedDpsWeight = 0, avgDamageWeight = 7.71, slowWeaponWeight = 50, rangedSpeedWeight = 0,
             secondary = {
-                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 18.86, SPELL_CRIT_CHANCE = 21.96, SPELL_HASTE = 12.38,
-                MANA_REGEN = 0, SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0,
-                ARCANE_DAMAGE = 0, FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
+                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
+                SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
+                FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
                 FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 1, HIT_CHANCE = 18.86, DODGE_PARRY_REDUCTION = 22.3,
                 CRIT_CHANCE = 21.96, HASTE = 12.38, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
@@ -379,9 +379,9 @@ EverGear.SPEC_PROFILES = {
             -- A stat the source JSON omits is an explicit 0.
             stats = { STRENGTH = 1.1, AGILITY = 1.87, STAMINA = 0, INTELLECT = 0, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 8.19, rangedDpsWeight = 0, avgDamageWeight = 8.07, slowWeaponWeight = 50, rangedSpeedWeight = 0,
             secondary = {
-                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 16.11, SPELL_CRIT_CHANCE = 21.82, SPELL_HASTE = 13.58,
-                MANA_REGEN = 0, SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0,
-                ARCANE_DAMAGE = 0, FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
+                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
+                SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
+                FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
                 FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 1, HIT_CHANCE = 16.11, DODGE_PARRY_REDUCTION = 23.05,
                 CRIT_CHANCE = 21.82, HASTE = 13.58, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
@@ -464,9 +464,9 @@ EverGear.SPEC_PROFILES = {
             -- A stat the source JSON omits is an explicit 0.
             stats = { STRENGTH = 2.2, AGILITY = 1.66, STAMINA = 0, INTELLECT = 2.24, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 14.42, rangedDpsWeight = 0, avgDamageWeight = 0, slowWeaponWeight = 50, rangedSpeedWeight = 0,
             secondary = {
-                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 23.82, SPELL_CRIT_CHANCE = 40.25, SPELL_HASTE = 24.58,
-                MANA_REGEN = 0, SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0,
-                ARCANE_DAMAGE = 0, FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
+                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
+                SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
+                FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
                 FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 1, HIT_CHANCE = 23.82, DODGE_PARRY_REDUCTION = 51.28,
                 CRIT_CHANCE = 40.25, HASTE = 24.58, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
@@ -615,9 +615,9 @@ EverGear.SPEC_PROFILES = {
             -- A stat the source JSON omits is an explicit 0.
             stats = { STRENGTH = 2.434, AGILITY = 2.684, STAMINA = 0, INTELLECT = 0, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 8.779, rangedDpsWeight = 0, avgDamageWeight = 7.635, slowWeaponWeight = 0, rangedSpeedWeight = 0,
             secondary = {
-                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 21.361, SPELL_CRIT_CHANCE = 29.016, SPELL_HASTE = 16.111,
-                MANA_REGEN = 0, SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0,
-                ARCANE_DAMAGE = 0, FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
+                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
+                SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
+                FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
                 FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 1, HIT_CHANCE = 21.361, DODGE_PARRY_REDUCTION = 20.098,
                 CRIT_CHANCE = 29.016, HASTE = 16.111, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
@@ -631,9 +631,9 @@ EverGear.SPEC_PROFILES = {
             -- A stat the source JSON omits is an explicit 0.
             stats = { STRENGTH = 0.485, AGILITY = 0.432, STAMINA = 1, INTELLECT = 0, SPIRIT = 0 }, armorWeight = 0.173, dpsWeight = 3.084, rangedDpsWeight = 0, avgDamageWeight = 1.363, slowWeaponWeight = 0, rangedSpeedWeight = 0,
             secondary = {
-                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 6.858, SPELL_CRIT_CHANCE = 5.071, SPELL_HASTE = 3.57,
-                MANA_REGEN = 0, SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0,
-                ARCANE_DAMAGE = 0, FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
+                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
+                SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
+                FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
                 FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 0.22, HIT_CHANCE = 6.858, DODGE_PARRY_REDUCTION = 17.707,
                 CRIT_CHANCE = 5.071, HASTE = 3.57, ARMOR_PENETRATION = 0, DODGE_CHANCE = 1.285, PARRY_CHANCE = 0,

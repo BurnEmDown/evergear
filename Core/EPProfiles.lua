@@ -544,10 +544,11 @@ local SU_SECONDARY = {
     rangedAttackPower = "RANGED_ATTACK_POWER", parry = "PARRY_CHANCE", blockValue = "BLOCK_VALUE",
 }
 -- The game has one Hit, one Crit and one Haste stat, and each applies to both
--- spells and melee/ranged attacks. So sixtyupgrades' hit/crit/haste set BOTH
--- the plain stat (what nearly every item grants) and the spell-only variant
--- (the few items whose tooltip says "with spells"), for every spec. Export
--- reads the plain stat, falling back to the spell one.
+-- spells and melee/ranged attacks. So sixtyupgrades' hit/crit/haste always set
+-- the plain stat (what nearly every item grants). Caster and healer specs ALSO
+-- set the spell-only variant (the few effects that say "spell"), so those are
+-- valued for them; physical specs leave it at 0 so spell-only gear is never
+-- suggested to them. Export reads the plain stat, falling back to the spell one.
 local SU_RATINGS = {
     hit = { "HIT_CHANCE", "SPELL_HIT_CHANCE" },
     crit = { "CRIT_CHANCE", "SPELL_CRIT_CHANCE" },
@@ -561,6 +562,11 @@ local SU_SCALARS = {
     -- Melee weapon speed (per point of speed, so a higher weight prefers a slower weapon).
     { "speed", "slowWeaponWeight" },
 }
+
+local function SuUsesSpellStats(classToken, specName)
+    local role = EverGear:GetRoleForSpec(classToken, specName)
+    return role == "Caster DPS" or role == "Healer"
+end
 
 local function IsSixtyUpgradesTable(decoded)
     if decoded.weights ~= nil then return false end
@@ -590,6 +596,7 @@ function EverGear:SixtyUpgradesToWeights(su, classToken, specName)
     for key in pairs(base.secondary) do weights.secondary[key] = 0 end
     for _, key in ipairs(SCALAR_WEIGHT_KEYS) do weights[key] = 0 end
 
+    local spellStats = SuUsesSpellStats(classToken, specName)
     local ignored, notes, seen = {}, {}, {}
     -- "blockValueBonus" is just Block Value (like armorBonus is just Armor);
     -- "blockValue" wins if both are present and differ.
@@ -618,9 +625,8 @@ function EverGear:SixtyUpgradesToWeights(su, classToken, specName)
         elseif SU_SECONDARY[key] then
             weights.secondary[SU_SECONDARY[key]] = clamped
         elseif SU_RATINGS[key] then
-            for _, statKey in ipairs(SU_RATINGS[key]) do
-                weights.secondary[statKey] = clamped
-            end
+            weights.secondary[SU_RATINGS[key][1]] = clamped
+            if spellStats then weights.secondary[SU_RATINGS[key][2]] = clamped end
         else
             local handled = false
             for _, pair in ipairs(SU_SCALARS) do
