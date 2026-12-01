@@ -828,7 +828,7 @@ local exportHint = exportPopup:CreateFontString(nil, "OVERLAY", "GameFontHighlig
 exportHint:SetPoint("TOP", exportSubtitle, "BOTTOM", 0, -8)
 exportHint:SetWidth(380)
 exportHint:SetJustifyH("CENTER")
-exportHint:SetText("Already selected -- press Ctrl+C to copy, then paste it into a file of your own.")
+exportHint:SetText("Already selected -- press Ctrl+C to copy.")
 exportHint:SetTextColor(unpack(PARCHMENT))
 
 local exportBoxPanel, exportEditBox = CreateScrollingTextPanel(exportPopup, 388, 190)
@@ -859,7 +859,7 @@ function EverGear:ShowExportProfilePopup(classToken, specName, profileId, weight
         if p.id == profileId then profileName = p.name end
     end
     exportSubtitle:SetText(HumanizeClassToken(classToken) .. " - " .. specName .. " - " .. profileName)
-    currentExportText = self:SerializeProfile(classToken, specName, profileName, weights)
+    currentExportText = self:SerializeProfileAs("sixtyupgrades", classToken, specName, profileName, weights)
     exportEditBox:SetText(currentExportText)
     CloseOtherProfilePopups(exportPopup)
     exportPopup:Show()
@@ -987,12 +987,20 @@ StaticPopupDialogs["EVERGEAR_IMPORT_NAME_COLLISION"] = {
 }
 
 importImportButton:SetScript("OnClick", function()
-    local data, err = EverGear:DeserializeProfile(importEditBox:GetText())
+    local data, err = EverGear:DeserializeProfile(importEditBox:GetText(), editorClassToken, editorSpecName)
     if not data then
         importErrorText:SetText(err or "Couldn't import that profile.")
         return
     end
     importErrorText:SetText("")
+    -- A sixtyupgrades import can carry keys this addon has no stat for; say so
+    -- rather than dropping them silently.
+    if data.ignored and #data.ignored > 0 then
+        print("|cffffd100EverGear:|r ignored unrecognized keys in the imported weights: " .. table.concat(data.ignored, ", "))
+    end
+    for _, note in ipairs(data.notes or {}) do
+        print("|cffffd100EverGear:|r " .. note)
+    end
     local name = TrimToLength(strtrim(data.name or ""), EverGear.MAX_PROFILE_NAME_LENGTH)
     if name == "" then name = "Imported Profile" end
     if ImportNameCollides(editorClassToken, editorSpecName, name) then

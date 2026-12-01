@@ -1,5 +1,41 @@
 # Changelog
 
+## [0.7.0] - 2026-12-01
+
+### Added
+- EP Profiles can be exported and imported as sixtyupgrades JSON. The
+  profile editor's Export gives you the JSON, and Import accepts it. Keys
+  the addon does not use are listed in chat when you import.
+- Health is now a stat you can weight in EP Profiles.
+- Ranged Weapon Speed is a new weight in EP Profiles, for ranged weapons.
+- Gear Sets: a "Copy equipped" button replaces the selected set with
+  everything you are wearing, including shirt, tabard and enchants.
+- Gear Sets can be imported from and exported to WoWSims JSON.
+- Filters: a PvP rank slider (0 to 14) under Sources. "Only what my rank
+  allows" uses it, and a "Game rank" button goes back to your real rank.
+- Dozens of new items from Dire Maul, Blackrock Spire, Blackmaw Hold,
+  Mount Hyjal, Shaper's Terrace, Scholomance, the Temple of Atal'Hakkar,
+  and many Blacksmithing, Leatherworking, Enchanting, Engineering and
+  Tailoring crafts.
+
+### Changed
+- All default EP Profiles have new weights, except Hunter Survival and
+  Paladin Protection, which keep their old ones. Custom profiles you saved
+  earlier are not changed.
+- Hit, Crit and Haste weights now apply to the single in-game stat. Caster
+  and healer profiles also value the few spell-only versions of these
+  stats, and physical profiles ignore them. This fixes caster upgrades
+  being ranked too low.
+- Epic Premier PvP armor now needs the rank of its upgrade seal (Rank 8
+  for wrists and belts up to Rank 13 for head and chest), so the rank
+  filter hides it until you reach that rank. Blue Premier pieces still
+  need no rank.
+- Dungeon Set 2 (tier 0.5) pieces are restricted to their class.
+
+### Fixed
+- Mount Hyjal and Dire Maul items showed with wrong or missing sources and
+  levels.
+
 ## [0.6.0] - 2026-11-23
 
 ### Added
