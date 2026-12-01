@@ -543,8 +543,17 @@ local SU_SECONDARY = {
     spellPen = "SPELL_PENETRATION", mp5 = "MP5", mana = "MANA_REGEN", health = "HEALTH",
     rangedAttackPower = "RANGED_ATTACK_POWER", parry = "PARRY_CHANCE", blockValue = "BLOCK_VALUE",
 }
-local SU_PHYSICAL = { hit = "HIT_CHANCE", crit = "CRIT_CHANCE", haste = "HASTE" }
-local SU_SPELL = { hit = "SPELL_HIT_CHANCE", crit = "SPELL_CRIT_CHANCE", haste = "SPELL_HASTE" }
+-- The game has one Hit, one Crit and one Haste stat, and each applies to both
+-- spells and melee/ranged attacks. So sixtyupgrades' hit/crit/haste always set
+-- the plain stat (what nearly every item grants). Caster and healer specs ALSO
+-- set the spell-only variant (the few effects that say "spell"), so those are
+-- valued for them; physical specs leave it at 0 so spell-only gear is never
+-- suggested to them. Export reads the plain stat, falling back to the spell one.
+local SU_RATINGS = {
+    hit = { "HIT_CHANCE", "SPELL_HIT_CHANCE" },
+    crit = { "CRIT_CHANCE", "SPELL_CRIT_CHANCE" },
+    haste = { "HASTE", "SPELL_HASTE" },
+}
 -- "armor" is listed first so it wins if "armor" and "armorBonus" ever differ.
 local SU_SCALARS = {
     { "armor", "armorWeight" }, { "armorBonus", "armorWeight" },
@@ -562,7 +571,7 @@ end
 local function IsSixtyUpgradesTable(decoded)
     if decoded.weights ~= nil then return false end
     local function known(key)
-        if SU_STATS[key] or SU_SECONDARY[key] or SU_PHYSICAL[key] or key == "blockValueBonus" then return true end
+        if SU_STATS[key] or SU_SECONDARY[key] or SU_RATINGS[key] or key == "blockValueBonus" then return true end
         for _, pair in ipairs(SU_SCALARS) do if pair[1] == key then return true end end
         return false
     end
@@ -587,7 +596,7 @@ function EverGear:SixtyUpgradesToWeights(su, classToken, specName)
     for key in pairs(base.secondary) do weights.secondary[key] = 0 end
     for _, key in ipairs(SCALAR_WEIGHT_KEYS) do weights[key] = 0 end
 
-    local hitMap = SuUsesSpellStats(classToken, specName) and SU_SPELL or SU_PHYSICAL
+    local spellStats = SuUsesSpellStats(classToken, specName)
     local ignored, notes, seen = {}, {}, {}
     -- "blockValueBonus" is just Block Value (like armorBonus is just Armor);
     -- "blockValue" wins if both are present and differ.
@@ -615,8 +624,9 @@ function EverGear:SixtyUpgradesToWeights(su, classToken, specName)
             weights.stats[SU_STATS[key]] = clamped
         elseif SU_SECONDARY[key] then
             weights.secondary[SU_SECONDARY[key]] = clamped
-        elseif hitMap[key] then
-            weights.secondary[hitMap[key]] = clamped
+        elseif SU_RATINGS[key] then
+            weights.secondary[SU_RATINGS[key][1]] = clamped
+            if spellStats then weights.secondary[SU_RATINGS[key][2]] = clamped end
         else
             local handled = false
             for _, pair in ipairs(SU_SCALARS) do
@@ -647,9 +657,11 @@ function EverGear:WeightsToSixtyUpgrades(weights, classToken, specName)
     end
     for suKey, key in pairs(SU_STATS) do put(suKey, weights.stats and weights.stats[key]) end
     for suKey, key in pairs(SU_SECONDARY) do put(suKey, weights.secondary and weights.secondary[key]) end
-    local hitMap = SuUsesSpellStats(classToken, specName) and SU_SPELL or SU_PHYSICAL
-    for suKey, key in pairs(hitMap) do
-        put(suKey, weights.secondary and weights.secondary[key])
+    for suKey, keys in pairs(SU_RATINGS) do
+        local secondary = weights.secondary or {}
+        local value = secondary[keys[1]]
+        if type(value) ~= "number" or value == 0 then value = secondary[keys[2]] end
+        put(suKey, value)
     end
     if out.blockValue then out.blockValueBonus = out.blockValue end
     put("armor", weights.armorWeight)
