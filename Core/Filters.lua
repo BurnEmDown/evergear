@@ -247,10 +247,12 @@ local function ReputationFactions()
     local seen, list = {}, {}
     for _, item in pairs(EverGear.Items) do
         local source = item.source
-        if source and source.type == "reputation" and source.repFactionId and not seen[source.repFactionId]
-            and (not source.faction or source.faction == playerFaction) then
-            seen[source.repFactionId] = true
-            list[#list + 1] = { id = source.repFactionId, name = source.repFaction or "?" }
+        if source and source.type == "reputation" and (not source.faction or source.faction == playerFaction) then
+            local name, id = EverGear:GetRepRequirement(source, playerFaction)
+            if id and not seen[id] then
+                seen[id] = true
+                list[#list + 1] = { id = id, name = name or "?" }
+            end
         end
     end
     table.sort(list, function(a, b) return a.name < b.name end)
