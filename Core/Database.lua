@@ -111,6 +111,18 @@ function EverGear:GetVendorsByPreference(item)
     return vendors
 end
 
+-- The reputation a reputation source needs from a player of this faction: the faction's name
+-- and id. Most items name one faction (source.repFaction / repFactionId). A few, the Alterac
+-- Valley rewards sold to both sides, name one per side in source.repByFaction
+-- ({ Alliance = { repFaction, repFactionId }, Horde = { ... } }); source.repFaction /
+-- repFactionId stay set as the fallback when the player's faction can't be read.
+function EverGear:GetRepRequirement(source, faction)
+    local byFaction = source.repByFaction
+    local entry = byFaction and faction and byFaction[faction]
+    if entry then return entry.repFaction, entry.repFactionId end
+    return source.repFaction, source.repFactionId
+end
+
 -- False when only the other faction can get the item: a faction-locked source
 -- (source.faction), or a vendor item none of whose vendors serve this faction.
 function EverGear:IsSourceAvailableToFaction(item, faction)

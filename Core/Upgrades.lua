@@ -1369,10 +1369,11 @@ local function PassesFilterPanels(self, item, charDB, ignoreZone)
         local pvpFilter = charDB.pvpFilter or {}
         if pvpFilter.hidden and item.source.battleground then return false end
         local reputationFilter = charDB.reputationFilter or {}
-        if (reputationFilter.hiddenFactions or {})[item.source.repFactionId] then return false end
+        local _, repFactionId = self:GetRepRequirement(item.source, self:GetPlayerInfo().faction)
+        if (reputationFilter.hiddenFactions or {})[repFactionId] then return false end
         local needed = self.STANDING_IDS[item.source.standing]
         local ignoreStanding = reputationFilter.ignoreStanding
-        if needed and not ignoreStanding and needed > self:GetPlayerStanding(item.source.repFactionId) then
+        if needed and not ignoreStanding and needed > self:GetPlayerStanding(repFactionId) then
             return false
         end
     end
@@ -1682,7 +1683,8 @@ local function SingleSourceSummary(self, item, source)
     elseif source.type == "reputation" then
         -- e.g. "Arathi Basin: The Defilers - Honored", or for a reputation
         -- vendor "Stranglethorn Vale (Gezzy Gunkgear: Booty Bay - Honored)".
-        local what = (source.repFaction or "Reputation") .. (source.standing and (" - " .. source.standing) or "")
+        local repFaction = self:GetRepRequirement(source, self:GetPlayerInfo().faction)
+        local what = (repFaction or "Reputation") .. (source.standing and (" - " .. source.standing) or "")
         if source.battleground then return source.battleground .. ": " .. what end
         if source.name then what = source.name .. ": " .. what end
         return source.zone and (source.zone .. " (" .. what .. ")") or what

@@ -172,7 +172,7 @@ local pvpCheck = Checkbox(sourcesPage, "EverGearFilter_pvp", "PvP", 16, y,
     function() return not Table("pvpFilter").hidden end,
     function(on) Table("pvpFilter").hidden = not on or nil end)
 Tooltip(pvpCheck, "PvP", "Gear from the PvP honor vendors, bought with Honor and Marks of Honor, and from the "
-    .. "battleground reputation vendors (Arathi Basin, Alterac Valley, Darkspear Islands).")
+    .. "battleground reputation vendors (Arathi Basin, Alterac Valley, Warsong Gulch, Darkspear Islands).")
 table.insert(sourceChecks, pvpCheck)
 y = y - ROW
 local pvpRankCheck = Checkbox(sourcesPage, "EverGearFilterPvPRank", "Only what my rank allows", 16 + INDENT, y + 2,
@@ -247,10 +247,12 @@ local function ReputationFactions()
     local seen, list = {}, {}
     for _, item in pairs(EverGear.Items) do
         local source = item.source
-        if source and source.type == "reputation" and source.repFactionId and not seen[source.repFactionId]
-            and (not source.faction or source.faction == playerFaction) then
-            seen[source.repFactionId] = true
-            list[#list + 1] = { id = source.repFactionId, name = source.repFaction or "?" }
+        if source and source.type == "reputation" and (not source.faction or source.faction == playerFaction) then
+            local name, id = EverGear:GetRepRequirement(source, playerFaction)
+            if id and not seen[id] then
+                seen[id] = true
+                list[#list + 1] = { id = id, name = name or "?" }
+            end
         end
     end
     table.sort(list, function(a, b) return a.name < b.name end)
