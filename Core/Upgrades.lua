@@ -1632,8 +1632,9 @@ local function SingleSourceSummary(self, item, source)
             local playerFaction = self:GetPlayerInfo().faction
             questName = (playerFaction and source.questByFaction[playerFaction]) or questName
         end
-        if source.zone then
-            return source.zone .. " (Quest: " .. questName .. ")"
+        local questZone = self:GetSourceZone(source, self:GetPlayerInfo().faction)
+        if questZone then
+            return questZone .. " (Quest: " .. questName .. ")"
         end
         return "Quest: " .. questName
     elseif source.type == "dungeonDrop" or source.type == "raidDrop" then

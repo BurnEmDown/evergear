@@ -147,11 +147,34 @@ function EverGear:GetAllSources(item)
     return sources
 end
 
+-- The zone a source is in for a faction. source.zoneByFaction (schema.md) gives
+-- one zone per faction, e.g. a quest-giver in Orgrimmar for the Horde and in
+-- Ironforge for the Alliance; without it, or when the faction can't be read,
+-- source.zone.
+function EverGear:GetSourceZone(source, faction)
+    if not source then return nil end
+    if source.zoneByFaction and faction and source.zoneByFaction[faction] then
+        return source.zoneByFaction[faction]
+    end
+    return source.zone
+end
+
+-- Whether a source is in the zone, for either faction's zone.
+function EverGear:SourceIsInZone(source, zoneName)
+    if source.zone == zoneName then return true end
+    if source.zoneByFaction then
+        for _, zone in pairs(source.zoneByFaction) do
+            if zone == zoneName then return true end
+        end
+    end
+    return false
+end
+
 -- The source that applies in a zone: the one whose zone matches, else the
 -- primary source. Lets a zone's list name the boss that drops it there.
 function EverGear:GetSourceForZone(item, zoneName)
     for _, source in ipairs(self:GetAllSources(item)) do
-        if source.zone == zoneName then return source end
+        if self:SourceIsInZone(source, zoneName) then return source end
     end
     return item and item.source
 end
@@ -186,7 +209,7 @@ function EverGear:GetSourceZones(item, faction)
                 Add(vendor.zone)
             end
         else
-            Add(source.zone)
+            Add(self:GetSourceZone(source, faction))
         end
     end
     return zones
