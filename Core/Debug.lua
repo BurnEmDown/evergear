@@ -347,7 +347,7 @@ function EverGear:BuildLiveItemRecord(link, includeWhite)
     -- can't tell us -- so leave it empty here, never report it as a mismatch, and flag it
     -- in the capture so the quest level gets filled in.
     local itemMinLevel = (minLevel and minLevel > 1) and minLevel or nil
-    local record = { id = itemId, name = name, slot = slot, ilvl = ilvl, minLevel = itemMinLevel, confirmed = true }
+    local record = { id = itemId, name = name, slot = slot, ilvl = ilvl, minLevel = itemMinLevel, quality = quality, confirmed = true }
     local notes = {}
     if not itemMinLevel then
         notes[#notes + 1] = "game minimum level is " .. tostring(minLevel) .. " (likely a quest reward) - minLevel left empty; needs the quest's level"
@@ -436,6 +436,13 @@ function EverGear:CompareLiveToDatabase(live, db)
         if not skip and live[field] ~= db[field] and not (live[field] == nil and db[field] == nil) then
             diffs[#diffs + 1] = string.format("%s: addon %s, game %s", field, tostring(db[field]), tostring(live[field]))
         end
+    end
+
+    -- The quality (0 Poor .. 5 Legendary): the data's against the game's. An item the data
+    -- has no quality for is flagged too, so the capture carries the game's value
+    -- (overrides/quality.json in the backend).
+    if live.quality ~= nil and live.quality ~= db.quality then
+        diffs[#diffs + 1] = string.format("quality: addon %s, game %s", tostring(db.quality), tostring(live.quality))
     end
 
     -- The reputation or PvP rank the game says it needs, against a reputation / PvP
