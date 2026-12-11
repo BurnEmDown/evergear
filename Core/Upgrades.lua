@@ -1254,9 +1254,9 @@ end
 --   the standing. Battleground reputation gear (source.battleground) is
 --   also hidden with the PvP source unticked; other reputation
 --   vendors (Booty Bay, ...) aren't PvP and stay.
--- * The profession skill cap (EverGear.PROFESSION_SKILL_CAP, the beta's 225):
---   a crafted item whose recipe needs more skill can't be made by anyone yet,
---   so it's never shown, whatever the filters say.
+-- * The profession skill cap (EverGear.PROFESSION_SKILL_CAP, 225 in the beta, none
+--   now): a crafted item whose recipe needs more skill than the cap can't be made
+--   by anyone, so it's never shown, whatever the filters say.
 -- PvP rank names by faction, indexed by rank number (1-14).
 EverGear.PVP_RANK_NAMES = {
     Alliance = { "Private", "Corporal", "Sergeant", "Master Sergeant", "Sergeant Major", "Knight",

@@ -12,7 +12,7 @@
 --   * the item's level is at least enchant.minItemLevel (armor kits, scopes);
 --   * the character can use it: class (Zul'Gurub enchants), character level
 --     (enchant.reqLevel, against the look-ahead level like item upgrades);
---   * it doesn't need more profession skill than the beta's cap (225);
+--   * it doesn't need more profession skill than the cap, if there is one (EverGear.PROFESSION_SKILL_CAP; none now);
 --   * it can be had, following the same filters as item upgrades:
 --       - Enchanting formulas: Enchanting ticked in the profession filter and
 --         the Craft source type on. Anyone can have an enchanter put one on,
@@ -161,8 +161,9 @@ local function GoesInSlot(enchant, slotToken)
     return false
 end
 
--- Needs more profession skill than anyone can have right now (the beta's
--- cap, EverGear.PROFESSION_SKILL_CAP)? Such enchants are never shown.
+-- Needs more profession skill than anyone can have right now (the cap,
+-- EverGear.PROFESSION_SKILL_CAP; there is none since the beta ended)? Such
+-- enchants are never shown.
 function EverGear:IsEnchantOverSkillCap(enchant)
     local cap = self.PROFESSION_SKILL_CAP
     return cap ~= nil and (enchant.skill or 0) > cap
