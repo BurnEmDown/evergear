@@ -1352,9 +1352,22 @@ local function PassesFilterPanels(self, item, charDB, ignoreZone)
     end
     local filterKey = self:GetWeaponFilterKey(item)
     if filterKey and (charDB.weaponTypeFilter or {})[filterKey] == false then return false end
-    -- Rarity tab: an unticked quality hides its items. No quality in our data
-    -- (or gray) is never hidden.
-    if item.quality and (charDB.qualityFilter or {})[item.quality] == false then return false end
+    -- Rarity tab: an unticked quality hides its items. The quality in our data
+    -- when it has one; otherwise what the game says (once the client has the
+    -- item cached -- the UI refreshes when it arrives). Unknown, or gray, is
+    -- never hidden.
+    local qualityFilter = charDB.qualityFilter
+    if qualityFilter and next(qualityFilter) then
+        local quality = item.quality
+        if not quality then
+            local helpers = EverGear.UIHelpers
+            if helpers and helpers.SafeGetItemInfo then
+                local _, _, liveQuality = helpers.SafeGetItemInfo(item.id)
+                quality = liveQuality
+            end
+        end
+        if quality and qualityFilter[quality] == false then return false end
+    end
     local profession = item.source and item.source.type == "craft" and item.source.profession
     if profession then
         local cap = self.PROFESSION_SKILL_CAP
