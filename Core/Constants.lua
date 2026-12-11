@@ -296,10 +296,12 @@ EverGear.WEAPON_TYPE_FILTER_LIST = {
     { key = "relic",        label = "Relic" },
 }
 
--- WoW Forever beta: every profession is capped at 225 skill until the beta
--- ends. Anything that needs more (a crafted item's recipe, an enchant) stays
--- in the data but isn't shown. Set to nil when the cap is lifted.
-EverGear.PROFESSION_SKILL_CAP = 225
+-- The most profession skill anyone can have, or nil for no limit. It was 225
+-- during the WoW Forever beta, when anything that needed more (a crafted item's
+-- recipe, an enchant) stayed in the data but wasn't shown. The beta is over, so
+-- nothing is hidden for needing too much skill; set a number here to bring
+-- the limit back.
+EverGear.PROFESSION_SKILL_CAP = nil
 
 -- Professions that actually produce equippable gear -- gathering professions
 -- (Herbalism, Mining, Skinning) and consumable-only ones (Alchemy, Cooking,
