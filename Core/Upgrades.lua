@@ -1224,6 +1224,7 @@ end
 -- Suggested Upgrades applies those in UI.lua, after this, so a slot whose
 -- upgrades are all hidden by them can show "--" instead of "BIS".
 --
+-- * Rarity (charDB.qualityFilter[quality] == false hides that quality, Filters.lua)
 -- * Weapon types (EverGearDB.weaponTypeFilter[key] == false hides that type,
 --   UI.lua's weapon-type filter panel): player-chosen opt-outs, e.g. a tank
 --   who never wants two-handers suggested even though their class/spec can
@@ -1351,6 +1352,9 @@ local function PassesFilterPanels(self, item, charDB, ignoreZone)
     end
     local filterKey = self:GetWeaponFilterKey(item)
     if filterKey and (charDB.weaponTypeFilter or {})[filterKey] == false then return false end
+    -- Rarity tab: an unticked quality hides its items. No quality in our data
+    -- (or gray) is never hidden.
+    if item.quality and (charDB.qualityFilter or {})[item.quality] == false then return false end
     local profession = item.source and item.source.type == "craft" and item.source.profession
     if profession then
         local cap = self.PROFESSION_SKILL_CAP
