@@ -1,6 +1,6 @@
 -- The Filters window: every filter in one place, opened by the Filters button
 -- on the main window's right edge (and opening on that side, like the other
--- right-hand windows). Three tabs:
+-- right-hand windows). Four tabs:
 --   * Sources: where items come from. Each source has its own extra settings
 --     right under it: Craft has the professions (and BoE Only for each), PvP
 --     has "Only what my rank allows", Reputation has "Only what my reputation
@@ -8,8 +8,10 @@
 --     character's standing and a box to show or hide that faction's gear.
 --   * Weapons: weapon types, with All / None / Usable Only.
 --   * Zones: zones and dungeons, with Show All / Show None / Current Level.
+--   * Rarity: Common, Uncommon, Rare, Epic and Legendary, each shown or hidden.
 -- Every setting is stored where it always was, so nothing a player already
--- chose is lost: charDB.filters (sources), professionFilter and
+-- chose is lost: charDB.filters (sources), qualityFilter (rarity: false hides
+-- that quality), professionFilter and
 -- professionBoEOnly, pvpFilter (hidden / ignoreRank), reputationFilter
 -- (ignoreStanding, hiddenFactions), weaponTypeFilter and zoneFilter. Upgrades.lua's
 -- PassesFilterPanels and UI.lua's RefreshUI read them.
@@ -121,8 +123,8 @@ end
 
 local pages, tabButtons, pageSizes = {}, {}, {}
 local currentTab = "sources"
-local TAB_ORDER = { "sources", "weapons", "zones" }
-local TAB_LABELS = { sources = "Sources", weapons = "Weapons", zones = "Zones" }
+local TAB_ORDER = { "sources", "weapons", "zones", "rarity" }
+local TAB_LABELS = { sources = "Sources", weapons = "Weapons", zones = "Zones", rarity = "Rarity" }
 
 for i, key in ipairs(TAB_ORDER) do
     local page = CreateFrame("Frame", nil, window)
@@ -514,6 +516,48 @@ local function RefreshWeaponsPage()
     for _, cb in ipairs(weaponChecks) do cb:SetChecked(cb.isOn()) end
 end
 
+-- ===== Rarity tab =====
+-- One row per item quality, in the quality's own color. An unticked row hides
+-- every item of that quality (the quality in the item data, so it doesn't
+-- change as the game's item cache fills in). Items with no quality in our data,
+-- and gray (Poor) items, are never hidden by it. Stored as
+-- charDB.qualityFilter[quality] = false.
+
+local rarityPage = pages.rarity
+local RARITY_ENTRIES = {
+    { quality = 1, label = "Common" },
+    { quality = 2, label = "Uncommon" },
+    { quality = 3, label = "Rare" },
+    { quality = 4, label = "Epic" },
+    { quality = 5, label = "Legendary" },
+}
+local rarityChecks = {}
+for index, entry in ipairs(RARITY_ENTRIES) do
+    local r, g, b = H.GetQualityColor(entry.quality)
+    local hex = string.format("|cff%02x%02x%02x", r * 255 + 0.5, g * 255 + 0.5, b * 255 + 0.5)
+    local cb = Checkbox(rarityPage, "EverGearRarityFilterCheck_" .. entry.label, hex .. entry.label .. "|r",
+        16, WINDOW_TOP - (index - 1) * ROW,
+        function() return Table("qualityFilter")[entry.quality] ~= false end,
+        function(on) Table("qualityFilter")[entry.quality] = on end)
+    table.insert(rarityChecks, cb)
+end
+local rarityButtonsY = WINDOW_TOP - #RARITY_ENTRIES * ROW - 10
+local function SetRarities(on)
+    local filters = Table("qualityFilter")
+    for _, entry in ipairs(RARITY_ENTRIES) do filters[entry.quality] = on end
+    EverGear:SyncFiltersWindow()
+    Refresh()
+end
+local rarityAll = SmallButton(rarityPage, "All", 70, function() SetRarities(true) end)
+rarityAll:SetPoint("TOPLEFT", 18, rarityButtonsY)
+local rarityNone = SmallButton(rarityPage, "None", 70, function() SetRarities(false) end)
+rarityNone:SetPoint("LEFT", rarityAll, "RIGHT", 6, 0)
+pageSizes.rarity = { 200, -rarityButtonsY + 40 }
+
+local function RefreshRarityPage()
+    for _, cb in ipairs(rarityChecks) do cb:SetChecked(cb.isOn()) end
+end
+
 -- ===== Zones tab =====
 -- Each zone and dungeon named as an item's source (quest rewards, boss and
 -- trash drops, a zone's rare mob, vendors). Unticking one hides everything
@@ -751,13 +795,14 @@ end
 
 local function ResizeFor(tab)
     local size = pageSizes[tab]
-    if size then window:SetSize(math.max(size[1], 3 * 94 + 40), size[2]) end
+    if size then window:SetSize(math.max(size[1], #TAB_ORDER * 94 + 40), size[2]) end
 end
 
 -- Re-applies every saved setting to its checkbox, and resizes for the tab shown.
 function EverGear:SyncFiltersWindow()
     RefreshSourcesPage()
     RefreshWeaponsPage()
+    RefreshRarityPage()
     if zoneButtons then RefreshZonesPage() end
     ResizeFor(currentTab)
 end
@@ -815,6 +860,9 @@ function EverGear:GetActiveFilterSummary()
     for _, shown in pairs(Table("zoneFilter")) do
         if shown == false then table.insert(active, "Zones") break end
     end
+    for _, shown in pairs(Table("qualityFilter")) do
+        if shown == false then table.insert(active, "Rarity") break end
+    end
     return #active, active
 end
 
@@ -831,7 +879,7 @@ button:SetScript("OnClick", function() EverGear:ToggleFiltersWindow() end)
 button:SetScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_LEFT")
     GameTooltip:SetText("Filters")
-    GameTooltip:AddLine("Choose which sources, weapon types, zones and dungeons your suggestions come from.",
+    GameTooltip:AddLine("Choose which sources, weapon types, zones, dungeons and rarities your suggestions come from.",
         0.8, 0.8, 0.8, true)
     local count, active = EverGear:GetActiveFilterSummary()
     if count > 0 then
