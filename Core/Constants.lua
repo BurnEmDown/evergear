@@ -229,6 +229,10 @@ EverGear.ZONE_LEVEL_RANGES = {
     ["Alcaz Prison"] = { 48, 53 },
     ["Blackmaw Hold"] = { 55, 60 },
     ["Shaper's Terrace"] = { 58, 60 },
+    -- Raids are for level 60
+    ["Hyjal Summit"] = { 60, 60 },
+    ["Barrow Deeps"] = { 60, 60 },
+    ["Onyxia's Lair"] = { 60, 60 },
 }
 
 -- Every dungeon in WoW Forever (wowtbc.gg's dungeon list). The Dungeons list
