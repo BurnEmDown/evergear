@@ -573,11 +573,12 @@ local ZONE_ZONE_COL_WIDTH = 160
 local ZONE_TOP_Y = WINDOW_TOP - 18
 local zoneChecks = {}
 
--- Every place named as an item source, split into dungeons and zones, each
--- sorted by name ("The Deadmines" under D).
+-- Every place named as an item source, split into dungeons, zones and raids, each
+-- sorted by name ("The Deadmines" under D). A raid is a place whose items are all raid
+-- drops; a place with any dungeon drop stays a dungeon.
 -- includeEmpty: also list the dungeons EverGear has no items from yet.
 function EverGear.CollectSourceZones(includeEmpty)
-    local isDungeon, seen = {}, {}
+    local isDungeon, isRaid, seen = {}, {}, {}
     for _, zone in ipairs(EverGear.DUNGEONS) do
         isDungeon[zone] = true
         if includeEmpty then seen[zone] = true end
@@ -588,20 +589,25 @@ function EverGear.CollectSourceZones(includeEmpty)
             seen[zone] = true
         end
         for _, source in ipairs(EverGear:GetAllSources(item)) do
-            if source.zone and (source.type == "dungeonDrop" or source.type == "raidDrop") then
+            if source.zone and source.type == "raidDrop" then
+                isRaid[source.zone] = true
+            elseif source.zone and source.type == "dungeonDrop" then
                 isDungeon[source.zone] = true
             end
         end
     end
-    local dungeons, zones = {}, {}
+    local dungeons, zones, raids = {}, {}, {}
     for zone in pairs(seen) do
-        table.insert(isDungeon[zone] and dungeons or zones, zone)
+        if isDungeon[zone] then table.insert(dungeons, zone)
+        elseif isRaid[zone] then table.insert(raids, zone)
+        else table.insert(zones, zone) end
     end
     local function SortKey(zone) return (zone:gsub("^The ", "")) end
     local function ByName(a, b) return SortKey(a) < SortKey(b) end
     table.sort(dungeons, ByName)
     table.sort(zones, ByName)
-    return dungeons, zones
+    table.sort(raids, ByName)
+    return dungeons, zones, raids
 end
 
 local autoZonesCheck, autoLookaheadCheck   -- the two "update zones automatically" boxes, built with the tab
@@ -644,7 +650,7 @@ end
 -- The cached zone lists: the item data never changes after load, so the walk
 -- over every item only has to happen once (the look-ahead slider can call this
 -- on every step of a drag).
-local cachedDungeons, cachedZones
+local cachedDungeons, cachedZones, cachedRaids
 
 -- Ticks the places whose level range includes the given level and unticks the
 -- rest, plus the other faction's starting zones and dungeons. Works from the
@@ -658,8 +664,8 @@ function EverGear:ApplyZonesForLevel(level)
         otherFaction[zone] = true
     end
     local filters = Table("zoneFilter")
-    if not cachedDungeons then cachedDungeons, cachedZones = EverGear.CollectSourceZones() end
-    for _, list in ipairs({ cachedDungeons, cachedZones }) do
+    if not cachedDungeons then cachedDungeons, cachedZones, cachedRaids = EverGear.CollectSourceZones() end
+    for _, list in ipairs({ cachedDungeons, cachedZones, cachedRaids }) do
         for _, zone in ipairs(list) do
             local range = EverGear.ZONE_LEVEL_RANGES[zone]
             local inRange = (not range) or (level >= range[1] and level <= range[2])
@@ -724,14 +730,26 @@ local function FilterZonesToLookaheadLevel()
 end
 
 -- Built on first open (the item data isn't loaded yet when this file runs):
--- one column of dungeons, then the zones in two columns.
+-- one column of dungeons with the raids under it, then the zones in two columns.
 local function BuildZonesPage()
     if zoneButtons then return end
-    local dungeons, zones = EverGear.CollectSourceZones()
+    local dungeons, zones, raids = EverGear.CollectSourceZones()
     local left = 16
     ZoneHeader("Dungeons", left + 4)
     for i, zone in ipairs(dungeons) do
         AddZoneCheckbox(zone, left, ZONE_TOP_Y - (i - 1) * ZONE_ROW_HEIGHT)
+    end
+    -- Raids: their own group under the dungeons (one blank row, then the header row).
+    local leftRows = #dungeons
+    if #raids > 0 then
+        local headerY = ZONE_TOP_Y - (leftRows + 1) * ZONE_ROW_HEIGHT
+        local raidHeader = Note(zonesPage, "Raids", "GameFontNormalSmall")
+        raidHeader:SetPoint("TOPLEFT", left + 4, headerY + 2)
+        raidHeader:SetTextColor(unpack(THEME.goldDim))
+        for i, zone in ipairs(raids) do
+            AddZoneCheckbox(zone, left, headerY - 12 - (i - 1) * ZONE_ROW_HEIGHT)
+        end
+        leftRows = leftRows + 2 + #raids
     end
     local zoneLeft = left + ZONE_DUNGEON_COL_WIDTH
     local perColumn = math.ceil(#zones / 2)
@@ -741,7 +759,7 @@ local function BuildZonesPage()
         local row = (i - 1) % perColumn
         AddZoneCheckbox(zone, zoneLeft + col * ZONE_ZONE_COL_WIDTH, ZONE_TOP_Y - row * ZONE_ROW_HEIGHT)
     end
-    local rows = math.max(#dungeons, perColumn)
+    local rows = math.max(leftRows, perColumn)
     local bottom = ZONE_TOP_Y - rows * ZONE_ROW_HEIGHT
 
     local note = Note(zonesPage, "Crafted items and world drops from all over aren't tied to one place, so they always show.")
