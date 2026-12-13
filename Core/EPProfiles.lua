@@ -84,6 +84,26 @@ function EverGear:ClampWeight(value)
     return value
 end
 
+-- Weights a player can set in a custom profile for the stats that only apply against one
+-- creature type. No builtin profile has them (sixtyupgrades only weighs Beasts, Humanoids and
+-- Undead), so they are not in SPEC_PROFILES: the editor adds them, at 0, to a custom profile
+-- it opens, and they are saved with the profile once the player sets one.
+EverGear.CREATURE_WEIGHT_KEYS = {
+    "ATTACK_POWER_VS_DEMONS", "ATTACK_POWER_VS_DRAGONKIN", "ATTACK_POWER_VS_ELEMENTALS",
+    "ATTACK_POWER_VS_GIANTS", "SPELL_DAMAGE_VS_DEMONS", "SPELL_DAMAGE_VS_ELEMENTALS",
+    "SPELL_DAMAGE_VS_UNDEAD",
+}
+
+-- Fills in any of those keys the profile lacks, at 0. Changes `weights` itself, so it is only
+-- for a working copy (never a builtin).
+function EverGear:AddCreatureWeightKeys(weights)
+    weights.secondary = weights.secondary or {}
+    for _, key in ipairs(self.CREATURE_WEIGHT_KEYS) do
+        if weights.secondary[key] == nil then weights.secondary[key] = 0 end
+    end
+    return weights
+end
+
 -- ===== Internal helpers =====
 
 -- Deep-copies a flat-ish weights table (scalars + stats{}/secondary{} sub-
@@ -880,6 +900,8 @@ function EverGear:GetWeightFieldLayout(weights)
         ARMOR_PENETRATION = "Physical Damage", DODGE_PARRY_REDUCTION = "Physical Damage",
         PHYSICAL_DAMAGE = "Physical Damage", ATTACK_POWER_VS_BEASTS = "Physical Damage",
         ATTACK_POWER_VS_HUMANOIDS = "Physical Damage", ATTACK_POWER_VS_UNDEAD = "Physical Damage",
+        ATTACK_POWER_VS_DEMONS = "Physical Damage", ATTACK_POWER_VS_DRAGONKIN = "Physical Damage",
+        ATTACK_POWER_VS_ELEMENTALS = "Physical Damage", ATTACK_POWER_VS_GIANTS = "Physical Damage",
         -- Spell Damage (includes healing -- same "caster" stat family, and
         -- MP5, whose entire relevance is feeding spellcasting)
         SPELL_HEALING = "Spell Damage", SPELL_HIT_CHANCE = "Spell Damage",
@@ -887,6 +909,8 @@ function EverGear:GetWeightFieldLayout(weights)
         SPELL_PENETRATION = "Spell Damage", SPELL_DAMAGE = "Spell Damage", FIRE_DAMAGE = "Spell Damage",
         SHADOW_DAMAGE = "Spell Damage", ARCANE_DAMAGE = "Spell Damage", FROST_DAMAGE = "Spell Damage",
         NATURE_DAMAGE = "Spell Damage", HOLY_DAMAGE = "Spell Damage", MP5 = "Spell Damage",
+        SPELL_DAMAGE_VS_DEMONS = "Spell Damage", SPELL_DAMAGE_VS_ELEMENTALS = "Spell Damage",
+        SPELL_DAMAGE_VS_UNDEAD = "Spell Damage",
         -- Defensive (mitigation/avoidance, and HP5/threat reduction --
         -- survivability, not offense; resistances used to live here too,
         -- see "Resistances" below)
