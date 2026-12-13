@@ -25,7 +25,8 @@ EverGear.VERSION = "0.7.0"
 --   unverified = true,          -- optional: not seen in WoW Forever yet (above the beta's level
 --                                -- cap; Classic source, and for Classic dungeon loot that isn't
 --                                -- in the Forever game data, Classic stats). Shown with an orange
---                                -- "Unconfirmed" tag.
+--                                -- "Unconfirmed" tag, unless the player turns off "Show
+--                                -- unconfirmed items" in the Filters window.
 --   bindType = "BoE",           -- "BoE" / "BoP" / "BoU" / nil (unconfirmed -- treated as NOT
 --                                -- BoE by the "BoE only" profession filter in UI.lua, never
 --                                -- assumed). Currently only populated for crafted items:

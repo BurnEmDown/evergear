@@ -1343,11 +1343,12 @@ end
 
 local function PassesFilterPanels(self, item, charDB, ignoreZone)
     -- Unconfirmed items: one the game doesn't have is never suggested; one it
-    -- has is a normal item (LiveItems.lua); one it hasn't answered for yet is
-    -- shown, tagged Unconfirmed.
+    -- has is a normal item (LiveItems.lua); one it hasn't answered for yet
+    -- follows "Show unconfirmed items".
     if item.unverified then
         local state = self.GetUnconfirmedState and self:GetUnconfirmedState(item)
         if state == "missing" then return false end
+        if state ~= "live" and (charDB.filters or {}).unconfirmed == false then return false end
     end
     local filterKey = self:GetWeaponFilterKey(item)
     if filterKey and (charDB.weaponTypeFilter or {})[filterKey] == false then return false end
