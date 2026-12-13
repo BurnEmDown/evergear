@@ -494,6 +494,8 @@ SelectProfileForEditing = function(profileId)
     -- table -- safe to treat as a mutable working copy without touching
     -- anything persisted until Save.
     workingWeights = weights
+    -- A custom profile gets the creature-type weights to fill in; builtin profiles are shown as they are.
+    if not EverGear:IsBuiltinProfileId(profileId) then EverGear:AddCreatureWeightKeys(workingWeights) end
 
     editorSubtitle:SetText(HumanizeClassToken(editorClassToken) .. " - " .. editorSpecName)
 
