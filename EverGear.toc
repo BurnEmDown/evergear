@@ -64,6 +64,7 @@ Data\Items_BarrowDeeps.lua
 Data\Items_BlackmawHold.lua
 Data\Items_ShapersTerrace.lua
 Data\Items_HyjalSummit.lua
+Data\Items_OnyxiasLair.lua
 Data\Items_Stratholme.lua
 Data\Items_BlackrockSpireUpper.lua
 Data\Items_Scholomance.lua
