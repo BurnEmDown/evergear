@@ -12,8 +12,6 @@ EverGear.HeldItems = EverGear.HeldItems or {}
 EverGear.PendingItems[241089] = "Scarlet Dagger"
 EverGear.PendingItems[241090] = "Scarlet Great Axe"
 EverGear.PendingItems[251960] = "Yngwe's Axe"
-EverGear.PendingItems[271811] = "Clacking Carapace Spaulders"
-EverGear.PendingItems[271812] = "Discarded Circlet"
 EverGear.PendingItems[275824] = "Wardcleaver"
 EverGear.PendingItems[276897] = "A Lesson in Destruction"
 EverGear.PendingItems[277248] = "Notched Ritual Rib"
@@ -126,8 +124,6 @@ EverGear.PendingItems[290333] = "Berdun's Trusty Rifle"
 EverGear.HeldItems[241089] = {id = 241089, name = "Scarlet Dagger", slot = "MainHandSlot", armorType = nil, weaponType = "dagger", isTwoHand = false, classes = nil, ilvl = 10, minLevel = 5, confirmed = true, bindType = "BoE", source = nil, stats = {STAMINA = 1, WEAPON_DAMAGE = "6 - 11 Damage", WEAPON_SPEED = 1.6, WEAPON_DPS = 5.31}, quality = 2}
 EverGear.HeldItems[241090] = {id = 241090, name = "Scarlet Great Axe", slot = "MainHandSlot", armorType = nil, weaponType = "axe", isTwoHand = true, classes = nil, ilvl = 28, minLevel = 23, confirmed = true, bindType = "BoE", source = nil, stats = {STRENGTH = 10, WEAPON_DAMAGE = "44 - 66 Damage", WEAPON_SPEED = 2.9, WEAPON_DPS = 18.97}, quality = 2}
 EverGear.HeldItems[251960] = {id = 251960, name = "Yngwe's Axe", slot = "MainHandSlot", armorType = nil, weaponType = "axe", isTwoHand = true, classes = nil, ilvl = 10, minLevel = 5, confirmed = true, bindType = "BoE", source = nil, stats = {AGILITY = 1, ATTACK_POWER = 1, WEAPON_DAMAGE = "18 - 28 Damage", WEAPON_SPEED = 3.3, WEAPON_DPS = 6.97}, quality = 2}
-EverGear.HeldItems[271811] = {id = 271811, name = "Clacking Carapace Spaulders", slot = "ShoulderSlot", armorType = "Mail", weaponType = nil, isTwoHand = nil, classes = nil, ilvl = 43, minLevel = nil, confirmed = true, bindType = nil, source = nil, stats = {AGILITY = 7, ARMOR = 199, ATTACK_POWER = 8, STAMINA = 14}, quality = 3}
-EverGear.HeldItems[271812] = {id = 271812, name = "Discarded Circlet", slot = "HeadSlot", armorType = "Cloth", weaponType = nil, isTwoHand = nil, classes = nil, ilvl = 43, minLevel = nil, confirmed = true, bindType = nil, source = nil, stats = {ARMOR = 51, INTELLECT = 11, SPIRIT = 10, STAMINA = 16}, quality = 3}
 EverGear.HeldItems[275824] = {id = 275824, name = "Wardcleaver", slot = "MainHandSlot", armorType = nil, weaponType = "axe", isTwoHand = true, classes = nil, ilvl = 48, minLevel = nil, confirmed = true, bindType = nil, source = nil, stats = {EQUIP_1 = "Your spells pierce 27 Magical Resistance.", WEAPON_DAMAGE = "117 - 176 Damage", WEAPON_DPS = 41.9, WEAPON_SPEED = 3.5}, quality = 3}
 EverGear.HeldItems[276897] = {id = 276897, name = "A Lesson in Destruction", slot = "SecondaryHandSlot", armorType = nil, weaponType = "offhand", isTwoHand = nil, classes = nil, ilvl = 38, minLevel = nil, confirmed = true, bindType = nil, source = nil, stats = {SPELL_POWER = 6, SPIRIT = 6, STAMINA = 8}, quality = 3}
 EverGear.HeldItems[277248] = {id = 277248, name = "Notched Ritual Rib", slot = "MainHandSlot", armorType = nil, weaponType = "dagger", isTwoHand = false, classes = nil, ilvl = 45, minLevel = 40, confirmed = true, bindType = nil, source = nil, stats = {INTELLECT = 9, SPELL_POWER = 52, STAMINA = 4, WEAPON_DAMAGE = "24 - 45 Damage", WEAPON_DPS = 20.3, WEAPON_SPEED = 1.7}, quality = 3}
