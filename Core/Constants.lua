@@ -161,6 +161,7 @@ EverGear.ZONE_LEVEL_RANGES = {
     ["Wetlands"] = { 20, 30 },
     ["Thousand Needles"] = { 25, 35 },     -- wowhead: 6-35
     ["Alterac Mountains"] = { 27, 39 },
+    ["Alterac Valley"] = { 51, 60 },
     ["Arathi Highlands"] = { 30, 40 },
     ["Desolace"] = { 30, 39 },
     ["Stranglethorn Vale"] = { 30, 50 },
