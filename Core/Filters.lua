@@ -570,6 +570,7 @@ local zonesPage = pages.zones
 local ZONE_ROW_HEIGHT = 20
 local ZONE_DUNGEON_COL_WIDTH = 190
 local ZONE_ZONE_COL_WIDTH = 160
+local ZONE_RAID_COL_WIDTH = 150
 local ZONE_TOP_Y = WINDOW_TOP - 18
 local zoneChecks = {}
 
@@ -730,28 +731,29 @@ local function FilterZonesToLookaheadLevel()
 end
 
 -- Built on first open (the item data isn't loaded yet when this file runs):
--- one column of dungeons with the raids under it, then the zones in two columns.
+-- the dungeons in two columns, the raids in a column of their own, then the zones
+-- in two columns. Splitting them keeps the tab short.
 local function BuildZonesPage()
     if zoneButtons then return end
     local dungeons, zones, raids = EverGear.CollectSourceZones()
     local left = 16
+    local dungeonRows = math.ceil(#dungeons / 2)
     ZoneHeader("Dungeons", left + 4)
     for i, zone in ipairs(dungeons) do
-        AddZoneCheckbox(zone, left, ZONE_TOP_Y - (i - 1) * ZONE_ROW_HEIGHT)
+        local col = math.floor((i - 1) / dungeonRows)
+        local row = (i - 1) % dungeonRows
+        AddZoneCheckbox(zone, left + col * ZONE_DUNGEON_COL_WIDTH, ZONE_TOP_Y - row * ZONE_ROW_HEIGHT)
     end
-    -- Raids: their own group under the dungeons (one blank row, then the header row).
-    local leftRows = #dungeons
+    local raidLeft = left + 2 * ZONE_DUNGEON_COL_WIDTH
+    local raidRows = 0
     if #raids > 0 then
-        local headerY = ZONE_TOP_Y - (leftRows + 1) * ZONE_ROW_HEIGHT
-        local raidHeader = Note(zonesPage, "Raids", "GameFontNormalSmall")
-        raidHeader:SetPoint("TOPLEFT", left + 4, headerY + 2)
-        raidHeader:SetTextColor(unpack(THEME.goldDim))
+        ZoneHeader("Raids", raidLeft + 4)
         for i, zone in ipairs(raids) do
-            AddZoneCheckbox(zone, left, headerY - 12 - (i - 1) * ZONE_ROW_HEIGHT)
+            AddZoneCheckbox(zone, raidLeft, ZONE_TOP_Y - (i - 1) * ZONE_ROW_HEIGHT)
         end
-        leftRows = leftRows + 2 + #raids
+        raidRows = #raids
     end
-    local zoneLeft = left + ZONE_DUNGEON_COL_WIDTH
+    local zoneLeft = raidLeft + ZONE_RAID_COL_WIDTH
     local perColumn = math.ceil(#zones / 2)
     ZoneHeader("Zones", zoneLeft + 4)
     for i, zone in ipairs(zones) do
@@ -759,7 +761,7 @@ local function BuildZonesPage()
         local row = (i - 1) % perColumn
         AddZoneCheckbox(zone, zoneLeft + col * ZONE_ZONE_COL_WIDTH, ZONE_TOP_Y - row * ZONE_ROW_HEIGHT)
     end
-    local rows = math.max(leftRows, perColumn)
+    local rows = math.max(dungeonRows, raidRows, perColumn)
     local bottom = ZONE_TOP_Y - rows * ZONE_ROW_HEIGHT
 
     local note = Note(zonesPage, "Crafted items and world drops from all over aren't tied to one place, so they always show.")
