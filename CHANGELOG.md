@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.8.1] - 2026-12-15
+
+### Added
+- 75 more items now show where they come from:
+  - Rare spawn drops in Swamp of Sorrows, Badlands, Loch Modan, Wetlands,
+    Arathi Highlands, Hillsbrad Foothills, Alterac Mountains, The
+    Hinterlands, Darkshore, Winterspring, Azshara, Stonetalon Mountains,
+    Ashenvale, Desolace, Dustwallow Marsh, Thousand Needles, Zephras Isle,
+    The Barrens, Tanaris and Stranglethorn Vale.
+  - Trash drops in Alcaz Prison and Blackmaw Hold.
+  - Berdun's Trusty Rifle, the reward from "Getting Buzzed" in Azshara.
+
 ## [0.8.0] - 2026-12-15
 
 ### Added
