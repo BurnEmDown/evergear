@@ -27,6 +27,13 @@ function EverGear.ParseEquipText(text)
     if v then return { { "ATTACK_POWER", tonumber(v) } } end
     v, w = t:match("^%+(%d+) attack power against (%a+)%.?$")
     if v then return { { "ATTACK_POWER_VS_" .. w:upper(), tonumber(v) } } end
+    -- Tier 1 set bonus wording, for any creature type ("Demons", "Elementals", "Undead"...).
+    w, v = t:match("^increases attack power against (%a+) by (%d+)%.?$")
+    if v then return { { "ATTACK_POWER_VS_" .. w:upper(), tonumber(v) } } end
+    v, w = t:match("^increases damage done by your spells and effects by up to (%d+) when fighting (%a+)%.?$")
+    if v then return { { "SPELL_DAMAGE_VS_" .. w:upper(), tonumber(v) } } end
+    w, v = t:match("^increases damage done to (%a+) by magical spells and effects by up to (%d+)%.?$")
+    if v then return { { "SPELL_DAMAGE_VS_" .. w:upper(), tonumber(v) } } end
     v = t:match("^increases ranged attack power by (%d+)%.?$") or t:match("^%+(%d+) ranged attack power%.?$")
     if v then return { { "RANGED_ATTACK_POWER", tonumber(v) } } end
     v = t:match("^restores (%d+) mana per 5 sec%.?$")

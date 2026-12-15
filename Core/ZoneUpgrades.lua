@@ -255,7 +255,7 @@ end
 -- Zone list: "Dungeons" and "Zones" open sub-lists, each with the level range
 -- where one is known, and the character's own zone is offered on top.
 UIDropDownMenu_Initialize(zoneDropdown, function(_, level, menuList)
-    local dungeons, zones = EverGear.CollectSourceZones(true)
+    local dungeons, zones, raids = EverGear.CollectSourceZones(true)
     level = level or 1
     local function AddZone(zone)
         local info = UIDropDownMenu_CreateInfo()
@@ -270,6 +270,7 @@ UIDropDownMenu_Initialize(zoneDropdown, function(_, level, menuList)
         local known = {}
         for _, z in ipairs(dungeons) do known[z] = true end
         for _, z in ipairs(zones) do known[z] = true end
+        for _, z in ipairs(raids) do known[z] = true end
         if here and known[here] then
             local info = UIDropDownMenu_CreateInfo()
             info.text = "Where you are: " .. here
@@ -277,7 +278,8 @@ UIDropDownMenu_Initialize(zoneDropdown, function(_, level, menuList)
             info.func = function() SelectZone(here) end
             UIDropDownMenu_AddButton(info, level)
         end
-        local groups = { { "Dungeons", "dungeons" }, { "Zones", "zones" } }
+        local groups = { { "Dungeons", "dungeons" }, { "Raids", "raids" }, { "Zones", "zones" } }
+        if #raids == 0 then table.remove(groups, 2) end
         if #EverGear.CollectCurrencyVendors() > 0 then table.insert(groups, { "Special vendors", "vendors" }) end
         for _, group in ipairs(groups) do
             local info = UIDropDownMenu_CreateInfo()
@@ -289,6 +291,8 @@ UIDropDownMenu_Initialize(zoneDropdown, function(_, level, menuList)
         end
     elseif menuList == "dungeons" then
         for _, zone in ipairs(dungeons) do AddZone(zone) end
+    elseif menuList == "raids" then
+        for _, zone in ipairs(raids) do AddZone(zone) end
     elseif menuList == "zones" then
         for _, zone in ipairs(zones) do AddZone(zone) end
     elseif menuList == "vendors" then
@@ -304,10 +308,11 @@ function EverGear:ToggleZoneUpgrades()
     if panel:IsShown() then panel:Hide() return end
     if not EverGear.Frame:IsShown() then EverGear:ToggleUI() end
     local here = GetRealZoneText and GetRealZoneText()
-    local dungeons, zones = EverGear.CollectSourceZones(true)
+    local dungeons, zones, raids = EverGear.CollectSourceZones(true)
     local known = {}
     for _, z in ipairs(dungeons) do known[z] = true end
     for _, z in ipairs(zones) do known[z] = true end
+    for _, z in ipairs(raids) do known[z] = true end
     local saved = EverGear:GetCharDB().zoneUpgradesZone
     state.zone = (here and known[here] and here) or (saved and known[saved] and saved) or nil
     -- Suggested Upgrades for a right-hand slot sit where this window opens;

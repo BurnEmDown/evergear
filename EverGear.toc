@@ -47,6 +47,7 @@ Data\Items_ScarletMonasteryCathedral.lua
 Data\Items_ExcavationSiteWetlands.lua
 Data\Items_TheDrownedCity.lua
 Data\Items_Riverglades.lua
+Data\Items_Shendralas.lua
 Data\Items_RazorfenKraul.lua
 Data\Items_RazorfenDowns.lua
 Data\Items_Uldaman.lua
@@ -60,8 +61,11 @@ Data\Items_DireMaulEast.lua
 Data\Items_DireMaulWest.lua
 Data\Items_DireMaulNorth.lua
 Data\Items_AlcazPrison.lua
+Data\Items_BarrowDeeps.lua
 Data\Items_BlackmawHold.lua
 Data\Items_ShapersTerrace.lua
+Data\Items_HyjalSummit.lua
+Data\Items_OnyxiasLair.lua
 Data\Items_Stratholme.lua
 Data\Items_BlackrockSpireUpper.lua
 Data\Items_Scholomance.lua

@@ -1224,6 +1224,7 @@ end
 -- Suggested Upgrades applies those in UI.lua, after this, so a slot whose
 -- upgrades are all hidden by them can show "--" instead of "BIS".
 --
+-- * Rarity (charDB.qualityFilter[quality] == false hides that quality, Filters.lua)
 -- * Weapon types (EverGearDB.weaponTypeFilter[key] == false hides that type,
 --   UI.lua's weapon-type filter panel): player-chosen opt-outs, e.g. a tank
 --   who never wants two-handers suggested even though their class/spec can
@@ -1253,9 +1254,9 @@ end
 --   the standing. Battleground reputation gear (source.battleground) is
 --   also hidden with the PvP source unticked; other reputation
 --   vendors (Booty Bay, ...) aren't PvP and stay.
--- * The profession skill cap (EverGear.PROFESSION_SKILL_CAP, the beta's 225):
---   a crafted item whose recipe needs more skill can't be made by anyone yet,
---   so it's never shown, whatever the filters say.
+-- * The profession skill cap (EverGear.PROFESSION_SKILL_CAP, 225 in the beta, none
+--   now): a crafted item whose recipe needs more skill than the cap can't be made
+--   by anyone, so it's never shown, whatever the filters say.
 -- PvP rank names by faction, indexed by rank number (1-14).
 EverGear.PVP_RANK_NAMES = {
     Alliance = { "Private", "Corporal", "Sergeant", "Master Sergeant", "Sergeant Major", "Knight",
@@ -1351,6 +1352,22 @@ local function PassesFilterPanels(self, item, charDB, ignoreZone)
     end
     local filterKey = self:GetWeaponFilterKey(item)
     if filterKey and (charDB.weaponTypeFilter or {})[filterKey] == false then return false end
+    -- Rarity tab: an unticked quality hides its items. The quality in our data
+    -- when it has one; otherwise what the game says (once the client has the
+    -- item cached -- the UI refreshes when it arrives). Unknown, or gray, is
+    -- never hidden.
+    local qualityFilter = charDB.qualityFilter
+    if qualityFilter and next(qualityFilter) then
+        local quality = item.quality
+        if not quality then
+            local helpers = EverGear.UIHelpers
+            if helpers and helpers.SafeGetItemInfo then
+                local _, _, liveQuality = helpers.SafeGetItemInfo(item.id)
+                quality = liveQuality
+            end
+        end
+        if quality and qualityFilter[quality] == false then return false end
+    end
     local profession = item.source and item.source.type == "craft" and item.source.profession
     if profession then
         local cap = self.PROFESSION_SKILL_CAP
@@ -1369,10 +1386,11 @@ local function PassesFilterPanels(self, item, charDB, ignoreZone)
         local pvpFilter = charDB.pvpFilter or {}
         if pvpFilter.hidden and item.source.battleground then return false end
         local reputationFilter = charDB.reputationFilter or {}
-        if (reputationFilter.hiddenFactions or {})[item.source.repFactionId] then return false end
+        local _, repFactionId = self:GetRepRequirement(item.source, self:GetPlayerInfo().faction)
+        if (reputationFilter.hiddenFactions or {})[repFactionId] then return false end
         local needed = self.STANDING_IDS[item.source.standing]
         local ignoreStanding = reputationFilter.ignoreStanding
-        if needed and not ignoreStanding and needed > self:GetPlayerStanding(item.source.repFactionId) then
+        if needed and not ignoreStanding and needed > self:GetPlayerStanding(repFactionId) then
             return false
         end
     end
@@ -1631,8 +1649,9 @@ local function SingleSourceSummary(self, item, source)
             local playerFaction = self:GetPlayerInfo().faction
             questName = (playerFaction and source.questByFaction[playerFaction]) or questName
         end
-        if source.zone then
-            return source.zone .. " (Quest: " .. questName .. ")"
+        local questZone = self:GetSourceZone(source, self:GetPlayerInfo().faction)
+        if questZone then
+            return questZone .. " (Quest: " .. questName .. ")"
         end
         return "Quest: " .. questName
     elseif source.type == "dungeonDrop" or source.type == "raidDrop" then
@@ -1682,7 +1701,8 @@ local function SingleSourceSummary(self, item, source)
     elseif source.type == "reputation" then
         -- e.g. "Arathi Basin: The Defilers - Honored", or for a reputation
         -- vendor "Stranglethorn Vale (Gezzy Gunkgear: Booty Bay - Honored)".
-        local what = (source.repFaction or "Reputation") .. (source.standing and (" - " .. source.standing) or "")
+        local repFaction = self:GetRepRequirement(source, self:GetPlayerInfo().faction)
+        local what = (repFaction or "Reputation") .. (source.standing and (" - " .. source.standing) or "")
         if source.battleground then return source.battleground .. ": " .. what end
         if source.name then what = source.name .. ": " .. what end
         return source.zone and (source.zone .. " (" .. what .. ")") or what

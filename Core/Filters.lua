@@ -1,6 +1,6 @@
 -- The Filters window: every filter in one place, opened by the Filters button
 -- on the main window's right edge (and opening on that side, like the other
--- right-hand windows). Three tabs:
+-- right-hand windows). Four tabs:
 --   * Sources: where items come from. Each source has its own extra settings
 --     right under it: Craft has the professions (and BoE Only for each), PvP
 --     has "Only what my rank allows", Reputation has "Only what my reputation
@@ -8,8 +8,10 @@
 --     character's standing and a box to show or hide that faction's gear.
 --   * Weapons: weapon types, with All / None / Usable Only.
 --   * Zones: zones and dungeons, with Show All / Show None / Current Level.
+--   * Rarity: Common, Uncommon, Rare, Epic and Legendary, each shown or hidden.
 -- Every setting is stored where it always was, so nothing a player already
--- chose is lost: charDB.filters (sources), professionFilter and
+-- chose is lost: charDB.filters (sources), qualityFilter (rarity: false hides
+-- that quality), professionFilter and
 -- professionBoEOnly, pvpFilter (hidden / ignoreRank), reputationFilter
 -- (ignoreStanding, hiddenFactions), weaponTypeFilter and zoneFilter. Upgrades.lua's
 -- PassesFilterPanels and UI.lua's RefreshUI read them.
@@ -121,8 +123,8 @@ end
 
 local pages, tabButtons, pageSizes = {}, {}, {}
 local currentTab = "sources"
-local TAB_ORDER = { "sources", "weapons", "zones" }
-local TAB_LABELS = { sources = "Sources", weapons = "Weapons", zones = "Zones" }
+local TAB_ORDER = { "sources", "weapons", "zones", "rarity" }
+local TAB_LABELS = { sources = "Sources", weapons = "Weapons", zones = "Zones", rarity = "Rarity" }
 
 for i, key in ipairs(TAB_ORDER) do
     local page = CreateFrame("Frame", nil, window)
@@ -172,7 +174,7 @@ local pvpCheck = Checkbox(sourcesPage, "EverGearFilter_pvp", "PvP", 16, y,
     function() return not Table("pvpFilter").hidden end,
     function(on) Table("pvpFilter").hidden = not on or nil end)
 Tooltip(pvpCheck, "PvP", "Gear from the PvP honor vendors, bought with Honor and Marks of Honor, and from the "
-    .. "battleground reputation vendors (Arathi Basin, Alterac Valley, Darkspear Islands).")
+    .. "battleground reputation vendors (Arathi Basin, Alterac Valley, Warsong Gulch, Darkspear Islands).")
 table.insert(sourceChecks, pvpCheck)
 y = y - ROW
 local pvpRankCheck = Checkbox(sourcesPage, "EverGearFilterPvPRank", "Only what my rank allows", 16 + INDENT, y + 2,
@@ -247,10 +249,12 @@ local function ReputationFactions()
     local seen, list = {}, {}
     for _, item in pairs(EverGear.Items) do
         local source = item.source
-        if source and source.type == "reputation" and source.repFactionId and not seen[source.repFactionId]
-            and (not source.faction or source.faction == playerFaction) then
-            seen[source.repFactionId] = true
-            list[#list + 1] = { id = source.repFactionId, name = source.repFaction or "?" }
+        if source and source.type == "reputation" and (not source.faction or source.faction == playerFaction) then
+            local name, id = EverGear:GetRepRequirement(source, playerFaction)
+            if id and not seen[id] then
+                seen[id] = true
+                list[#list + 1] = { id = id, name = name or "?" }
+            end
         end
     end
     table.sort(list, function(a, b) return a.name < b.name end)
@@ -409,13 +413,13 @@ professionAll:SetPoint("TOPLEFT", COLUMN_2 + INDENT, py - 4)
 local professionNone = SmallButton(sourcesPage, "None", 60, function() SetAllProfessions(false) end)
 professionNone:SetPoint("LEFT", professionAll, "RIGHT", 6, 0)
 
--- Under the professions: items above the beta's level cap the game hasn't
--- answered for yet, tagged "Unconfirmed" (LiveItems.lua).
+-- Under the professions: items the game hasn't answered for yet, tagged
+-- "Unconfirmed" (LiveItems.lua).
 py = py - 4 - 20 - 14
 local unconfirmedCheck = SourceCheck("unconfirmed", "Show unconfirmed items", COLUMN_2, py)
-Tooltip(unconfirmedCheck, "Show unconfirmed items", "Items above the beta's level cap that EverGear is still "
-    .. "checking with the game, tagged |cffff9933Unconfirmed|r. Once the game sends an item's details, EverGear "
-    .. "uses its real stats and drops the tag; items that aren't in WoW Forever are left out.")
+Tooltip(unconfirmedCheck, "Show unconfirmed items", "Items EverGear hasn't been able to check with the game "
+    .. "yet, tagged |cffff9933Unconfirmed|r. Once the game sends an item's details, EverGear uses its real "
+    .. "stats and drops the tag; items that aren't in WoW Forever are left out.")
 
 local function RefreshSourcesPage()
     for _, cb in ipairs(sourceChecks) do cb:SetChecked(cb.isOn()) end
@@ -512,6 +516,48 @@ local function RefreshWeaponsPage()
     for _, cb in ipairs(weaponChecks) do cb:SetChecked(cb.isOn()) end
 end
 
+-- ===== Rarity tab =====
+-- One row per item quality, in the quality's own color. An unticked row hides
+-- every item of that quality (the quality in the item data, so it doesn't
+-- change as the game's item cache fills in). Items with no quality in our data,
+-- and gray (Poor) items, are never hidden by it. Stored as
+-- charDB.qualityFilter[quality] = false.
+
+local rarityPage = pages.rarity
+local RARITY_ENTRIES = {
+    { quality = 1, label = "Common" },
+    { quality = 2, label = "Uncommon" },
+    { quality = 3, label = "Rare" },
+    { quality = 4, label = "Epic" },
+    { quality = 5, label = "Legendary" },
+}
+local rarityChecks = {}
+for index, entry in ipairs(RARITY_ENTRIES) do
+    local r, g, b = H.GetQualityColor(entry.quality)
+    local hex = string.format("|cff%02x%02x%02x", r * 255 + 0.5, g * 255 + 0.5, b * 255 + 0.5)
+    local cb = Checkbox(rarityPage, "EverGearRarityFilterCheck_" .. entry.label, hex .. entry.label .. "|r",
+        16, WINDOW_TOP - (index - 1) * ROW,
+        function() return Table("qualityFilter")[entry.quality] ~= false end,
+        function(on) Table("qualityFilter")[entry.quality] = on end)
+    table.insert(rarityChecks, cb)
+end
+local rarityButtonsY = WINDOW_TOP - #RARITY_ENTRIES * ROW - 10
+local function SetRarities(on)
+    local filters = Table("qualityFilter")
+    for _, entry in ipairs(RARITY_ENTRIES) do filters[entry.quality] = on end
+    EverGear:SyncFiltersWindow()
+    Refresh()
+end
+local rarityAll = SmallButton(rarityPage, "All", 70, function() SetRarities(true) end)
+rarityAll:SetPoint("TOPLEFT", 18, rarityButtonsY)
+local rarityNone = SmallButton(rarityPage, "None", 70, function() SetRarities(false) end)
+rarityNone:SetPoint("LEFT", rarityAll, "RIGHT", 6, 0)
+pageSizes.rarity = { 200, -rarityButtonsY + 40 }
+
+local function RefreshRarityPage()
+    for _, cb in ipairs(rarityChecks) do cb:SetChecked(cb.isOn()) end
+end
+
 -- ===== Zones tab =====
 -- Each zone and dungeon named as an item's source (quest rewards, boss and
 -- trash drops, a zone's rare mob, vendors). Unticking one hides everything
@@ -524,14 +570,16 @@ local zonesPage = pages.zones
 local ZONE_ROW_HEIGHT = 20
 local ZONE_DUNGEON_COL_WIDTH = 190
 local ZONE_ZONE_COL_WIDTH = 160
+local ZONE_RAID_COL_WIDTH = 150
 local ZONE_TOP_Y = WINDOW_TOP - 18
 local zoneChecks = {}
 
--- Every place named as an item source, split into dungeons and zones, each
--- sorted by name ("The Deadmines" under D).
+-- Every place named as an item source, split into dungeons, zones and raids, each
+-- sorted by name ("The Deadmines" under D). A raid is a place whose items are all raid
+-- drops; a place with any dungeon drop stays a dungeon.
 -- includeEmpty: also list the dungeons EverGear has no items from yet.
 function EverGear.CollectSourceZones(includeEmpty)
-    local isDungeon, seen = {}, {}
+    local isDungeon, isRaid, seen = {}, {}, {}
     for _, zone in ipairs(EverGear.DUNGEONS) do
         isDungeon[zone] = true
         if includeEmpty then seen[zone] = true end
@@ -542,20 +590,25 @@ function EverGear.CollectSourceZones(includeEmpty)
             seen[zone] = true
         end
         for _, source in ipairs(EverGear:GetAllSources(item)) do
-            if source.zone and (source.type == "dungeonDrop" or source.type == "raidDrop") then
+            if source.zone and source.type == "raidDrop" then
+                isRaid[source.zone] = true
+            elseif source.zone and source.type == "dungeonDrop" then
                 isDungeon[source.zone] = true
             end
         end
     end
-    local dungeons, zones = {}, {}
+    local dungeons, zones, raids = {}, {}, {}
     for zone in pairs(seen) do
-        table.insert(isDungeon[zone] and dungeons or zones, zone)
+        if isDungeon[zone] then table.insert(dungeons, zone)
+        elseif isRaid[zone] then table.insert(raids, zone)
+        else table.insert(zones, zone) end
     end
     local function SortKey(zone) return (zone:gsub("^The ", "")) end
     local function ByName(a, b) return SortKey(a) < SortKey(b) end
     table.sort(dungeons, ByName)
     table.sort(zones, ByName)
-    return dungeons, zones
+    table.sort(raids, ByName)
+    return dungeons, zones, raids
 end
 
 local autoZonesCheck, autoLookaheadCheck   -- the two "update zones automatically" boxes, built with the tab
@@ -598,7 +651,7 @@ end
 -- The cached zone lists: the item data never changes after load, so the walk
 -- over every item only has to happen once (the look-ahead slider can call this
 -- on every step of a drag).
-local cachedDungeons, cachedZones
+local cachedDungeons, cachedZones, cachedRaids
 
 -- Ticks the places whose level range includes the given level and unticks the
 -- rest, plus the other faction's starting zones and dungeons. Works from the
@@ -612,8 +665,8 @@ function EverGear:ApplyZonesForLevel(level)
         otherFaction[zone] = true
     end
     local filters = Table("zoneFilter")
-    if not cachedDungeons then cachedDungeons, cachedZones = EverGear.CollectSourceZones() end
-    for _, list in ipairs({ cachedDungeons, cachedZones }) do
+    if not cachedDungeons then cachedDungeons, cachedZones, cachedRaids = EverGear.CollectSourceZones() end
+    for _, list in ipairs({ cachedDungeons, cachedZones, cachedRaids }) do
         for _, zone in ipairs(list) do
             local range = EverGear.ZONE_LEVEL_RANGES[zone]
             local inRange = (not range) or (level >= range[1] and level <= range[2])
@@ -678,16 +731,29 @@ local function FilterZonesToLookaheadLevel()
 end
 
 -- Built on first open (the item data isn't loaded yet when this file runs):
--- one column of dungeons, then the zones in two columns.
+-- the dungeons in two columns, the raids in a column of their own, then the zones
+-- in two columns. Splitting them keeps the tab short.
 local function BuildZonesPage()
     if zoneButtons then return end
-    local dungeons, zones = EverGear.CollectSourceZones()
+    local dungeons, zones, raids = EverGear.CollectSourceZones()
     local left = 16
+    local dungeonRows = math.ceil(#dungeons / 2)
     ZoneHeader("Dungeons", left + 4)
     for i, zone in ipairs(dungeons) do
-        AddZoneCheckbox(zone, left, ZONE_TOP_Y - (i - 1) * ZONE_ROW_HEIGHT)
+        local col = math.floor((i - 1) / dungeonRows)
+        local row = (i - 1) % dungeonRows
+        AddZoneCheckbox(zone, left + col * ZONE_DUNGEON_COL_WIDTH, ZONE_TOP_Y - row * ZONE_ROW_HEIGHT)
     end
-    local zoneLeft = left + ZONE_DUNGEON_COL_WIDTH
+    local raidLeft = left + 2 * ZONE_DUNGEON_COL_WIDTH
+    local raidRows = 0
+    if #raids > 0 then
+        ZoneHeader("Raids", raidLeft + 4)
+        for i, zone in ipairs(raids) do
+            AddZoneCheckbox(zone, raidLeft, ZONE_TOP_Y - (i - 1) * ZONE_ROW_HEIGHT)
+        end
+        raidRows = #raids
+    end
+    local zoneLeft = raidLeft + ZONE_RAID_COL_WIDTH
     local perColumn = math.ceil(#zones / 2)
     ZoneHeader("Zones", zoneLeft + 4)
     for i, zone in ipairs(zones) do
@@ -695,7 +761,7 @@ local function BuildZonesPage()
         local row = (i - 1) % perColumn
         AddZoneCheckbox(zone, zoneLeft + col * ZONE_ZONE_COL_WIDTH, ZONE_TOP_Y - row * ZONE_ROW_HEIGHT)
     end
-    local rows = math.max(#dungeons, perColumn)
+    local rows = math.max(dungeonRows, raidRows, perColumn)
     local bottom = ZONE_TOP_Y - rows * ZONE_ROW_HEIGHT
 
     local note = Note(zonesPage, "Crafted items and world drops from all over aren't tied to one place, so they always show.")
@@ -749,13 +815,14 @@ end
 
 local function ResizeFor(tab)
     local size = pageSizes[tab]
-    if size then window:SetSize(math.max(size[1], 3 * 94 + 40), size[2]) end
+    if size then window:SetSize(math.max(size[1], #TAB_ORDER * 94 + 40), size[2]) end
 end
 
 -- Re-applies every saved setting to its checkbox, and resizes for the tab shown.
 function EverGear:SyncFiltersWindow()
     RefreshSourcesPage()
     RefreshWeaponsPage()
+    RefreshRarityPage()
     if zoneButtons then RefreshZonesPage() end
     ResizeFor(currentTab)
 end
@@ -813,6 +880,9 @@ function EverGear:GetActiveFilterSummary()
     for _, shown in pairs(Table("zoneFilter")) do
         if shown == false then table.insert(active, "Zones") break end
     end
+    for _, shown in pairs(Table("qualityFilter")) do
+        if shown == false then table.insert(active, "Rarity") break end
+    end
     return #active, active
 end
 
@@ -829,7 +899,7 @@ button:SetScript("OnClick", function() EverGear:ToggleFiltersWindow() end)
 button:SetScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_LEFT")
     GameTooltip:SetText("Filters")
-    GameTooltip:AddLine("Choose which sources, weapon types, zones and dungeons your suggestions come from.",
+    GameTooltip:AddLine("Choose which sources, weapon types, zones, dungeons and rarities your suggestions come from.",
         0.8, 0.8, 0.8, true)
     local count, active = EverGear:GetActiveFilterSummary()
     if count > 0 then

@@ -6,7 +6,7 @@ EverGear.ADDON_NAME = "EverGear"
 -- change, no matter how small -- 0.0.1 -> 0.0.2 -> 0.0.3, etc. Moving to
 -- 0.1.0 or 1.0.0 is the user's call alone; Claude may suggest it's time,
 -- but must never bump a minor/major version on its own initiative.
-EverGear.VERSION = "0.7.0"
+EverGear.VERSION = "0.8.0"
 
 -- Populated later from Data\*.lua files. Each entry keyed by numeric item id.
 -- Canonical item shape (mirrors evergear-backend/schema.md):
@@ -161,6 +161,8 @@ EverGear.ZONE_LEVEL_RANGES = {
     ["Wetlands"] = { 20, 30 },
     ["Thousand Needles"] = { 25, 35 },     -- wowhead: 6-35
     ["Alterac Mountains"] = { 27, 39 },
+    ["Alterac Valley"] = { 51, 60 },
+    ["Shend'ralas"] = { 35, 45 },
     ["Arathi Highlands"] = { 30, 40 },
     ["Desolace"] = { 30, 39 },
     ["Stranglethorn Vale"] = { 30, 50 },
@@ -229,6 +231,10 @@ EverGear.ZONE_LEVEL_RANGES = {
     ["Alcaz Prison"] = { 48, 53 },
     ["Blackmaw Hold"] = { 55, 60 },
     ["Shaper's Terrace"] = { 58, 60 },
+    -- Raids are for level 60
+    ["Hyjal Summit"] = { 60, 60 },
+    ["Barrow Deeps"] = { 60, 60 },
+    ["Onyxia's Lair"] = { 60, 60 },
 }
 
 -- Every dungeon in WoW Forever (wowtbc.gg's dungeon list). The Dungeons list
@@ -296,10 +302,12 @@ EverGear.WEAPON_TYPE_FILTER_LIST = {
     { key = "relic",        label = "Relic" },
 }
 
--- WoW Forever beta: every profession is capped at 225 skill until the beta
--- ends. Anything that needs more (a crafted item's recipe, an enchant) stays
--- in the data but isn't shown. Set to nil when the cap is lifted.
-EverGear.PROFESSION_SKILL_CAP = 225
+-- The most profession skill anyone can have, or nil for no limit. It was 225
+-- during the WoW Forever beta, when anything that needed more (a crafted item's
+-- recipe, an enchant) stayed in the data but wasn't shown. The beta is over, so
+-- nothing is hidden for needing too much skill; set a number here to bring
+-- the limit back.
+EverGear.PROFESSION_SKILL_CAP = nil
 
 -- Professions that actually produce equippable gear -- gathering professions
 -- (Herbalism, Mining, Skinning) and consumable-only ones (Alchemy, Cooking,

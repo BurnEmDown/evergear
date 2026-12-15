@@ -97,7 +97,8 @@ local PARSEABLE = {
     ARMOR = true, BLOCK_VALUE = true,
     ATTACK_POWER = true, RANGED_ATTACK_POWER = true,
     ATTACK_POWER_VS_BEASTS = true, ATTACK_POWER_VS_UNDEAD = true,
-    ATTACK_POWER_VS_HUMANOIDS = true, ATTACK_POWER_VS_ELEMENTALS = true,
+    ATTACK_POWER_VS_HUMANOIDS = true, ATTACK_POWER_VS_ELEMENTALS = true, ATTACK_POWER_VS_GIANTS = true, ATTACK_POWER_VS_DEMONS = true, ATTACK_POWER_VS_DRAGONKIN = true,
+    SPELL_DAMAGE_VS_DEMONS = true, SPELL_DAMAGE_VS_ELEMENTALS = true, SPELL_DAMAGE_VS_UNDEAD = true,
     SPELL_DAMAGE = true, SPELL_HEALING = true, MP5 = true, HP5 = true, DEFENSE = true,
     HIT_CHANCE = true, CRIT_CHANCE = true, DODGE_CHANCE = true, PARRY_CHANCE = true,
     BLOCK_CHANCE = true, SPELL_HIT_CHANCE = true, SPELL_CRIT_CHANCE = true, DODGE_PARRY_REDUCTION = true,
@@ -347,7 +348,7 @@ function EverGear:BuildLiveItemRecord(link, includeWhite)
     -- can't tell us -- so leave it empty here, never report it as a mismatch, and flag it
     -- in the capture so the quest level gets filled in.
     local itemMinLevel = (minLevel and minLevel > 1) and minLevel or nil
-    local record = { id = itemId, name = name, slot = slot, ilvl = ilvl, minLevel = itemMinLevel, confirmed = true }
+    local record = { id = itemId, name = name, slot = slot, ilvl = ilvl, minLevel = itemMinLevel, quality = quality, confirmed = true }
     local notes = {}
     if not itemMinLevel then
         notes[#notes + 1] = "game minimum level is " .. tostring(minLevel) .. " (likely a quest reward) - minLevel left empty; needs the quest's level"
@@ -438,6 +439,13 @@ function EverGear:CompareLiveToDatabase(live, db)
         end
     end
 
+    -- The quality (0 Poor .. 5 Legendary): the data's against the game's. An item the data
+    -- has no quality for is flagged too, so the capture carries the game's value
+    -- (overrides/quality.json in the backend).
+    if live.quality ~= nil and live.quality ~= db.quality then
+        diffs[#diffs + 1] = string.format("quality: addon %s, game %s", tostring(db.quality), tostring(live.quality))
+    end
+
     -- The reputation or PvP rank the game says it needs, against a reputation / PvP
     -- vendor source. (Other sources aren't checked: a vendor item can need a
     -- reputation too, and the raw lines are in the capture either way.)
@@ -446,9 +454,12 @@ function EverGear:CompareLiveToDatabase(live, db)
     -- The game's item tooltip often leaves the reputation requirement out (it is shown in
     -- the vendor's window instead), so a read with no reputation line says nothing about
     -- the data and isn't a difference; only a requirement the game does show is compared.
-    if source.type == "reputation" and rep and (source.repFaction ~= rep.faction or source.standing ~= rep.standing) then
-        diffs[#diffs + 1] = string.format("reputation: addon %s - %s, game %s",
-            tostring(source.repFaction), tostring(source.standing), rep.faction .. " - " .. rep.standing)
+    if source.type == "reputation" and rep then
+        local repFaction = self:GetRepRequirement(source, UnitFactionGroup and UnitFactionGroup("player"))
+        if repFaction ~= rep.faction or source.standing ~= rep.standing then
+            diffs[#diffs + 1] = string.format("reputation: addon %s - %s, game %s",
+                tostring(repFaction), tostring(source.standing), rep.faction .. " - " .. rep.standing)
+        end
     end
     local rank = live._pvpRank
     if source.type == "pvp" and rank and source.rank ~= rank.rank then
