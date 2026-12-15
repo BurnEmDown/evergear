@@ -1,5 +1,35 @@
 # Changelog
 
+## [0.8.0] - 2026-12-15
+
+### Added
+- Raids: Hyjal Summit, Barrow Deeps and Onyxia's Lair loot, including the
+  18 level 60 tier 1 armor sets (raid drops and their BoE crafted
+  versions, which share set bonuses) and the Spirit of Eskhandar set.
+- Filters: a Rarity tab to show or hide items by quality.
+- Filters: the Zones tab has a Raids group, and added Shend'ralas zone.
+- Set bonuses and item effects that boost damage against Demons, Dragonkin,
+  Elementals, Giants and Undead are now read. Custom EP Profiles can weigh
+  them; the default EP Profiles are unchanged.
+- Forever tier 0.5 set pieces for every class, plus more set variants
+  (Stormcloth Regalia, Beaststalker Armor, Shadowcraft Armor, Defias
+  Enforcer's Garb) and the Devilsaur Armor set.
+- About 150 more items now show where they come from, including Azshara,
+  Blackmaw Hold, Zul'Farrak, Alcaz Prison, Alterac Valley and Hinterlands
+  quest rewards, rare spawns, library-book rewards, the Barkskin Burrow
+  vendor, and the BoP PvP-set crafts for Blacksmithing, Leatherworking and
+  Tailoring.
+- Items that drop in several places now list every source, for example
+  trash drops shared by two dungeons.
+- More items, including the crafted Enchanting items, Enchant Boots -
+  Speed and the Eskhandar's Left Claw bleed.
+
+### Fixed
+- The Orb of Dar'Orahil now restores 50 health.
+- Spell damage vs creature lines (for example "Increases damage done to
+  Elementals by magical spells and effects") on items such as Buzzer
+  Blade are now read correctly.
+
 ## [0.7.0] - 2026-12-01
 
 ### Added
