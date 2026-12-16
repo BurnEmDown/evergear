@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.0] - 2026-12-17
+
+### Changed
+- The Premier PvP set items have the stats and effects from the latest
+  patch, including new class effects on gloves and boots.
+- The four Watcher's Signets are now the Warden's Signets (Ferocity,
+  Brilliance, Resolve and Vigilance), with their new stats.
+
 ## [0.8.1] - 2026-12-15
 
 ### Added
