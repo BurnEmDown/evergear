@@ -2,11 +2,23 @@
 
 ## [0.9.0] - 2026-12-17
 
+### Added
+- 56 more items from Razorfen Downs, The Temple of Atal'Hakkar,
+  Zul'Farrak, Uldaman, Alcaz Prison, Krol'dok Stronghold, The Drowned City
+  and City of Dalaran, including trash, boss and rare spawn drops.
+- Sul'thraze the Lasher, made by combining Sang'thraze the Deflector and
+  Jang'thraze the Protector from Zul'Farrak.
+- Green Dragonscale Leggings (Leatherworking), with the Green Dragon Mail
+  set bonus, and the Stalker's and Skycaller's Mail Gauntlets
+  (Leatherworking).
+
 ### Changed
 - The Premier PvP set items have the stats and effects from the latest
   patch, including new class effects on gloves and boots.
 - The four Watcher's Signets are now the Warden's Signets (Ferocity,
   Brilliance, Resolve and Vigilance), with their new stats.
+- 48 dungeon items now show their full effect text, and some of their
+  stats are corrected.
 
 ## [0.8.1] - 2026-12-15
 
