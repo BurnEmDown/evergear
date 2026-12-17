@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.9.0] - 2026-12-17
+## [0.8.2] - 2026-12-17
 
 ### Added
 - 56 more items from Razorfen Downs, The Temple of Atal'Hakkar,
