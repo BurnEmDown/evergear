@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.3] - 2026-12-21
+
+### Added
+- 31 more Barrow Deeps items: drops from Sonya Darkhallow, Ravus and
+  Darlissa, Umbrinoth and Del'lynar Songwood, and Ancient Verdict from
+  trash.
+
 ## [0.8.2] - 2026-12-17
 
 ### Added
