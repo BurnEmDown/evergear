@@ -9,6 +9,7 @@
 ## SavedVariables: EverGearDB
 
 Core\Constants.lua
+Core\Theme.lua
 Core\SetBonuses.lua
 Core\Database.lua
 Core\Character.lua
