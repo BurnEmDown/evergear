@@ -22,22 +22,17 @@ local ICON = 30
 local panel = CreateFrame("Frame", "EverGearZoneUpgradesPanel", EverGear.Frame, "BackdropTemplate")
 panel:SetSize(PANEL_WIDTH, -LIST_TOP + ROWS * ROW_HEIGHT + 36)
 panel:SetPoint("TOPLEFT", EverGear.Frame, "TOPRIGHT", 8, 0)
-panel:SetBackdrop({
-    bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
-    edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
-    tile = true, tileSize = 32, edgeSize = 32,
-    insets = { left = 11, right = 12, top = 12, bottom = 11 }
-})
+EverGear.Theme.Window(panel)
 panel:EnableMouse(true)
 panel:EnableMouseWheel(true)
 panel:Hide()
 
-local title = panel:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-title:SetPoint("TOP", 0, -14)
-title:SetText("Upgrades by Zone")
-title:SetTextColor(unpack(THEME.gold))
-local close = CreateFrame("Button", nil, panel, "UIPanelCloseButton")
-close:SetPoint("TOPRIGHT", -2, -2)
+local title = panel:CreateFontString(nil, "OVERLAY")
+title:SetPoint("TOP", 0, -13)
+EverGear.Theme.Heading(title, 14)
+title:SetText("UPGRADES BY ZONE")
+local close = EverGear.Theme.CloseButton(panel)
+close:SetPoint("TOPRIGHT", -10, -8)
 
 local zoneDropdown = CreateFrame("Frame", "EverGearZoneUpgradesDropdown", panel, "UIDropDownMenuTemplate")
 zoneDropdown:SetPoint("TOP", 0, -30)
