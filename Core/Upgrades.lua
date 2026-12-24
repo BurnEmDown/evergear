@@ -743,6 +743,16 @@ end
 local function StatWeight(profile, statName)
     -- Ranged-only hit counts like plain Hit for any spec that values ranged weapons
     -- (hunters); everyone else leaves it at 0. An estimate, not from data -- tune freely.
+    -- "+N Weapon Damage" adds N to every swing. Attack Power adds AP/14 DPS, i.e. AP/14 x
+    -- speed per swing, so one point equals 14/speed AP. Priced as that many AP points at an
+    -- assumed typical weapon speed of 2.6 (the real speed depends on the weapon worn) --
+    -- an estimate; only for specs that value melee weapon DPS.
+    if statName == "WEAPON_DAMAGE_BONUS" then
+        if (profile.dpsWeight or 0) > 0 and profile.secondary then
+            return (profile.secondary.ATTACK_POWER or 0) * 14 / 2.6
+        end
+        return 0
+    end
     if statName == "RANGED_HIT_CHANCE" then
         if (profile.rangedDpsWeight or 0) > 0 and profile.secondary then
             return profile.secondary.HIT_CHANCE or 0
