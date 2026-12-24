@@ -47,7 +47,9 @@ local C = Theme.colors
 -- have it (SetFont returns false then).
 function Theme.SetHeadingFont(fontString, size)
     local ok = fontString:SetFont(Theme.HEADING_FONT, size, "")
-    if ok == false then fontString:SetFont(STANDARD_TEXT_FONT, size, "") end
+    if ok == false then ok = fontString:SetFont(STANDARD_TEXT_FONT, size, "") end
+    -- Last resort, so the text never ends up without any font.
+    if ok == false then fontString:SetFontObject("GameFontNormal") end
 end
 
 -- A window frame (a frame made with "BackdropTemplate"): bronze border, a

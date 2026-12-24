@@ -61,8 +61,8 @@ closeButton:SetPoint("TOPRIGHT", -16, -10)
 
 local title = window:CreateFontString(nil, "OVERLAY")
 title:SetPoint("TOPLEFT", 20, -14)
+Theme.Heading(title, 16)   -- gives it its font; a font string needs one before any text
 title:SetText("FILTERS")
-Theme.Heading(title, 16)
 
 local function Note(parent, text, template)
     local fs = parent:CreateFontString(nil, "OVERLAY", template or "GameFontDisableSmall")
