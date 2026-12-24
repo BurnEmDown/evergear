@@ -254,6 +254,10 @@ end
 -- Restyles an edit box made from "InputBoxTemplate": the template's three
 -- edge textures are hidden and a dark bronze-edged box is drawn behind it.
 function Theme.StyleEditBox(editBox)
+    -- Unnamed boxes: hide every texture the template put on the box.
+    for _, region in ipairs({ editBox:GetRegions() }) do
+        if region.GetObjectType and region:GetObjectType() == "Texture" then region:Hide() end
+    end
     local name = editBox:GetName()
     if name then
         for _, suffix in ipairs({ "Left", "Middle", "Right" }) do

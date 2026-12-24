@@ -17,6 +17,7 @@ EverGear = EverGear or {}
 
 local H = EverGear.UIHelpers
 local THEME = H.THEME
+local Theme = EverGear.Theme
 
 local WIDTH, HEIGHT = 660, 600
 local ROW_HEIGHT = 34
@@ -337,7 +338,7 @@ function RefreshRows()
         row.item = item
         if item and mode == "enhancements" then
             H.SetIconTexture(row.icon, EverGear:GetEnchantIcon(item))
-            row.icon:SetBackdropBorderColor(0.6, 0.56, 0.42, 1)
+            row.icon:SetBackdropBorderColor(unpack(Theme.colors.iconBorder))
             row.nameText:SetText(item.name .. "  |cff888888" .. item.spellId .. "|r")
             row.nameText:SetTextColor(1, 1, 1)
             row.infoText:SetText(EnchantInfoText(item))
@@ -394,7 +395,9 @@ local function CreateRow(index)
     local row = CreateFrame("Button", nil, scroll)
     row:SetSize(WIDTH - LIST_SIDE * 2 - BAR_WIDTH - BAR_GAP, ROW_HEIGHT)
     row:SetPoint("TOPLEFT", 0, -(index - 1) * ROW_HEIGHT)
-    row:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
+    row:SetHighlightTexture("Interface\\Buttons\\WHITE8X8", "ADD")
+    row:GetHighlightTexture():SetVertexColor(unpack(Theme.colors.accent))
+    row:GetHighlightTexture():SetAlpha(0.12)
     row:RegisterForClicks("LeftButtonUp")
 
     local icon = H.CreateItemIconFrame(nil, row, ROW_HEIGHT - 6)
@@ -542,6 +545,7 @@ local function CreateLevelBox(x, y)
     box:SetMaxLetters(2)
     box:SetScript("OnEnterPressed", function(self) self:ClearFocus() end)
     box:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
+    Theme.StyleEditBox(box)
     return box
 end
 
@@ -591,12 +595,7 @@ local function BuildWindow()
     frame:SetSize(WIDTH, HEIGHT)
     frame:SetPoint("CENTER")
     frame:SetFrameStrata("HIGH")
-    frame:SetBackdrop({
-        bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
-        edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
-        tile = true, tileSize = 32, edgeSize = 32,
-        insets = { left = 11, right = 12, top = 12, bottom = 11 }
-    })
+    Theme.Window(frame)
     frame:EnableMouse(true)
     frame:SetMovable(true)
     frame:SetClampedToScreen(true)
@@ -605,12 +604,12 @@ local function BuildWindow()
     frame:SetScript("OnDragStop", frame.StopMovingOrSizing)
     tinsert(UISpecialFrames, "EverGearItemBrowser")  -- Escape closes it
 
-    local title = frame:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
-    title:SetPoint("TOP", 0, -16)
-    title:SetText("EverGear Item Browser")
-    title:SetTextColor(unpack(THEME.gold))
-    local close = CreateFrame("Button", nil, frame, "UIPanelCloseButton")
-    close:SetPoint("TOPRIGHT", -4, -4)
+    local title = frame:CreateFontString(nil, "OVERLAY")
+    title:SetPoint("TOP", 0, -15)
+    Theme.Heading(title, 16)
+    title:SetText("EVERGEAR ITEM BROWSER")
+    local close = Theme.CloseButton(frame)
+    close:SetPoint("TOPRIGHT", -10, -9)
 
     -- Items / Enhancements, at the top left beside the title.
     local itemsTab = CreateModeTab("items", "Items", "EverGearItemBrowserTabItems")
@@ -638,6 +637,7 @@ local function BuildWindow()
     end)
     search:SetScript("OnEnterPressed", function(self) self:ClearFocus() end)
     search:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
+    Theme.StyleEditBox(search)
 
     local levelLabel = frame:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     levelLabel:SetPoint("TOPLEFT", 228, -42)
@@ -746,6 +746,7 @@ local function BuildWindow()
 
     debugCheck = CreateFrame("CheckButton", nil, frame, "UICheckButtonTemplate")
     debugCheck:SetSize(24, 24)
+    Theme.StyleCheckbox(debugCheck)
     debugCheck:SetPoint("TOPLEFT", 20, ROW3_Y + 2)
     local debugLabel = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     debugLabel:SetPoint("LEFT", debugCheck, "RIGHT", 2, 0)
@@ -754,30 +755,25 @@ local function BuildWindow()
         EverGear:HandleDebugCommand(self:GetChecked() and "on" or "off")
     end)
 
-    local reset = CreateFrame("Button", nil, frame, "UIPanelButtonTemplate")
-    reset:SetSize(100, 22)
-    reset:SetPoint("TOPRIGHT", -24, ROW3_Y)
-    reset:SetText("Reset checks")
-    reset:SetScript("OnClick", function()
+    local reset = Theme.Button(frame, "Reset checks", 100, function()
         if mode == "enhancements" then EverGearDB.debugCheckedEnchants = {} else EverGearDB.debugChecked = {} end
         ApplyFilters()
     end)
-    reset:SetScript("OnEnter", function(self)
+    reset:SetPoint("TOPRIGHT", -24, ROW3_Y)
+    -- HookScript, so the buttons keep their own hover look.
+    reset:HookScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:SetText("Reset checks")
         GameTooltip:AddLine("Forget which items (or, on the Enhancements tab, enhancements) matched or differed, e.g. after updating the addon's data.", 0.8, 0.8, 0.8, true)
         GameTooltip:Show()
     end)
-    reset:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    reset:HookScript("OnLeave", function() GameTooltip:Hide() end)
 
-    checkAllButton = CreateFrame("Button", nil, frame, "UIPanelButtonTemplate")
-    checkAllButton:SetSize(110, 22)
-    checkAllButton:SetPoint("RIGHT", reset, "LEFT", -6, 0)
-    checkAllButton:SetText("Check all")
-    checkAllButton:SetScript("OnClick", function()
+    checkAllButton = Theme.Button(frame, "Check all", 110, function()
         if IsScanning() then StopScan(true) else StartScan() end
-    end)
-    checkAllButton:SetScript("OnEnter", function(self)
+    end, "primary")
+    checkAllButton:SetPoint("RIGHT", reset, "LEFT", -6, 0)
+    checkAllButton:HookScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:SetText("Check all")
         GameTooltip:AddLine("Checks every item in the list against the game, no hovering needed. "
@@ -785,23 +781,21 @@ local function BuildWindow()
             .. "so you can export the JSON.", 0.8, 0.8, 0.8, true)
         GameTooltip:Show()
     end)
-    checkAllButton:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    checkAllButton:HookScript("OnLeave", function() GameTooltip:Hide() end)
 
     -- The same copy-and-paste JSON box as the debug window's Export button,
     -- with every capture: items, and enhancements (under "_enchants").
-    local exportButton = CreateFrame("Button", "EverGearItemBrowserExport", frame, "UIPanelButtonTemplate")
-    exportButton:SetSize(100, 22)
+    local exportButton = Theme.Button(frame, "Export JSON", 100,
+        function() EverGear:HandleDebugCommand("export") end, nil, "EverGearItemBrowserExport")
     exportButton:SetPoint("RIGHT", checkAllButton, "LEFT", -6, 0)
-    exportButton:SetText("Export JSON")
-    exportButton:SetScript("OnClick", function() EverGear:HandleDebugCommand("export") end)
-    exportButton:SetScript("OnEnter", function(self)
+    exportButton:HookScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:SetText("Export JSON")
         GameTooltip:AddLine("Opens everything captured (items that differ, and enhancements that differ, "
             .. "with the game's own text) as JSON, ready to copy.", 0.8, 0.8, 0.8, true)
         GameTooltip:Show()
     end)
-    exportButton:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    exportButton:HookScript("OnLeave", function() GameTooltip:Hide() end)
 
     countText = frame:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     countText:SetPoint("BOTTOMLEFT", frame, "TOPLEFT", LIST_SIDE + 4, LIST_TOP + 2)
