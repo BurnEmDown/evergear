@@ -713,20 +713,53 @@ local function FilterZonesToLookaheadLevel()
     Refresh()
 end
 
+-- Splits a sorted list of places into two columns by continent: Kalimdor on the
+-- left, the Eastern Kingdoms on the right. Places on neither (or not in
+-- EverGear.ZONE_CONTINENTS) go under an "Elsewhere" heading at the bottom of
+-- the shorter column. Each column is a list of rows: a place name, or
+-- { heading = "..." }.
+local function ContinentColumns(list)
+    local left, right, other = {}, {}, {}
+    for _, zone in ipairs(list) do
+        local continent = EverGear.ZONE_CONTINENTS[zone]
+        table.insert(continent == "kalimdor" and left or (continent == "eastern" and right or other), zone)
+    end
+    if #other > 0 then
+        local shorter = #left <= #right and left or right
+        table.insert(shorter, { heading = "Elsewhere" })
+        for _, zone in ipairs(other) do table.insert(shorter, zone) end
+    end
+    return left, right
+end
+
+-- Draws one column of rows starting at x; returns how many rows it has.
+local function AddZoneColumn(rows, x)
+    for i, entry in ipairs(rows) do
+        local y = ZONE_TOP_Y - (i - 1) * ZONE_ROW_HEIGHT
+        if type(entry) == "table" then
+            local heading = Note(zonesPage, entry.heading, "GameFontNormalSmall")
+            heading:SetPoint("TOPLEFT", x + 4, y - 4)
+            heading:SetTextColor(unpack(Theme.colors.heading))
+        else
+            AddZoneCheckbox(entry, x, y)
+        end
+    end
+    return #rows
+end
+
 -- Built on first open (the item data isn't loaded yet when this file runs):
 -- the dungeons in two columns, the raids in a column of their own, then the zones
--- in two columns. Splitting them keeps the tab short.
+-- in two columns. In each pair of columns the left one is Kalimdor and the right
+-- one the Eastern Kingdoms (EverGear.ZONE_CONTINENTS).
 local function BuildZonesPage()
     if zoneButtons then return end
     local dungeons, zones, raids = EverGear.CollectSourceZones()
     local left = 16
-    local dungeonRows = math.ceil(#dungeons / 2)
-    ZoneHeader("Dungeons", left + 4)
-    for i, zone in ipairs(dungeons) do
-        local col = math.floor((i - 1) / dungeonRows)
-        local row = (i - 1) % dungeonRows
-        AddZoneCheckbox(zone, left + col * ZONE_DUNGEON_COL_WIDTH, ZONE_TOP_Y - row * ZONE_ROW_HEIGHT)
-    end
+    local dungeonsKal, dungeonsEast = ContinentColumns(dungeons)
+    ZoneHeader("Dungeons: Kalimdor", left + 4)
+    ZoneHeader("Dungeons: Eastern Kingdoms", left + ZONE_DUNGEON_COL_WIDTH + 4)
+    local dungeonRows = math.max(AddZoneColumn(dungeonsKal, left),
+        AddZoneColumn(dungeonsEast, left + ZONE_DUNGEON_COL_WIDTH))
     local raidLeft = left + 2 * ZONE_DUNGEON_COL_WIDTH
     local raidRows = 0
     if #raids > 0 then
@@ -737,13 +770,11 @@ local function BuildZonesPage()
         raidRows = #raids
     end
     local zoneLeft = raidLeft + ZONE_RAID_COL_WIDTH
-    local perColumn = math.ceil(#zones / 2)
-    ZoneHeader("Zones", zoneLeft + 4)
-    for i, zone in ipairs(zones) do
-        local col = math.floor((i - 1) / perColumn)
-        local row = (i - 1) % perColumn
-        AddZoneCheckbox(zone, zoneLeft + col * ZONE_ZONE_COL_WIDTH, ZONE_TOP_Y - row * ZONE_ROW_HEIGHT)
-    end
+    local zonesKal, zonesEast = ContinentColumns(zones)
+    ZoneHeader("Zones: Kalimdor", zoneLeft + 4)
+    ZoneHeader("Zones: Eastern Kingdoms", zoneLeft + ZONE_ZONE_COL_WIDTH + 4)
+    local perColumn = math.max(AddZoneColumn(zonesKal, zoneLeft),
+        AddZoneColumn(zonesEast, zoneLeft + ZONE_ZONE_COL_WIDTH))
     local rows = math.max(dungeonRows, raidRows, perColumn)
     local bottom = ZONE_TOP_Y - rows * ZONE_ROW_HEIGHT
 
