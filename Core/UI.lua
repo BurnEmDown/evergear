@@ -74,12 +74,15 @@ end
 -- One shared palette so the gold/bronze fantasy look reads as one system
 -- instead of every panel picking its own ad-hoc colors. R/G/B triples
 -- (0-1 range, matching every WoW color API) unless noted otherwise.
+local Theme = EverGear.Theme
 local THEME = {
-    gold        = { 1.00, 0.82, 0.20 },  -- headers, accents
-    goldDim     = { 0.78, 0.63, 0.24 },  -- secondary/label text
-    parchment   = { 0.90, 0.85, 0.72 },  -- body text on dark backgrounds
-    panelBg     = { 0.05, 0.05, 0.07, 0.85 },  -- recessed inset panels
-    panelBorder = { 0.55, 0.45, 0.20, 1.0 },
+    -- The Forge palette (Theme.lua). The names stay as they were ("gold" is now
+    -- the warm heading color) so every window that reads this table follows.
+    gold        = Theme.colors.heading,   -- headers, accents
+    goldDim     = { 0.80, 0.60, 0.38 },   -- secondary/label text
+    parchment   = Theme.colors.text,      -- body text on dark backgrounds
+    panelBg     = Theme.colors.panelDark, -- recessed inset panels
+    panelBorder = Theme.colors.borderDim,
     -- Status colors used on both the slot-button ring and its badge pill --
     -- an actual upgrade is available, this slot is already best-in-slot, or
     -- there's nothing to show (no upgrade, or filtered out).
@@ -190,12 +193,7 @@ mainFrame:SetScript("OnHide", function()
     if EverGearWantedFrame then EverGearWantedFrame:Hide() end
     if EverGearSetsFrame then EverGearSetsFrame:Hide() end
 end)
-mainFrame:SetBackdrop({
-    bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
-    edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
-    tile = true, tileSize = 32, edgeSize = 32,
-    insets = { left = 11, right = 12, top = 12, bottom = 11 }
-})
+Theme.Window(mainFrame)
 mainFrame:Hide()
 mainFrame:SetResizable(false)
 -- Escape closes the window (instead of opening the game menu), like the
@@ -203,10 +201,10 @@ mainFrame:SetResizable(false)
 -- and the Wanted / Gear Sets windows (OnHide above).
 tinsert(UISpecialFrames, "EverGearFrame")
 
-local title = mainFrame:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
-title:SetPoint("TOP", 0, -16)
-title:SetText("EverGear")
-title:SetTextColor(unpack(THEME.gold))
+local title = mainFrame:CreateFontString(nil, "OVERLAY")
+title:SetPoint("TOP", 0, -15)
+Theme.Heading(title, 18)
+title:SetText("EVERGEAR")
 
 -- Addon's own icon (Icon.tga, see MinimapButton.lua for the same texture)
 -- beside the title instead of a bare text label -- kept to the title's left
@@ -217,8 +215,8 @@ titleIcon:SetSize(18, 18)
 titleIcon:SetPoint("RIGHT", title, "LEFT", -6, 0)
 titleIcon:SetTexture("Interface\\AddOns\\EverGear\\Icon")
 
-local closeButton = CreateFrame("Button", nil, mainFrame, "UIPanelCloseButton")
-closeButton:SetPoint("TOPRIGHT", -4, -4)
+local closeButton = Theme.CloseButton(mainFrame)
+closeButton:SetPoint("TOPRIGHT", -10, -9)
 
 -- Recessed panel behind the spec dropdown / look-ahead slider / filter
 -- checkboxes -- created before any of those (so it stays visually behind
@@ -234,13 +232,7 @@ local controlsPanel = CreateFrame("Frame", nil, mainFrame, "BackdropTemplate")
 controlsPanel:SetPoint("TOPLEFT", mainFrame, "TOPLEFT", 6, -38)
 controlsPanel:SetPoint("TOPRIGHT", mainFrame, "TOPRIGHT", -6, -38)
 controlsPanel:SetPoint("BOTTOM", mainFrame, "TOP", 0, -(TOP_INSET - 4))
-controlsPanel:SetBackdrop({
-    bgFile = "Interface\\Buttons\\WHITE8X8",
-    edgeFile = "Interface\\Buttons\\WHITE8X8",
-    edgeSize = 1,
-})
-controlsPanel:SetBackdropColor(unpack(THEME.panelBg))
-controlsPanel:SetBackdropBorderColor(unpack(THEME.panelBorder))
+Theme.Inset(controlsPanel)
 
 -- ===== Spec dropdown =====
 -- Shows the real specs for the player's class (e.g. Arms/Fury/Protection for
@@ -475,22 +467,14 @@ lookaheadSlider:SetOrientation("HORIZONTAL")
 lookaheadSlider:SetSize(170, 17)
 lookaheadSlider:SetPoint("TOP", lookaheadLabel, "BOTTOM", sliderXOffset, -4)
 lookaheadSlider:SetHitRectInsets(0, 0, -6, -6)
-lookaheadSlider:SetThumbTexture("Interface\\Buttons\\UI-SliderBar-Button-Horizontal")
--- The game's own slider art (the same track as the Interface Options
--- sliders), so it reads as something to drag rather than a plain bar.
-lookaheadSlider:SetBackdrop({
-    bgFile = "Interface\\Buttons\\UI-SliderBar-Background",
-    edgeFile = "Interface\\Buttons\\UI-SliderBar-Border",
-    tile = true, tileSize = 8, edgeSize = 8,
-    insets = { left = 3, right = 3, top = 6, bottom = 6 },
-})
+Theme.StyleSlider(lookaheadSlider)   -- dark bronze track, ember thumb
 lookaheadSlider:SetValueStep(1)
 
 -- Gold fill from the left end up to the thumb: how far ahead it looks.
 local lookaheadFill = lookaheadSlider:CreateTexture(nil, "BORDER")
-lookaheadFill:SetColorTexture(THEME.gold[1], THEME.gold[2], THEME.gold[3], 0.55)
-lookaheadFill:SetHeight(5)
-lookaheadFill:SetPoint("LEFT", lookaheadSlider, "LEFT", 3, 0)
+lookaheadFill:SetColorTexture(Theme.colors.accent[1], Theme.colors.accent[2], Theme.colors.accent[3], 0.55)
+lookaheadFill:SetHeight(3)
+lookaheadFill:SetPoint("LEFT", lookaheadSlider, "LEFT", 1, 0)
 lookaheadFill:SetPoint("RIGHT", lookaheadSlider:GetThumbTexture(), "CENTER", 0, 0)
 
 -- The highest level it can look ahead to, at the slider's right end.
@@ -585,13 +569,7 @@ SyncLookaheadBounds()
 local content = CreateFrame("Frame", nil, mainFrame, "BackdropTemplate")
 content:SetPoint("TOPLEFT", mainFrame, "TOPLEFT", 6, -TOP_INSET)
 content:SetPoint("BOTTOMRIGHT", mainFrame, "BOTTOMRIGHT", -6, BOTTOM_INSET)
-content:SetBackdrop({
-    bgFile = "Interface\\Buttons\\WHITE8X8",
-    edgeFile = "Interface\\Buttons\\WHITE8X8",
-    edgeSize = 1,
-})
-content:SetBackdropColor(unpack(THEME.panelBg))
-content:SetBackdropBorderColor(unpack(THEME.panelBorder))
+Theme.Inset(content)
 
 -- Small version stamp, bottom-left of the window -- see Constants.lua's
 -- EverGear.VERSION for the bump policy (every shipped change bumps the
@@ -653,8 +631,8 @@ local function CreateItemIconFrame(name, parent, size)
         edgeFile = "Interface\\Buttons\\WHITE8X8",
         edgeSize = 2,
     })
-    btn:SetBackdropColor(0.06, 0.06, 0.08, 1)
-    btn:SetBackdropBorderColor(0.6, 0.56, 0.42, 1)
+    btn:SetBackdropColor(0.06, 0.045, 0.035, 1)
+    btn:SetBackdropBorderColor(unpack(Theme.colors.iconBorder))
 
     -- Inset matches edgeSize exactly (2px) so the icon sits fully inside the
     -- backdrop edge with no overlap. A smaller inset (1px, the original value)
@@ -1121,21 +1099,16 @@ local currentDetailSlot
 
 local detailPanel = CreateFrame("Frame", "EverGearDetailPanel", mainFrame, "BackdropTemplate")
 detailPanel:SetSize(DETAIL_WIDTH, 150)
-detailPanel:SetBackdrop({
-    bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
-    edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
-    tile = true, tileSize = 32, edgeSize = 32,
-    insets = { left = 11, right = 12, top = 12, bottom = 11 }
-})
+Theme.Window(detailPanel)
 detailPanel:Hide()
 
-local detailCloseButton = CreateFrame("Button", nil, detailPanel, "UIPanelCloseButton")
-detailCloseButton:SetPoint("TOPRIGHT", -2, -2)
+local detailCloseButton = Theme.CloseButton(detailPanel)
+detailCloseButton:SetPoint("TOPRIGHT", -10, -8)
 
-local detailHeader = detailPanel:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-detailHeader:SetPoint("TOP", 0, -14)
-detailHeader:SetText("Suggested Upgrades")
-detailHeader:SetTextColor(unpack(THEME.gold))
+local detailHeader = detailPanel:CreateFontString(nil, "OVERLAY")
+detailHeader:SetPoint("TOP", 0, -13)
+Theme.Heading(detailHeader, 14)
+detailHeader:SetText("SUGGESTED UPGRADES")
 
 local detailHeaderDivider = detailPanel:CreateTexture(nil, "ARTWORK")
 detailHeaderDivider:SetHeight(1)
@@ -1312,52 +1285,33 @@ local activeDetailTab = "items"
 
 local detailTabs = {}
 local function CreateDetailTab(key, label, name)
-    local tab = CreateFrame("Button", name, detailPanel)
-    tab:SetHeight(18)
-    local text = tab:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    text:SetPoint("CENTER", 0, 1)
-    text:SetText(label)
-    tab:SetWidth(text:GetStringWidth() + 16)
-    tab.text = text
-    local underline = tab:CreateTexture(nil, "ARTWORK")
-    underline:SetHeight(2)
-    underline:SetPoint("BOTTOMLEFT", 4, 0)
-    underline:SetPoint("BOTTOMRIGHT", -4, 0)
-    underline:SetTexture("Interface\\Buttons\\WHITE8X8")
-    underline:SetVertexColor(unpack(THEME.gold))
-    tab.underline = underline
-    tab:SetHighlightTexture("Interface\\Buttons\\UI-Common-MouseHilight", "ADD")
-    tab.key = key
-    tab:SetScript("OnClick", function()
+    local tab = Theme.Tab(detailPanel, name, label, key == "items" and 70 or 110, 20, function()
         if activeDetailTab == key then return end
         activeDetailTab = key
         if currentDetailSlot then EverGear:ShowUpgradeDetail(currentDetailSlot) end
     end)
+    tab.key = key
     detailTabs[key] = tab
     return tab
 end
 
 local itemsTab = CreateDetailTab("items", "Items", "EverGearDetailTabItems")
-itemsTab:SetPoint("TOPLEFT", detailPanel, "TOPLEFT", 14, -36)
+itemsTab:SetPoint("TOPLEFT", detailPanel, "TOPLEFT", 14, -33)
 local enhancementsTab = CreateDetailTab("enhancements", "Enhancements", "EverGearDetailTabEnhancements")
 enhancementsTab:SetPoint("LEFT", itemsTab, "RIGHT", 4, 0)
-enhancementsTab:SetScript("OnEnter", function(self)
+-- HookScript, so the tab keeps its own hover look.
+enhancementsTab:HookScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
     GameTooltip:SetText("Enhancements")
     GameTooltip:AddLine("Enchants, armor kits, scopes and the like for the item you have in this slot, best first.", 0.8, 0.8, 0.8, true)
     GameTooltip:Show()
 end)
-enhancementsTab:SetScript("OnLeave", function() GameTooltip:Hide() end)
+enhancementsTab:HookScript("OnLeave", function() GameTooltip:Hide() end)
+Theme.TabStrip(detailPanel, -53)
 
 local function UpdateDetailTabs()
     for key, tab in pairs(detailTabs) do
-        local active = key == activeDetailTab
-        tab.underline:SetShown(active)
-        if active then
-            tab.text:SetTextColor(unpack(THEME.gold))
-        else
-            tab.text:SetTextColor(0.6, 0.6, 0.6)
-        end
+        tab:SetSelected(key == activeDetailTab)
     end
 end
 
@@ -1457,7 +1411,7 @@ local function LayoutEnhancements(slotToken, yOffset)
         if entry.isCurrent then
             row.icon:SetBackdropBorderColor(0.2, 0.9, 0.25, 1)
         else
-            row.icon:SetBackdropBorderColor(0.6, 0.56, 0.42, 1)
+            row.icon:SetBackdropBorderColor(unpack(Theme.colors.iconBorder))
         end
         local gain = math.floor(entry.gain + 0.5)
         local gainText

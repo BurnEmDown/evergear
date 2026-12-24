@@ -37,6 +37,7 @@ Theme.colors = {
     tabIdle     = { 0.200, 0.140, 0.100 },
     tabHover    = { 0.320, 0.225, 0.150 },
     tabText     = { 0.720, 0.600, 0.460 },
+    iconBorder  = { 0.620, 0.450, 0.270 },        -- the edge around an item icon
     metal       = { 0.275, 0.200, 0.122 },        -- plain button fill
     metalHover  = { 0.380, 0.275, 0.165 },
     metalDown   = { 0.200, 0.145, 0.090 },
