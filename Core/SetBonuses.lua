@@ -76,6 +76,12 @@ function EverGear.ParseEquipText(text)
     if v then return { { "SPELL_HIT_CHANCE", tonumber(v) } } end
     v = t:match("^improves your chance to get a critical strike with spells by ([%d.]+)%%%.?$")
     if v then return { { "SPELL_CRIT_CHANCE", tonumber(v) } } end
+    v = t:match("^improves your chance to hit with ranged weapons by ([%d.]+)%%%.?$")
+    if v then return { { "RANGED_HIT_CHANCE", tonumber(v) } } end
+    v = t:match("^improves your chance to get a critical strike with melee and ranged attacks by ([%d.]+)%%%.?$")
+    if v then return { { "CRIT_CHANCE", tonumber(v) } } end
+    v = t:match("^%+(%d+) weapon damage%.?$")
+    if v then return { { "WEAPON_DAMAGE_BONUS", tonumber(v) } } end
     for _, school in ipairs(SCHOOLS) do
         v = t:match("^increases damage done by " .. school:lower() .. " spells and effects by up to (%d+)%.?$")
         if v then return { { SCHOOL_UPPER[school] .. "_DAMAGE", tonumber(v) } } end

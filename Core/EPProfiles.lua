@@ -898,7 +898,8 @@ function EverGear:GetWeightFieldLayout(weights)
         ATTACK_POWER = "Physical Damage", RANGED_ATTACK_POWER = "Physical Damage",
         HIT_CHANCE = "Physical Damage", CRIT_CHANCE = "Physical Damage", HASTE = "Physical Damage",
         ARMOR_PENETRATION = "Physical Damage", DODGE_PARRY_REDUCTION = "Physical Damage",
-        PHYSICAL_DAMAGE = "Physical Damage", ATTACK_POWER_VS_BEASTS = "Physical Damage",
+        PHYSICAL_DAMAGE = "Physical Damage", RANGED_HIT_CHANCE = "Physical Damage", WEAPON_DAMAGE_BONUS = "Physical Damage",
+        ATTACK_POWER_VS_BEASTS = "Physical Damage",
         ATTACK_POWER_VS_HUMANOIDS = "Physical Damage", ATTACK_POWER_VS_UNDEAD = "Physical Damage",
         ATTACK_POWER_VS_DEMONS = "Physical Damage", ATTACK_POWER_VS_DRAGONKIN = "Physical Damage",
         ATTACK_POWER_VS_ELEMENTALS = "Physical Damage", ATTACK_POWER_VS_GIANTS = "Physical Damage",
@@ -920,7 +921,7 @@ function EverGear:GetWeightFieldLayout(weights)
         HP5 = "Defensive", THREAT_REDUCTION = "Defensive", HEALTH = "Defensive",
         -- Resistances (last of all -- see comment on SECONDARY_CATEGORY_ORDER)
         ARCANE_RESISTANCE = "Resistances", FIRE_RESISTANCE = "Resistances", FROST_RESISTANCE = "Resistances",
-        NATURE_RESISTANCE = "Resistances", SHADOW_RESISTANCE = "Resistances",
+        NATURE_RESISTANCE = "Resistances", SHADOW_RESISTANCE = "Resistances", HOLY_RESISTANCE = "Resistances",
     }
     local SECONDARY_CATEGORY_RANK = {}
     for i, name in ipairs(SECONDARY_CATEGORY_ORDER) do SECONDARY_CATEGORY_RANK[name] = i end
