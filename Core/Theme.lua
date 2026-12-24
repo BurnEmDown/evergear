@@ -108,10 +108,11 @@ function Theme.CloseButton(window)
 end
 
 -- A push button. kind "primary" is the ember one for the main action; any
--- other is plain metal. SetText, GetText, Enable and Disable work as on a
--- normal button.
-function Theme.Button(parent, label, width, onClick, kind)
-    local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
+-- other is plain metal. name is optional. The label is shown in capitals
+-- (b:SetCaps(false) keeps its own case, for names like "sixtyupgrades").
+-- SetText, GetText, Enable and Disable work as on a normal button.
+function Theme.Button(parent, label, width, onClick, kind, name)
+    local b = CreateFrame("Button", name, parent, "BackdropTemplate")
     b:SetSize(width, 22)
     b:SetBackdrop({ bgFile = FLAT, edgeFile = FLAT, edgeSize = 1 })
 
@@ -124,7 +125,9 @@ function Theme.Button(parent, label, width, onClick, kind)
     local text = b:CreateFontString(nil, "OVERLAY")
     Theme.SetHeadingFont(text, 11)
     text:SetPoint("CENTER", 0, 0)
-    text:SetText(string.upper(label or ""))
+    local caps = true
+    local function Shown(value) return caps and string.upper(value or "") or (value or "") end
+    text:SetText(Shown(label))
 
     local primary = kind == "primary"
     local state = { hover = false, down = false }
@@ -160,8 +163,10 @@ function Theme.Button(parent, label, width, onClick, kind)
     function b:Disable() widget.Disable(self) paint() end
     function b:SetEnabled(on) if on then self:Enable() else self:Disable() end end
 
-    function b:SetText(value) text:SetText(string.upper(value or "")) end
-    function b:GetText() return text:GetText() end
+    local current = label or ""
+    function b:SetText(value) current = value or "" text:SetText(Shown(current)) end
+    function b:GetText() return current end
+    function b:SetCaps(on) caps = on and true or false text:SetText(Shown(current)) end
     return b
 end
 
@@ -244,4 +249,24 @@ function Theme.StyleSlider(slider)
         thumb:SetVertexColor(unpack(C.accent))
     end
     return slider
+end
+
+-- Restyles an edit box made from "InputBoxTemplate": the template's three
+-- edge textures are hidden and a dark bronze-edged box is drawn behind it.
+function Theme.StyleEditBox(editBox)
+    local name = editBox:GetName()
+    if name then
+        for _, suffix in ipairs({ "Left", "Middle", "Right" }) do
+            local piece = _G[name .. suffix]
+            if piece then piece:Hide() end
+        end
+    end
+    local back = CreateFrame("Frame", nil, editBox:GetParent(), "BackdropTemplate")
+    back:SetPoint("TOPLEFT", editBox, "TOPLEFT", -4, 1)
+    back:SetPoint("BOTTOMRIGHT", editBox, "BOTTOMRIGHT", 0, -1)
+    back:SetFrameLevel(math.max(0, editBox:GetFrameLevel() - 1))
+    Theme.Inset(back)
+    back:SetBackdropBorderColor(unpack(C.border))
+    editBox:SetTextColor(unpack(C.text))
+    return editBox
 end
