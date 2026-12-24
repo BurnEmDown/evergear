@@ -180,9 +180,7 @@ y = y - ROW
 local pvpRankCheck = Checkbox(sourcesPage, "EverGearFilterPvPRank", "Only what my rank allows", 16 + INDENT, y + 2,
     function() return not Table("pvpFilter").ignoreRank end,
     function(on) Table("pvpFilter").ignoreRank = not on or nil end, true)
-Tooltip(pvpRankCheck, "Only what my rank allows", "Leave out items that need a higher PvP rank than you have. "
-    .. "The blue set can be bought at any rank, but the best gear needs one, often a high one: "
-    .. "upgrading to the epic set, and the weapons, cloaks, necks and insignias.")
+Tooltip(pvpRankCheck, "Only what my rank allows", "Leave out items that need a higher PvP rank than you have.")
 table.insert(sourceChecks, pvpRankCheck)
 y = y - SUB_ROW
 local pvpRankText = Note(sourcesPage, "", "GameFontNormalSmall")
