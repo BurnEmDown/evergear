@@ -52,8 +52,8 @@ function Theme.SetHeadingFont(fontString, size)
     if ok == false then fontString:SetFontObject("GameFontNormal") end
 end
 
--- A window frame (a frame made with "BackdropTemplate"): bronze border, a
--- quiet inner line and a rivet in each corner.
+-- A window frame (a frame made with "BackdropTemplate"): bronze border and a
+-- quiet inner line.
 function Theme.Window(frame)
     frame:SetBackdrop({
         bgFile = FLAT, edgeFile = FLAT, edgeSize = 3,
@@ -68,15 +68,6 @@ function Theme.Window(frame)
     inner:SetBackdrop({ edgeFile = FLAT, edgeSize = 1 })
     inner:SetBackdropBorderColor(unpack(C.borderDim))
 
-    for _, corner in ipairs({
-        { "TOPLEFT", 3, -3 }, { "TOPRIGHT", -3, -3 },
-        { "BOTTOMLEFT", 3, 3 }, { "BOTTOMRIGHT", -3, 3 },
-    }) do
-        local rivet = frame:CreateTexture(nil, "OVERLAY")
-        rivet:SetTexture(TEXTURES .. "rivet")
-        rivet:SetSize(12, 12)
-        rivet:SetPoint(corner[1], corner[2], corner[3])
-    end
     return frame
 end
 

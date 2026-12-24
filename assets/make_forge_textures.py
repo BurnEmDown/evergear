@@ -6,7 +6,7 @@ what WoW loads. Shapes are drawn at 8x and scaled down so the edges are smooth.
 This folder (assets/) is not packaged; the textures in Textures/ are.
 """
 from PIL import Image, ImageDraw
-import math, os
+import os
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "Textures", "Forge")
 SS = 8
@@ -57,29 +57,10 @@ def tick(name, color):
     save(im, name, w, h)
 
 
-def rivet():
-    w = h = 16
-    im = canvas(w, h)
-    px = im.load()
-    cx = cy = w * SS / 2
-    R = w * SS / 2 - SS
-    for y in range(h * SS):
-        for x in range(w * SS):
-            dx, dy = x - cx, y - cy
-            r = math.hypot(dx, dy)
-            if r <= R:
-                # light from the upper left
-                t = max(0.0, 1 - math.hypot(dx + R * 0.35, dy + R * 0.4) / (R * 1.5))
-                c = (int(107 + (224 - 107) * t), int(69 + (178 - 69) * t), int(36 + (122 - 36) * t), 255)
-                px[x, y] = c
-    save(im, "rivet", w, h)
-
-
 if __name__ == "__main__":
     tab()
     box("check_box", (36, 24, 16, 255), (107, 74, 43, 255), 2)
     box("check_glow", (255, 255, 255, 60), (255, 255, 255, 90), 1)
     tick("check_on", (255, 138, 61, 255))
     tick("check_off", (122, 106, 88, 255))
-    rivet()
     print("wrote", sorted(os.listdir(OUT)))
