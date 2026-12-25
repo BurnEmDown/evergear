@@ -1166,8 +1166,14 @@ function EverGear:IsWeaponFilterKeyUsable(filterKey, classToken)
     return whitelist ~= nil and whitelist[baseType] == true
 end
 
+-- Tools that go in a weapon slot but have nothing to do with combat (mining pick, skinning
+-- knife-style tools, fishing poles...). "tool" is one catch-all type for all of them, and
+-- they are never suggested as an upgrade to anyone.
+local NON_COMBAT_WEAPON_TYPES = { tool = true, ["fishing pole"] = true }
+
 local function IsWeaponTypeAllowed(item, classToken)
     if not item.weaponType then return true end  -- not a weapon/shield
+    if NON_COMBAT_WEAPON_TYPES[item.weaponType] then return false end
     local oneHandOnly = CLASS_ONE_HAND_ONLY[classToken]
     if item.isTwoHand and oneHandOnly and oneHandOnly[item.weaponType] then return false end
     if item.weaponType == "shield" then
@@ -1197,7 +1203,7 @@ end
 local WEAPON_SUBCLASS_TYPES = {
     [0] = "axe", [1] = "axe", [2] = "bow", [3] = "gun", [4] = "mace", [5] = "mace",
     [6] = "polearm", [7] = "sword", [8] = "sword", [10] = "staff", [13] = "fist weapon",
-    [15] = "dagger", [16] = "thrown", [18] = "crossbow", [19] = "wand",
+    [14] = "tool", [15] = "dagger", [16] = "thrown", [18] = "crossbow", [19] = "wand", [20] = "fishing pole",
 }
 local ARMOR_SUBCLASS_TYPES = { [1] = "Cloth", [2] = "Leather", [3] = "Mail", [4] = "Plate" }
 -- Armor subclasses: 9 (Totems) and 11 (Relic) are both the Shaman's "Relic" type.

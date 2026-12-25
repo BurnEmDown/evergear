@@ -58,7 +58,7 @@ local SLOT_FOR_EQUIP_LOC = {
 local WEAPON_SUBCLASS = {
     [0] = "axe", [1] = "axe", [2] = "bow", [3] = "gun", [4] = "mace", [5] = "mace",
     [6] = "polearm", [7] = "sword", [8] = "sword", [10] = "staff", [13] = "fist weapon",
-    [15] = "dagger", [16] = "thrown", [18] = "crossbow", [19] = "wand",
+    [14] = "tool", [15] = "dagger", [16] = "thrown", [18] = "crossbow", [19] = "wand", [20] = "fishing pole",
 }
 local RANGED_WEAPON_TYPES = { bow = true, gun = true, crossbow = true, thrown = true, wand = true }
 local ARMOR_SUBCLASS = { [1] = "Cloth", [2] = "Leather", [3] = "Mail", [4] = "Plate" }
