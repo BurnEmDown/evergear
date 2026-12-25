@@ -251,6 +251,77 @@ function Theme.StyleSlider(slider)
     return slider
 end
 
+-- Restyles the scroll bar of a scroll frame made from "UIPanelScrollFrameTemplate":
+-- a dark track, an ember-tinted thumb and bronze-tinted arrow buttons. Only
+-- recolors and hides art; sizes and behavior stay the template's.
+function Theme.StyleScrollBar(scroll)
+    local name = scroll:GetName()
+    local bar = scroll.ScrollBar or (name and _G[name .. "ScrollBar"])
+    if not bar then return scroll end
+    local up = scroll.ScrollUpButton or bar.ScrollUpButton or (name and _G[name .. "ScrollBarScrollUpButton"])
+    local down = scroll.ScrollDownButton or bar.ScrollDownButton or (name and _G[name .. "ScrollBarScrollDownButton"])
+    local thumb = bar.GetThumbTexture and bar:GetThumbTexture()
+
+    -- Old-style template: the track is drawn by textures on the bar itself.
+    for _, region in ipairs({ bar:GetRegions() }) do
+        if region ~= thumb and region.GetObjectType and region:GetObjectType() == "Texture" then
+            region:SetAlpha(0)
+        end
+    end
+    if not bar.forgeTrack then
+        local track = CreateFrame("Frame", nil, bar, "BackdropTemplate")
+        track:SetAllPoints(bar)
+        track:SetFrameLevel(math.max(0, bar:GetFrameLevel() - 1))
+        Theme.Inset(track)
+        bar.forgeTrack = track
+    end
+    if thumb then
+        thumb:SetTexture(FLAT)
+        thumb:SetVertexColor(C.accentDark[1], C.accentDark[2], C.accentDark[3], 1)
+        thumb:SetSize(8, 28)
+    end
+    for _, arrow in ipairs({ up, down }) do
+        if arrow then
+            for _, getter in ipairs({ "GetNormalTexture", "GetPushedTexture", "GetDisabledTexture", "GetHighlightTexture" }) do
+                local tex = arrow[getter] and arrow[getter](arrow)
+                if tex then
+                    tex:SetDesaturated(true)
+                    tex:SetVertexColor(C.iconBorder[1], C.iconBorder[2], C.iconBorder[3])
+                end
+            end
+        end
+    end
+    return scroll
+end
+
+-- Restyles a dropdown made from "UIDropDownMenuTemplate": the button is
+-- tinted bronze and its text uses the Forge colors. The list that opens from
+-- it is the game's own menu and stays stock.
+function Theme.StyleDropdown(dropdown)
+    local name = dropdown:GetName()
+    local function Part(key) return dropdown[key] or (name and _G[name .. key]) end
+    for _, key in ipairs({ "Left", "Middle", "Right" }) do
+        local tex = Part(key)
+        if tex and tex.SetVertexColor then
+            tex:SetDesaturated(true)
+            tex:SetVertexColor(C.iconBorder[1], C.iconBorder[2], C.iconBorder[3])
+        end
+    end
+    local arrow = Part("Button")
+    if arrow then
+        for _, getter in ipairs({ "GetNormalTexture", "GetPushedTexture", "GetDisabledTexture", "GetHighlightTexture" }) do
+            local tex = arrow[getter] and arrow[getter](arrow)
+            if tex then
+                tex:SetDesaturated(true)
+                tex:SetVertexColor(C.accent[1], C.accent[2], C.accent[3])
+            end
+        end
+    end
+    local text = Part("Text")
+    if text then text:SetTextColor(unpack(C.text)) end
+    return dropdown
+end
+
 -- Restyles an edit box made from "InputBoxTemplate": the template's three
 -- edge textures are hidden and a dark bronze-edged box is drawn behind it.
 function Theme.StyleEditBox(editBox)

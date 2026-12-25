@@ -323,6 +323,8 @@ wantedFrame:SetScript("OnShow", RefreshWantedWindow)
 -- ===== Gear sets window =====
 
 local setPicker = CreateFrame("Frame", "EverGearSetPicker", setsFrame, "UIDropDownMenuTemplate")
+
+EverGear.Theme.StyleDropdown(setPicker)
 setPicker:SetPoint("TOPLEFT", 4, -40)
 UIDropDownMenu_SetWidth(setPicker, 150)
 
@@ -1104,6 +1106,7 @@ setTextPanel:SetPoint("TOP", setTextHint, "BOTTOM", 0, -8)
 Theme.Inset(setTextPanel)
 setTextPanel:SetBackdropBorderColor(unpack(Theme.colors.border))
 local setTextScroll = CreateFrame("ScrollFrame", "EverGearSetTextScroll", setTextPanel, "UIPanelScrollFrameTemplate")
+EverGear.Theme.StyleScrollBar(setTextScroll)
 setTextScroll:SetPoint("TOPLEFT", 6, -6)
 setTextScroll:SetPoint("BOTTOMRIGHT", -26, 6)
 local setTextBox = CreateFrame("EditBox", "EverGearSetTextBox", setTextScroll)

@@ -27,6 +27,7 @@ EverGear = EverGear or {}
 
 local H = EverGear.UIHelpers
 local THEME = H.THEME
+local Theme = EverGear.Theme
 local mainFrame = EverGear.Frame
 
 -- Frames are looked up by their global names at the moment a step is shown
@@ -54,21 +55,26 @@ helpButton:SetBackdrop({
     edgeSize = 1,
 })
 helpButton:SetBackdropColor(unpack(THEME.panelBg))
-helpButton:SetBackdropBorderColor(unpack(THEME.panelBorder))
+helpButton:SetBackdropBorderColor(unpack(Theme.colors.border))
 helpButton:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
 
-local helpButtonText = helpButton:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+local helpButtonText = helpButton:CreateFontString(nil, "OVERLAY")
 helpButtonText:SetPoint("CENTER", 0, 0)
+Theme.SetHeadingFont(helpButtonText, 14)
 helpButtonText:SetText("?")
-helpButtonText:SetTextColor(unpack(THEME.gold))
+helpButtonText:SetTextColor(unpack(Theme.colors.accent))
 
 helpButton:SetScript("OnEnter", function(self)
+    self:SetBackdropBorderColor(unpack(Theme.colors.accent))
     GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
     GameTooltip:SetText("Quick tour")
     GameTooltip:AddLine("A short walk through everything in this window.", 0.8, 0.8, 0.8, true)
     GameTooltip:Show()
 end)
-helpButton:SetScript("OnLeave", function() GameTooltip:Hide() end)
+helpButton:SetScript("OnLeave", function(self)
+    self:SetBackdropBorderColor(unpack(Theme.colors.border))
+    GameTooltip:Hide()
+end)
 
 -- ===== First-time hint =====
 -- A soft gold glow behind the button (the action-button border texture,
@@ -83,7 +89,7 @@ hint:Hide()
 local hintGlow = hint:CreateTexture(nil, "OVERLAY")
 hintGlow:SetTexture("Interface\\Buttons\\UI-ActionButton-Border")
 hintGlow:SetBlendMode("ADD")
-hintGlow:SetVertexColor(THEME.gold[1], THEME.gold[2], THEME.gold[3])
+hintGlow:SetVertexColor(Theme.colors.accent[1], Theme.colors.accent[2], Theme.colors.accent[3])
 hintGlow:SetSize(44, 44)
 hintGlow:SetPoint("CENTER", helpButton, "CENTER", 0, 0)
 
@@ -94,7 +100,7 @@ hintBubble:SetBackdrop({
     edgeSize = 1,
 })
 hintBubble:SetBackdropColor(unpack(THEME.panelBg))
-hintBubble:SetBackdropBorderColor(unpack(THEME.gold))
+hintBubble:SetBackdropBorderColor(unpack(Theme.colors.accent))
 -- Right edge just outside the window's left border, level with the button.
 hintBubble:SetPoint("RIGHT", helpButton, "LEFT", -20, 0)
 hintBubble:SetClampedToScreen(true)
@@ -102,7 +108,7 @@ hintBubble:SetClampedToScreen(true)
 local hintText = hintBubble:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 hintText:SetPoint("CENTER", 0, 0)
 hintText:SetText("New here? Take the tour  >")
-hintText:SetTextColor(unpack(THEME.gold))
+hintText:SetTextColor(unpack(Theme.colors.accent))
 hintBubble:SetSize(hintText:GetStringWidth() + 16, 20)
 
 -- Pulse: alpha eases between ~0.35 and 1 about once a second.
@@ -153,7 +159,7 @@ highlightBox:SetBackdrop({
     edgeFile = "Interface\\Buttons\\WHITE8X8",
     edgeSize = 2,
 })
-highlightBox:SetBackdropBorderColor(THEME.gold[1], THEME.gold[2], THEME.gold[3], 1)
+highlightBox:SetBackdropBorderColor(Theme.colors.accent[1], Theme.colors.accent[2], Theme.colors.accent[3], 1)
 highlightBox:EnableMouse(false)
 highlightBox:Hide()
 
@@ -169,21 +175,16 @@ popup:SetFrameStrata("FULLSCREEN")
 popup:SetFrameLevel(highlightBox:GetFrameLevel() + 5)
 popup:SetClampedToScreen(true)
 popup:EnableMouse(true)
-popup:SetBackdrop({
-    bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
-    edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
-    tile = true, tileSize = 32, edgeSize = 32,
-    insets = { left = 11, right = 12, top = 12, bottom = 11 }
-})
+Theme.Window(popup)
 popup:Hide()
 -- Escape ends the tour, like closing any of the game's own panels.
 tinsert(UISpecialFrames, "EverGearTutorialFrame")
 
-local popupTitle = popup:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+local popupTitle = popup:CreateFontString(nil, "OVERLAY")
 popupTitle:SetPoint("TOPLEFT", POPUP_PAD, -POPUP_PAD)
 popupTitle:SetPoint("RIGHT", popup, "RIGHT", -34, 0)
 popupTitle:SetJustifyH("LEFT")
-popupTitle:SetTextColor(unpack(THEME.gold))
+Theme.Heading(popupTitle, 14)
 
 local popupBody = popup:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 popupBody:SetPoint("TOPLEFT", popupTitle, "BOTTOMLEFT", 0, -8)
@@ -192,18 +193,14 @@ popupBody:SetJustifyH("LEFT")
 popupBody:SetWordWrap(true)
 popupBody:SetTextColor(unpack(THEME.parchment))
 
-local popupClose = CreateFrame("Button", nil, popup, "UIPanelCloseButton")
-popupClose:SetPoint("TOPRIGHT", -4, -4)
+local popupClose = Theme.CloseButton(popup)
+popupClose:SetPoint("TOPRIGHT", -8, -8)
 
-local backButton = CreateFrame("Button", "EverGearTutorialBackButton", popup, "UIPanelButtonTemplate")
-backButton:SetSize(70, 22)
+local backButton = Theme.Button(popup, "Back", 70, nil, nil, "EverGearTutorialBackButton")
 backButton:SetPoint("BOTTOMLEFT", 16, 16)
-backButton:SetText("Back")
 
-local nextButton = CreateFrame("Button", "EverGearTutorialNextButton", popup, "UIPanelButtonTemplate")
-nextButton:SetSize(70, 22)
+local nextButton = Theme.Button(popup, "Next", 70, nil, "primary", "EverGearTutorialNextButton")
 nextButton:SetPoint("BOTTOMRIGHT", -16, 16)
-nextButton:SetText("Next")
 
 -- "3 / 12", between the two buttons.
 local popupCounter = popup:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
