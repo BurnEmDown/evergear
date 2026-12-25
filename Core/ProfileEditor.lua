@@ -12,37 +12,12 @@
 
 EverGear = EverGear or {}
 
--- Duplicated from UI.lua's THEME rather than shared -- that table is a
--- plain local there, not exposed on EverGear, and these are just a handful
--- of color constants, not worth plumbing a cross-file dependency for.
-local GOLD = { 1.00, 0.82, 0.20 }
-local GOLD_DIM = { 0.78, 0.63, 0.24 }
-local PARCHMENT = { 0.90, 0.85, 0.72 }
-local PANEL_BG = { 0.05, 0.05, 0.07, 0.85 }
-local PANEL_BORDER = { 0.55, 0.45, 0.20, 1.0 }
--- Fully opaque black backing for the "Copy to...", Export and Import
--- popups, per user feedback that they weren't reading as solid against the
--- 3D world/other UI behind them. SetBackdropColor on the DialogBox bgFile
--- alone doesn't fix this -- that texture (Interface\DialogFrame\UI-
--- DialogBox-Background) has its own baked-in partial alpha in spots, which
--- a color/alpha tint only multiplies, so it can never get more opaque than
--- the art asset itself allows. AddOpaquePopupBackground below instead lays
--- a plain solid-colored texture (WHITE8X8, which has no alpha map of its
--- own) over the same inset area, guaranteeing full opacity independent of
--- the dialog art.
-local POPUP_BG_TINT = { 0, 0, 0, 1 }
-
-local function AddOpaquePopupBackground(frame)
-    local bg = frame:CreateTexture(nil, "ARTWORK")
-    bg:SetTexture("Interface\\Buttons\\WHITE8X8")
-    bg:SetVertexColor(unpack(POPUP_BG_TINT))
-    -- Matches the insets passed to each popup's own SetBackdrop (left=11,
-    -- right=12, top=12, bottom=11) so this sits exactly inside the carved
-    -- border artwork rather than covering or falling short of it.
-    bg:SetPoint("TOPLEFT", 11, -12)
-    bg:SetPoint("BOTTOMRIGHT", -12, 11)
-    return bg
-end
+local Theme = EverGear.Theme
+local GOLD = Theme.colors.heading
+local GOLD_DIM = Theme.colors.tabText
+local PARCHMENT = Theme.colors.text
+local PANEL_BG = Theme.colors.panelDark
+local PANEL_BORDER = Theme.colors.borderDim
 
 -- Forward-declared (assigned further down, where each popup is built) so
 -- CloseOtherProfilePopups below -- and each popup's own Show function --
@@ -113,12 +88,7 @@ editorFrame:SetPoint("CENTER")
 -- shouldn't be. EnableMouse(true) is kept so clicks on the backdrop don't
 -- fall through to whatever's behind it; it's independent of Movable/drag.
 editorFrame:EnableMouse(true)
-editorFrame:SetBackdrop({
-    bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
-    edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
-    tile = true, tileSize = 32, edgeSize = 32,
-    insets = { left = 11, right = 12, top = 12, bottom = 11 }
-})
+Theme.Window(editorFrame)
 editorFrame:SetFrameStrata("HIGH")
 editorFrame:Hide()
 -- Closes the "Copy to...", Export and Import popups whenever this window
@@ -130,17 +100,17 @@ editorFrame:SetScript("OnHide", function()
     CloseOtherProfilePopups(nil)
 end)
 
-local editorTitle = editorFrame:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
-editorTitle:SetPoint("TOP", 0, -16)
-editorTitle:SetText("EP Profile Editor")
-editorTitle:SetTextColor(unpack(GOLD))
+local editorTitle = editorFrame:CreateFontString(nil, "OVERLAY")
+editorTitle:SetPoint("TOP", 0, -15)
+Theme.Heading(editorTitle, 18)
+editorTitle:SetText("EP PROFILE EDITOR")
 
 -- Which class+spec this window is currently browsing -- NOT necessarily the
 -- character's own live spec (see decision note on spec-change below).
 -- Without this, there was no way to tell at a glance; added specifically so
 -- that independence doesn't read as a bug when the two fall out of sync.
 local editorSubtitle = editorFrame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-editorSubtitle:SetPoint("TOP", editorTitle, "BOTTOM", 0, -2)
+editorSubtitle:SetPoint("TOP", editorTitle, "BOTTOM", 0, -4)
 editorSubtitle:SetTextColor(unpack(GOLD_DIM))
 
 -- "WARRIOR" -> "Warrior". Classes are always written in Title Case
@@ -151,21 +121,15 @@ local function HumanizeClassToken(classToken)
     return classToken:sub(1, 1) .. classToken:sub(2):lower()
 end
 
-local editorCloseButton = CreateFrame("Button", nil, editorFrame, "UIPanelCloseButton")
-editorCloseButton:SetPoint("TOPRIGHT", -4, -4)
+local editorCloseButton = Theme.CloseButton(editorFrame)
+editorCloseButton:SetPoint("TOPRIGHT", -10, -9)
 
 -- ===== Left column: profile list =====
 
 local listPanel = CreateFrame("Frame", nil, editorFrame, "BackdropTemplate")
 listPanel:SetPoint("TOPLEFT", 14, -54)
 listPanel:SetSize(LIST_WIDTH, MAX_LIST_ROWS * LIST_ROW_HEIGHT + 8)
-listPanel:SetBackdrop({
-    bgFile = "Interface\\Buttons\\WHITE8X8",
-    edgeFile = "Interface\\Buttons\\WHITE8X8",
-    edgeSize = 1,
-})
-listPanel:SetBackdropColor(unpack(PANEL_BG))
-listPanel:SetBackdropBorderColor(unpack(PANEL_BORDER))
+Theme.Inset(listPanel)
 
 local profileButtonPool = {}
 
@@ -179,7 +143,7 @@ local function GetOrCreateProfileButton(index)
 
     local highlight = btn:CreateTexture(nil, "BACKGROUND")
     highlight:SetAllPoints()
-    highlight:SetColorTexture(1, 1, 1, 0.08)
+    highlight:SetColorTexture(Theme.colors.accent[1], Theme.colors.accent[2], Theme.colors.accent[3], 0.22)
     highlight:Hide()
     btn.highlight = highlight
 
@@ -202,11 +166,8 @@ end
 -- ===== Left column: CRUD buttons (below the list) =====
 
 local function MakeCrudButton(label, yOffset, onClick)
-    local btn = CreateFrame("Button", nil, editorFrame, "UIPanelButtonTemplate")
-    btn:SetSize(LIST_WIDTH, 20)
+    local btn = Theme.Button(editorFrame, label, LIST_WIDTH, onClick)
     btn:SetPoint("TOP", listPanel, "BOTTOM", 0, yOffset)
-    btn:SetText(label)
-    btn:SetScript("OnClick", onClick)
     return btn
 end
 
@@ -239,14 +200,14 @@ end)
 -- profiles allowed (see RefreshButtonStates); say why on hover.
 for _, btn in ipairs({ newButton, duplicateButton, importButton }) do
     if btn.SetMotionScriptsWhileDisabled then btn:SetMotionScriptsWhileDisabled(true) end
-    btn:SetScript("OnEnter", function(self)
+    btn:HookScript("OnEnter", function(self)
         if self:IsEnabled() then return end
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:SetText("Profile limit reached")
         GameTooltip:AddLine("A spec can have up to " .. EverGear.MAX_CUSTOM_PROFILES_PER_SPEC .. " custom profiles. Delete one to make room.", 0.8, 0.8, 0.8, true)
         GameTooltip:Show()
     end)
-    btn:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    btn:HookScript("OnLeave", function() GameTooltip:Hide() end)
 end
 
 -- ===== Right column: weight grid (scrollable) =====
@@ -317,6 +278,7 @@ local function GetOrCreateGridRow(index)
 
     local headerText = row:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     headerText:SetPoint("LEFT", 2, 0)
+    Theme.SetHeadingFont(headerText, 13)
     headerText:SetTextColor(unpack(GOLD))
     row.headerText = headerText
 
@@ -330,6 +292,7 @@ local function GetOrCreateGridRow(index)
     row.label = label
 
     local editBox = CreateFrame("EditBox", nil, row, "InputBoxTemplate")
+    Theme.StyleEditBox(editBox)
     -- Widened from 44 (fit for the old [0, 5]-at-step-0.1 range) to fit
     -- "100.00" now that weights go up to 100 at 2 decimal places.
     editBox:SetSize(54, 16)
@@ -370,10 +333,8 @@ end
 
 -- ===== Save button =====
 
-local saveButton = CreateFrame("Button", nil, editorFrame, "UIPanelButtonTemplate")
-saveButton:SetSize(100, 22)
+local saveButton = Theme.Button(editorFrame, "Save", 100, nil, "primary")
 saveButton:SetPoint("BOTTOMRIGHT", -14, 14)
-saveButton:SetText("Save")
 saveButton:SetScript("OnClick", function()
     if EverGear:IsBuiltinProfileId(editingProfileId) then return end
     local ok, err = EverGear:SaveCustomProfile(editorClassToken, editorSpecName, editingProfileId, workingWeights)
@@ -625,22 +586,16 @@ copyPopup:SetSize(240, 210)
 copyPopup:SetPoint("CENTER")
 copyPopup:SetFrameStrata("DIALOG")
 copyPopup:EnableMouse(true)
-copyPopup:SetBackdrop({
-    bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
-    edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
-    tile = true, tileSize = 32, edgeSize = 32,
-    insets = { left = 11, right = 12, top = 12, bottom = 11 }
-})
-AddOpaquePopupBackground(copyPopup)
+Theme.Window(copyPopup)
 copyPopup:Hide()
 
-local copyTitle = copyPopup:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-copyTitle:SetPoint("TOP", 0, -14)
-copyTitle:SetText("Copy Profile To")
-copyTitle:SetTextColor(unpack(GOLD))
+local copyTitle = copyPopup:CreateFontString(nil, "OVERLAY")
+copyTitle:SetPoint("TOP", 0, -15)
+Theme.Heading(copyTitle, 16)
+copyTitle:SetText("COPY PROFILE TO")
 
-local copyCloseButton = CreateFrame("Button", nil, copyPopup, "UIPanelCloseButton")
-copyCloseButton:SetPoint("TOPRIGHT", -2, -2)
+local copyCloseButton = Theme.CloseButton(copyPopup)
+copyCloseButton:SetPoint("TOPRIGHT", -9, -9)
 
 local copyClassLabel = copyPopup:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
 copyClassLabel:SetPoint("TOP", 0, -34)
@@ -661,15 +616,14 @@ copySpecDropdown:SetPoint("TOP", copySpecLabel, "BOTTOM", 8, -2)
 UIDropDownMenu_SetWidth(copySpecDropdown, 150)
 
 local copyNameEditBox = CreateFrame("EditBox", nil, copyPopup, "InputBoxTemplate")
+Theme.StyleEditBox(copyNameEditBox)
 copyNameEditBox:SetSize(170, 20)
 copyNameEditBox:SetPoint("TOP", copySpecDropdown, "BOTTOM", 0, -16)
 copyNameEditBox:SetAutoFocus(false)
 copyNameEditBox:SetMaxLetters(EverGear.MAX_PROFILE_NAME_LENGTH)
 
-local copyConfirmButton = CreateFrame("Button", nil, copyPopup, "UIPanelButtonTemplate")
-copyConfirmButton:SetSize(100, 20)
+local copyConfirmButton = Theme.Button(copyPopup, "Copy", 100, nil, "primary")
 copyConfirmButton:SetPoint("BOTTOM", 0, 14)
-copyConfirmButton:SetText("Copy")
 
 -- Fixed, friendly-ordered list rather than iterating CLASS_SPECS (pairs()
 -- order over it isn't guaranteed stable either).
@@ -772,13 +726,8 @@ end
 local function CreateScrollingTextPanel(parent, width, height)
     local panel = CreateFrame("Frame", nil, parent, "BackdropTemplate")
     panel:SetSize(width, height)
-    panel:SetBackdrop({
-        bgFile = "Interface\\Buttons\\WHITE8X8",
-        edgeFile = "Interface\\Buttons\\WHITE8X8",
-        edgeSize = 1,
-    })
-    panel:SetBackdropColor(unpack(PANEL_BG))
-    panel:SetBackdropBorderColor(unpack(PANEL_BORDER))
+    Theme.Inset(panel)
+    panel:SetBackdropBorderColor(unpack(Theme.colors.border))
 
     local scroll = CreateFrame("ScrollFrame", nil, panel, "UIPanelScrollFrameTemplate")
     scroll:SetPoint("TOPLEFT", 6, -6)
@@ -789,6 +738,7 @@ local function CreateScrollingTextPanel(parent, width, height)
     local editBox = CreateFrame("EditBox", nil, scroll)
     editBox:SetMultiLine(true)
     editBox:SetFontObject(ChatFontNormal)
+    editBox:SetTextColor(unpack(Theme.colors.text))
     editBox:SetWidth(width - 36)
     editBox:SetAutoFocus(false)
     editBox:EnableMouse(true)
@@ -805,22 +755,16 @@ exportPopup:SetSize(420, 320)
 exportPopup:SetPoint("CENTER")
 exportPopup:SetFrameStrata("DIALOG")
 exportPopup:EnableMouse(true)
-exportPopup:SetBackdrop({
-    bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
-    edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
-    tile = true, tileSize = 32, edgeSize = 32,
-    insets = { left = 11, right = 12, top = 12, bottom = 11 }
-})
-AddOpaquePopupBackground(exportPopup)
+Theme.Window(exportPopup)
 exportPopup:Hide()
 
-local exportTitle = exportPopup:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-exportTitle:SetPoint("TOP", 0, -14)
-exportTitle:SetText("Export Profile")
-exportTitle:SetTextColor(unpack(GOLD))
+local exportTitle = exportPopup:CreateFontString(nil, "OVERLAY")
+exportTitle:SetPoint("TOP", 0, -15)
+Theme.Heading(exportTitle, 16)
+exportTitle:SetText("EXPORT PROFILE")
 
-local exportCloseButton = CreateFrame("Button", nil, exportPopup, "UIPanelCloseButton")
-exportCloseButton:SetPoint("TOPRIGHT", -2, -2)
+local exportCloseButton = Theme.CloseButton(exportPopup)
+exportCloseButton:SetPoint("TOPRIGHT", -9, -9)
 
 local exportSubtitle = exportPopup:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 exportSubtitle:SetPoint("TOP", exportTitle, "BOTTOM", 0, -4)
@@ -848,11 +792,8 @@ exportEditBox:SetScript("OnTextChanged", function(self, userInput)
     end
 end)
 
-local exportDoneButton = CreateFrame("Button", nil, exportPopup, "UIPanelButtonTemplate")
-exportDoneButton:SetSize(100, 22)
+local exportDoneButton = Theme.Button(exportPopup, "Done", 100, function() exportPopup:Hide() end, "primary")
 exportDoneButton:SetPoint("BOTTOM", 0, 14)
-exportDoneButton:SetText("Done")
-exportDoneButton:SetScript("OnClick", function() exportPopup:Hide() end)
 
 function EverGear:ShowExportProfilePopup(classToken, specName, profileId, weights)
     local profiles = self:GetProfileList(classToken, specName)
@@ -876,22 +817,16 @@ importPopup:SetSize(420, 320)
 importPopup:SetPoint("CENTER")
 importPopup:SetFrameStrata("DIALOG")
 importPopup:EnableMouse(true)
-importPopup:SetBackdrop({
-    bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
-    edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
-    tile = true, tileSize = 32, edgeSize = 32,
-    insets = { left = 11, right = 12, top = 12, bottom = 11 }
-})
-AddOpaquePopupBackground(importPopup)
+Theme.Window(importPopup)
 importPopup:Hide()
 
-local importTitle = importPopup:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-importTitle:SetPoint("TOP", 0, -14)
-importTitle:SetText("Import Profile")
-importTitle:SetTextColor(unpack(GOLD))
+local importTitle = importPopup:CreateFontString(nil, "OVERLAY")
+importTitle:SetPoint("TOP", 0, -15)
+Theme.Heading(importTitle, 16)
+importTitle:SetText("IMPORT PROFILE")
 
-local importCloseButton = CreateFrame("Button", nil, importPopup, "UIPanelCloseButton")
-importCloseButton:SetPoint("TOPRIGHT", -2, -2)
+local importCloseButton = Theme.CloseButton(importPopup)
+importCloseButton:SetPoint("TOPRIGHT", -9, -9)
 
 -- Target is always the editor's CURRENT class+spec (wherever it's browsing,
 -- same as New/Duplicate/Paste-equivalent actions) -- shown here so it's
@@ -917,16 +852,11 @@ importErrorText:SetWidth(380)
 importErrorText:SetJustifyH("CENTER")
 importErrorText:SetTextColor(1, 0.3, 0.3)
 
-local importCancelButton = CreateFrame("Button", nil, importPopup, "UIPanelButtonTemplate")
-importCancelButton:SetSize(100, 22)
+local importCancelButton = Theme.Button(importPopup, "Cancel", 100, function() importPopup:Hide() end)
 importCancelButton:SetPoint("BOTTOMLEFT", 90, 14)
-importCancelButton:SetText("Cancel")
-importCancelButton:SetScript("OnClick", function() importPopup:Hide() end)
 
-local importImportButton = CreateFrame("Button", nil, importPopup, "UIPanelButtonTemplate")
-importImportButton:SetSize(100, 22)
+local importImportButton = Theme.Button(importPopup, "Import", 100, nil, "primary")
 importImportButton:SetPoint("BOTTOMRIGHT", -90, 14)
-importImportButton:SetText("Import")
 
 -- Holds the already-validated weights between the Import click (which parses
 -- the JSON) and the name-collision follow-up popup's OnAccept, if that one's

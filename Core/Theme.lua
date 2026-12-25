@@ -272,5 +272,12 @@ function Theme.StyleEditBox(editBox)
     Theme.Inset(back)
     back:SetBackdropBorderColor(unpack(C.border))
     editBox:SetTextColor(unpack(C.text))
+    -- The box behind is a separate frame, so it has to follow the edit box when
+    -- that is shown, hidden or faded.
+    editBox.forgeBack = back
+    back:SetShown(editBox:IsShown())
+    editBox:HookScript("OnShow", function() back:Show() end)
+    editBox:HookScript("OnHide", function() back:Hide() end)
+    hooksecurefunc(editBox, "SetAlpha", function(_, alpha) back:SetAlpha(alpha) end)
     return editBox
 end
