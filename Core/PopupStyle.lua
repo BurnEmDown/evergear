@@ -47,6 +47,16 @@ local function HideTextures(saved, frame, onlyBackLayers)
     end
 end
 
+-- Switches a FontString to the heading font (and, for buttons, capitals like the
+-- other Forge buttons), remembering the font and the text it had.
+local function Restyle(saved, fontString, size, caps)
+    local file, oldSize, flags = fontString:GetFont()
+    local entry = { fontString, file, oldSize, flags, fontString:GetText() }
+    saved.fonts[#saved.fonts + 1] = entry
+    Theme.SetHeadingFont(fontString, size)
+    if caps and entry[5] then fontString:SetText(string.upper(entry[5])) end
+end
+
 local function FindChild(frame, keys, namedSuffix)
     for _, key in ipairs(keys) do
         if frame[key] then return frame[key] end
@@ -102,6 +112,7 @@ local function DressButton(saved, button, primary)
     local text = button:GetFontString()
     if text then
         saved.colors[#saved.colors + 1] = { text, { text:GetTextColor() } }
+        Restyle(saved, text, 11, true)
     end
     button.EverGearSkin:Show()
     PaintButton(button)
@@ -136,6 +147,11 @@ local function Undress(frame)
     local saved = dressed[frame]
     if not saved then return end
     dressed[frame] = nil
+    for _, entry in ipairs(saved.fonts) do
+        local fontString, file, size, flags, text = unpack(entry)
+        if file then fontString:SetFont(file, size, flags) end
+        if text then fontString:SetText(text) end
+    end
     for _, entry in ipairs(saved.alphas) do entry[1]:SetAlpha(entry[2]) end
     for _, entry in ipairs(saved.colors) do entry[1]:SetTextColor(unpack(entry[2])) end
     for _, skin in ipairs(saved.skins) do skin:Hide() end
@@ -148,7 +164,7 @@ end
 
 local function Dress(frame)
     Undress(frame)
-    local saved = { alphas = {}, colors = {}, skins = {} }
+    local saved = { alphas = {}, colors = {}, skins = {}, fonts = {} }
     dressed[frame] = saved
 
     -- The game's own art: border/background child frames some builds have, any
@@ -177,6 +193,7 @@ local function Dress(frame)
     if text then
         saved.colors[#saved.colors + 1] = { text, { text:GetTextColor() } }
         text:SetTextColor(unpack(C.text))
+        Restyle(saved, text, 13, false)
     end
 
     -- The first button is the main action.
