@@ -711,15 +711,32 @@ local function CreateSlotButton(slotToken)
     -- busy item icon -- same status color drives both the pill and the
     -- slot's own border, so "this is an upgrade" is legible even before
     -- reading the number.
-    local badgeBG = CreateFrame("Frame", nil, btn, "BackdropTemplate")
+    -- The border is four plain textures, each exactly one screen pixel thick (see
+    -- SizeBadgeEdges). A backdrop's 1-unit edge falls between two pixels at most UI
+    -- scales and then loses its top, bottom or sides.
+    local badgeBG = CreateFrame("Frame", nil, btn)
     badgeBG:SetSize(24, 13)
     badgeBG:SetPoint("BOTTOMRIGHT", btn, "BOTTOMRIGHT", 2, -2)
-    badgeBG:SetBackdrop({
-        bgFile = "Interface\\Buttons\\WHITE8X8",
-        edgeFile = "Interface\\Buttons\\WHITE8X8",
-        edgeSize = 1,
-    })
-    badgeBG:SetBackdropColor(0.05, 0.05, 0.06, 0.9)
+    local badgeFill = badgeBG:CreateTexture(nil, "BACKGROUND")
+    badgeFill:SetAllPoints()
+    badgeFill:SetColorTexture(0.05, 0.05, 0.06, 0.9)
+    local edges = {}
+    for _, side in ipairs({ "TOP", "BOTTOM", "LEFT", "RIGHT" }) do
+        local edge = badgeBG:CreateTexture(nil, "BORDER")
+        if side == "TOP" or side == "BOTTOM" then
+            edge:SetPoint(side .. "LEFT")
+            edge:SetPoint(side .. "RIGHT")
+        else
+            edge:SetPoint("TOP" .. side)
+            edge:SetPoint("BOTTOM" .. side)
+        end
+        edges[#edges + 1] = { texture = edge, side = side }
+    end
+    badgeBG.edges = edges
+    -- Same call the old backdrop had, so the code that colors the pill is unchanged.
+    function badgeBG:SetBackdropBorderColor(r, g, b, a)
+        for _, e in ipairs(self.edges) do e.texture:SetColorTexture(r, g, b, a or 1) end
+    end
     btn.badgeBG = badgeBG
 
     -- Left-anchored (not centered) now that the pill's width is recomputed
@@ -792,7 +809,37 @@ local BADGE_ARROW_GAP = 2
 local BADGE_ARROW_WIDTH = 10
 local BADGE_MIN_WIDTH = 24
 
+-- One screen pixel in this frame's units, so the pill's border is always whole pixels thick.
+local function SizeBadgeEdges(badgeBG)
+    local physicalHeight = GetPhysicalScreenSize and select(2, GetPhysicalScreenSize())
+    local scale = badgeBG:GetEffectiveScale()
+    local px = 1
+    if physicalHeight and physicalHeight > 0 and scale and scale > 0 then
+        -- With a render scale under 100% the game draws into a smaller picture (1058 rows at
+        -- 98% of 1080), so a screen-pixel-thick line is thinner than one drawn pixel and
+        -- lands between two rows: the top or bottom of the border vanished.
+        local renderScale = tonumber(GetCVar and GetCVar("RenderScale")) or 1
+        if renderScale <= 0 or renderScale > 1 then renderScale = 1 end
+        px = 768 / (physicalHeight * renderScale) / scale
+    end
+    -- A line exactly one pixel thick still vanished on some pills (which side depended on where
+    -- the pill sat on screen), so the line is a pixel and a half and not snapped to the pixel
+    -- grid: it is always drawn, a little softer than a hard pixel line.
+    local thick = px * 1.5
+    for _, e in ipairs(badgeBG.edges) do
+        local t = e.texture
+        if t.SetSnapToPixelGrid then t:SetSnapToPixelGrid(false) end
+        if t.SetTexelSnappingBias then t:SetTexelSnappingBias(0) end
+        if e.side == "TOP" or e.side == "BOTTOM" then
+            t:SetHeight(thick)
+        else
+            t:SetWidth(thick)
+        end
+    end
+end
+
 local function UpdateBadgePill(btn, showArrow)
+    SizeBadgeEdges(btn.badgeBG)
     btn.upgradeArrow:SetShown(showArrow)
     local width = BADGE_PAD_LEFT + btn.badge:GetStringWidth() + BADGE_PAD_RIGHT
     if showArrow then
