@@ -2067,8 +2067,9 @@ end
 -- instead of waiting for the player to close and reopen something.
 local itemInfoWatcher = CreateFrame("Frame")
 itemInfoWatcher:RegisterEvent("GET_ITEM_INFO_RECEIVED")
-itemInfoWatcher:SetScript("OnEvent", function(_, _, _, success)
-    if not success then return end
+local itemInfoRefreshPending = false
+local function HandleItemInfoArrived()
+    itemInfoRefreshPending = false
     -- Captured BEFORE RefreshUI runs, not after: RefreshUI unconditionally
     -- calls detailPanel:Hide() as its very first line (it has no way to know
     -- whether the panel's current candidates are still valid), so checking
@@ -2088,4 +2089,14 @@ itemInfoWatcher:SetScript("OnEvent", function(_, _, _, success)
     if wasDetailShown and currentDetailSlot then
         EverGear:ShowUpgradeDetail(currentDetailSlot)
     end
+end
+
+-- One refresh for a burst of answers. Thousands of items can be requested at once (the
+-- unconfirmed-item checks, quality lookups for uncached items), and a full refresh per answer
+-- froze the game while the window was open.
+itemInfoWatcher:SetScript("OnEvent", function(_, _, _, success)
+    if not success or itemInfoRefreshPending or not mainFrame:IsShown() then return end
+    if not (C_Timer and C_Timer.After) then HandleItemInfoArrived() return end
+    itemInfoRefreshPending = true
+    C_Timer.After(0.5, HandleItemInfoArrived)
 end)
