@@ -877,7 +877,15 @@ end
 -- a piece that completes a threshold adds that bonus; taking off a piece of a set
 -- loses the bonus it gave. Only bonuses that are plain stats count (see
 -- EverGear.ParseBonusText). Returns the EP difference and a short note for the tooltip.
+local NO_SET_NOTES = {}  -- shared; the notes are only read
+
 local function SetBonusDelta(self, profile, worn, equippedName, equippedId, candidate)
+    -- Most items belong to no set: leave before building anything. This runs for every
+    -- candidate item of a slot on every refresh.
+    local equippedEntry = equippedName and self:GetItemSet(equippedName, equippedId)
+    local candidateEntry = (not worn[candidate.name]) and self:GetItemSet(candidate.name, candidate.id) or nil
+    if not equippedEntry and not candidateEntry then return 0, NO_SET_NOTES end
+
     local changes = {}  -- set name -> { variant, before, after }
     local function Change(entry, step)
         if not entry then return end
@@ -889,8 +897,8 @@ local function SetBonusDelta(self, profile, worn, equippedName, equippedId, cand
         end
         c.after = c.after + step
     end
-    if equippedName then Change(self:GetItemSet(equippedName, equippedId), -1) end
-    if not worn[candidate.name] then Change(self:GetItemSet(candidate.name, candidate.id), 1) end
+    Change(equippedEntry, -1)
+    Change(candidateEntry, 1)
 
     local delta, notes = 0, {}
     for _, c in pairs(changes) do
@@ -1372,7 +1380,7 @@ function EverGear:GetPlayerStanding(factionId)
     return tonumber(standingId) or 4
 end
 
-local function PassesFilterPanels(self, item, charDB, ignoreZone)
+local function PassesFilterPanels(self, item, charDB, ignoreZone, playerInfo)
     -- Unconfirmed items: one the game doesn't have is never suggested; one it
     -- has is a normal item (LiveItems.lua); one it hasn't answered for yet
     -- follows "Show unconfirmed items".
@@ -1417,7 +1425,7 @@ local function PassesFilterPanels(self, item, charDB, ignoreZone)
         local pvpFilter = charDB.pvpFilter or {}
         if pvpFilter.hidden and item.source.battleground then return false end
         local reputationFilter = charDB.reputationFilter or {}
-        local _, repFactionId = self:GetRepRequirement(item.source, self:GetPlayerInfo().faction)
+        local _, repFactionId = self:GetRepRequirement(item.source, (playerInfo or self:GetPlayerInfo()).faction)
         if (reputationFilter.hiddenFactions or {})[repFactionId] then return false end
         local needed = self.STANDING_IDS[item.source.standing]
         local ignoreStanding = reputationFilter.ignoreStanding
@@ -1429,7 +1437,14 @@ local function PassesFilterPanels(self, item, charDB, ignoreZone)
     -- unticked (a vendor item can have vendors in several zones).
     if not ignoreZone then
         local zoneFilter = charDB.zoneFilter or {}
-        local zones = self:GetSourceZones(item, self:GetPlayerInfo().faction)
+        -- The zones an item can come from do not change while playing; they are worked out once
+        -- per item (and faction) instead of building new tables on every refresh.
+        local faction = (playerInfo or self:GetPlayerInfo()).faction
+        local zones = item.zoneCache
+        if not zones or item.zoneCacheFaction ~= (faction or false) then
+            zones = self:GetSourceZones(item, faction)
+            item.zoneCache, item.zoneCacheFaction = zones, faction or false
+        end
         if #zones > 0 then
             local anyShown = false
             for _, zone in ipairs(zones) do
@@ -1520,7 +1535,7 @@ function EverGear:GetUpgradesForSlot(realSlotToken, equippedItemLink, options)
             and IsWeaponTypeAllowed(item, playerInfo.classToken)
             and IsClassAllowed(item, playerInfo.classToken)
             and factionAllowed
-            and PassesFilterPanels(self, item, charDB, options and options.ignoreZoneFilter)
+            and PassesFilterPanels(self, item, charDB, options and options.ignoreZoneFilter, playerInfo)
             and not (tankShieldOnly and item.weaponType and item.weaponType ~= "shield" and item.weaponType ~= "offhand")
         then
             local armorValue = (item.stats and item.stats.ARMOR) or 0
@@ -1580,7 +1595,7 @@ function EverGear:GetWearableItemsForSlot(realSlotToken, maxLevel)
             and IsWeaponTypeAllowed(item, playerInfo.classToken)
             and IsClassAllowed(item, playerInfo.classToken)
             and self:IsSourceTypeEnabled(item, sourceFilters)
-            and PassesFilterPanels(self, item, charDB)
+            and PassesFilterPanels(self, item, charDB, nil, playerInfo)
         then
             local stats = item.stats
             local score = ScoreItem(stats, profile, (stats and stats.ARMOR) or 0, (stats and stats.WEAPON_DPS) or 0, isRangedSlot)
