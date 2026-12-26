@@ -34,10 +34,6 @@ def shield(ctx):
     ctx.move_to(128, 50); ctx.line_to(128, 192)
     ctx.curve_to(100, 176, 76, 150, 76, 112); ctx.line_to(76, 66); ctx.close_path()
     ctx.set_source_rgba(1, 1, 1, 0.12); ctx.fill()
-    # a plain bronze boss in the middle
-    ctx.arc(128, 104, 16, 0, 2 * math.pi)
-    ctx.set_source_rgba(*rgb(BRONZE_DK)); ctx.fill_preserve()
-    ctx.set_source_rgba(*rgb(BRONZE_HI)); ctx.set_line_width(3); ctx.stroke()
 
 
 def helm(ctx):
