@@ -906,7 +906,7 @@ end
 
 local button = CreateFrame("Button", "EverGearFiltersButton", mainFrame)
 button:SetSize(20, 20)
-button:SetPoint("TOPRIGHT", mainFrame, "TOPRIGHT", -16, -44)
+button:SetPoint("TOPRIGHT", mainFrame, "TOPRIGHT", -16, -(44 + (EverGear.HEADER_EXTRA or 0)))
 button:SetNormalTexture("Interface\\Icons\\INV_Misc_Gear_01")
 button:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
 button:SetScript("OnClick", function() EverGear:ToggleFiltersWindow() end)
