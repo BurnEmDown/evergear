@@ -796,8 +796,7 @@ local SCORED_EQUIP_KEYS = {
 local RELIC_RANKING = {
     SHAMAN = {
         Enhancement = {
-            { 272432, 14 } --[[Totem of the Maelstrom]], { 23199, 12 } --[[Totem of the Storm]],
-            { 22395, 10 } --[[Totem of Rage]],
+            { 272432, 14 } --[[Totem of the Maelstrom]], { 22395, 10 } --[[Totem of Rage]],
             { 278440, 6 } --[[Totem of The Undergrove]], { 278963, 6 } --[[Totem of Elders]],
             { 263412, 4 } --[[Totem of Charged Flames]], { 249443, 2 } --[[Totem of Ancestral Protection]],
         },
