@@ -39,7 +39,7 @@ local FRAME_WIDTH = 334
 -- title was; HEADER_EXTRA is that difference. It is added to the window height
 -- and to TOP_INSET below, so the paperdoll panel keeps its size, and to every
 -- control that is placed from the window's top edge.
-local HEADER_EXTRA = 20
+local HEADER_EXTRA = 28
 EverGear.HEADER_EXTRA = HEADER_EXTRA
 local FRAME_HEIGHT = 565 + HEADER_EXTRA
 
@@ -208,7 +208,9 @@ mainFrame:SetResizable(false)
 tinsert(UISpecialFrames, "EverGearFrame")
 
 local title = mainFrame:CreateFontString(nil, "OVERLAY")
-title:SetPoint("TOP", 0, -11)
+-- Shifted right by half of the icon and its gap, so icon + name together are
+-- centered over the ornament and the tagline.
+title:SetPoint("TOP", 14, -11)
 Theme.Heading(title, 20)
 title:SetText("EVERGEAR")
 
@@ -232,7 +234,7 @@ for _, side in ipairs({ "RIGHT", "LEFT" }) do
     end
 end
 local tagline = mainFrame:CreateFontString(nil, "OVERLAY")
-tagline:SetPoint("TOP", mainFrame, "TOP", 0, ornamentY - 8)
+tagline:SetPoint("TOP", mainFrame, "TOP", 0, ornamentY - 15)
 Theme.SetHeadingFont(tagline, 10)
 tagline:SetTextColor(unpack(Theme.colors.tabText))
 tagline:SetText("GEAR UPGRADE ADVISOR")
