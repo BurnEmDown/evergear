@@ -198,7 +198,7 @@ local function ReadTooltipStats(link)
             stats[SCHOOL_UPPER[resName] .. "_RESISTANCE"] = tonumber(resN)
             return
         end
-        local allRes = text:match("^%+(%d+) All Resistances$")
+        local allRes = text:match("^%+(%d+) All Resistances$") or text:match("^%+(%d+) to All Resistances$")
         if allRes then
             for _, school in ipairs({ "Fire", "Frost", "Nature", "Shadow", "Arcane" }) do
                 stats[SCHOOL_UPPER[school] .. "_RESISTANCE"] = tonumber(allRes)
@@ -233,6 +233,19 @@ local function ReadTooltipStats(link)
 
         local equip = text:match("^Equip: (.+)$")
         if equip then
+            -- "Increases all Resistances by 2. Gain an additional 4 to all Resistances in Forest and
+            -- Grassland areas." (Rune of Duty): the data keeps the base amount for every school,
+            -- holy included. The zone bonus is not part of it.
+            local allBy = equip:match("^Increases all Resistances by (%d+)%.")
+            if allBy then
+                for _, school in ipairs({ "Fire", "Frost", "Nature", "Shadow", "Arcane", "Holy" }) do
+                    stats[SCHOOL_UPPER[school] .. "_RESISTANCE"] = tonumber(allBy)
+                end
+                return
+            end
+            -- "...by up to 8. This effect is tripled in Forest and Grassland areas.": the zone
+            -- sentence is left out, the same way, so the base amount is read.
+            equip = equip:gsub(" This effect is tripled in [%a ]+ areas%.$", "")
             local parsed = ParseEquipText(equip)
             if parsed then
                 for _, kv in ipairs(parsed) do stats[kv[1]] = kv[2] end
