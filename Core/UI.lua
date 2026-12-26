@@ -815,7 +815,12 @@ local function SizeBadgeEdges(badgeBG)
     local scale = badgeBG:GetEffectiveScale()
     local px = 1
     if physicalHeight and physicalHeight > 0 and scale and scale > 0 then
-        px = 768 / physicalHeight / scale
+        -- With a render scale under 100% the game draws into a smaller picture (1058 rows at
+        -- 98% of 1080), so a screen-pixel-thick line is thinner than one drawn pixel and
+        -- lands between two rows: the top or bottom of the border vanished.
+        local renderScale = tonumber(GetCVar and GetCVar("RenderScale")) or 1
+        if renderScale <= 0 or renderScale > 1 then renderScale = 1 end
+        px = 768 / (physicalHeight * renderScale) / scale
     end
     for _, e in ipairs(badgeBG.edges) do
         if e.side == "TOP" or e.side == "BOTTOM" then
