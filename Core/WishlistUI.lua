@@ -1260,12 +1260,30 @@ end
 -- Icons and quality colors for items the client hadn't cached yet arrive later.
 local cacheWatcher = CreateFrame("Frame")
 cacheWatcher:RegisterEvent("GET_ITEM_INFO_RECEIVED")
+local cacheRefreshPending, cacheArrived = false, {}
 cacheWatcher:SetScript("OnEvent", function(_, _, itemId)
-    if wantedFrame:IsShown() then RefreshWantedWindow() end
-    if setsFrame:IsShown() then
-        -- An item the model couldn't put on before it was cached: redress.
-        if ActiveSetHasItem(itemId) then dressedSetKey = nil end
-        RefreshSetsWindow()
+    if not (wantedFrame:IsShown() or setsFrame:IsShown()) then return end
+    cacheArrived[itemId] = true
+    if cacheRefreshPending then return end
+    local function run()
+        cacheRefreshPending = false
+        local arrived = cacheArrived
+        cacheArrived = {}
+        if wantedFrame:IsShown() then RefreshWantedWindow() end
+        if setsFrame:IsShown() then
+            -- An item the model couldn't put on before it was cached: redress.
+            for id in pairs(arrived) do
+                if ActiveSetHasItem(id) then dressedSetKey = nil break end
+            end
+            RefreshSetsWindow()
+        end
+    end
+    -- One refresh for a burst of answers (see the main window's watcher).
+    if C_Timer and C_Timer.After then
+        cacheRefreshPending = true
+        C_Timer.After(0.5, run)
+    else
+        run()
     end
 end)
 
