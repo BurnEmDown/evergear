@@ -208,9 +208,7 @@ mainFrame:SetResizable(false)
 tinsert(UISpecialFrames, "EverGearFrame")
 
 local title = mainFrame:CreateFontString(nil, "OVERLAY")
--- Shifted right by half of the icon and its gap, so icon + name together are
--- centered over the ornament and the tagline.
-title:SetPoint("TOP", 14, -11)
+title:SetPoint("TOP", 0, -11)
 Theme.Heading(title, 20)
 title:SetText("EVERGEAR")
 
@@ -240,12 +238,11 @@ tagline:SetTextColor(unpack(Theme.colors.tabText))
 tagline:SetText("GEAR UPGRADE ADVISOR")
 
 -- Addon's own icon (Icon.tga, see MinimapButton.lua for the same texture)
--- beside the title instead of a bare text label -- kept to the title's left
--- at the same vertical position (rather than stacked above it) so it adds
--- branding without pushing every control below it further down.
+-- in the header's top-left corner, right of the "?" tour button and level with
+-- it, so the name above the ornament stays exactly centered.
 local titleIcon = mainFrame:CreateTexture(nil, "ARTWORK")
-titleIcon:SetSize(22, 22)
-titleIcon:SetPoint("RIGHT", title, "LEFT", -6, 0)
+titleIcon:SetSize(20, 20)
+titleIcon:SetPoint("TOPLEFT", mainFrame, "TOPLEFT", 42, -14)
 titleIcon:SetTexture("Interface\\AddOns\\EverGear\\Icon")
 
 local closeButton = Theme.CloseButton(mainFrame)
