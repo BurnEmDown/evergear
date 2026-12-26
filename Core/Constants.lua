@@ -250,6 +250,36 @@ EverGear.DUNGEONS = {
     "Dire Maul: West", "Dire Maul: North", "Stratholme", "Blackrock Spire: Upper", "Scholomance",
 }
 
+-- Which continent each place is on, for the Zones tab's two columns:
+-- Kalimdor on the left, the Eastern Kingdoms on the right. A place in neither
+-- (Zephras Isle) or not listed here is shown under "Elsewhere". The raids keep
+-- a column of their own, so they are not listed.
+EverGear.ZONE_CONTINENTS = {}
+for _, zone in ipairs({
+    -- Zones
+    "Ashenvale", "Azshara", "Darkshore", "Darnassus", "Desolace", "Durotar", "Dustwallow Marsh", "Felwood",
+    "Feralas", "Moonglade", "Mount Hyjal", "Mulgore", "Orgrimmar", "Shend'ralas", "Silithus", "Stonetalon Mountains",
+    "Tanaris", "Teldrassil", "The Barrens", "Thousand Needles", "Thunder Bluff", "Un'Goro Crater", "Winterspring",
+    -- Dungeons
+    "Ragefire Chasm", "Wailing Caverns", "Blackfathom Deeps", "Razorfen Kraul", "Razorfen Downs", "Zul'Farrak",
+    "Maraudon", "Dire Maul: East", "Dire Maul: West", "Dire Maul: North", "Alcaz Prison", "Blackmaw Hold",
+    "Shaper's Terrace",
+}) do EverGear.ZONE_CONTINENTS[zone] = "kalimdor" end
+for _, zone in ipairs({
+    -- Zones
+    "Alterac Mountains", "Alterac Valley", "Arathi Highlands", "Badlands", "Blasted Lands", "Burning Steppes",
+    "Deadwind Pass", "Dun Morogh", "Duskwood", "Eastern Plaguelands", "Elwynn Forest", "Hillsbrad Foothills",
+    "Ironforge", "Loch Modan", "Redridge Mountains", "Riverglades", "Searing Gorge", "Silverpine Forest",
+    "Stormwind City", "Stranglethorn Vale", "Swamp of Sorrows", "The Hinterlands", "Tirisfal Glades", "Undercity",
+    "Western Plaguelands", "Westfall", "Wetlands",
+    -- Dungeons
+    "Hall of Thanes", "Ruins of Lordaeron", "The Deadmines", "Shadowfang Keep", "The Stockade",
+    "Excavation Site: Wetlands", "Gnomeregan", "Scarlet Monastery: Graveyard", "Scarlet Monastery: Library",
+    "Scarlet Monastery: Armory", "Scarlet Monastery: Cathedral", "Uldaman", "The Temple of Atal'Hakkar",
+    "Blackrock Depths", "Blackrock Spire: Lower", "Blackrock Spire: Upper", "Stratholme", "Scholomance",
+    "Krol'dok Stronghold", "The Drowned City", "City of Dalaran",
+}) do EverGear.ZONE_CONTINENTS[zone] = "eastern" end
+
 -- The other faction's starting zones, capitals and faction-specific
 -- dungeons, which the zone filter's "Current Level" button always unticks.
 EverGear.OTHER_FACTION_ZONES = {
