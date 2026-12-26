@@ -822,11 +822,18 @@ local function SizeBadgeEdges(badgeBG)
         if renderScale <= 0 or renderScale > 1 then renderScale = 1 end
         px = 768 / (physicalHeight * renderScale) / scale
     end
+    -- A line exactly one pixel thick still vanished on some pills (which side depended on where
+    -- the pill sat on screen), so the line is a pixel and a half and not snapped to the pixel
+    -- grid: it is always drawn, a little softer than a hard pixel line.
+    local thick = px * 1.5
     for _, e in ipairs(badgeBG.edges) do
+        local t = e.texture
+        if t.SetSnapToPixelGrid then t:SetSnapToPixelGrid(false) end
+        if t.SetTexelSnappingBias then t:SetTexelSnappingBias(0) end
         if e.side == "TOP" or e.side == "BOTTOM" then
-            e.texture:SetHeight(px)
+            t:SetHeight(thick)
         else
-            e.texture:SetWidth(px)
+            t:SetWidth(thick)
         end
     end
 end
