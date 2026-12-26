@@ -768,7 +768,9 @@ local function UpdateBadgePill(btn, showArrow)
     if showArrow then
         width = width + BADGE_ARROW_GAP + BADGE_ARROW_WIDTH
     end
-    btn.badgeBG:SetWidth(math.max(BADGE_MIN_WIDTH, width))
+    -- Whole pixels: a fractional width puts the 1px side borders between two
+    -- pixels and they can vanish (seen on three-digit deltas like "+208").
+    btn.badgeBG:SetWidth(math.ceil(math.max(BADGE_MIN_WIDTH, width)))
 end
 
 for i, slotToken in ipairs(leftColumn) do
