@@ -638,7 +638,7 @@ local function BuildWindow()
 
     local title = debugFrame:CreateFontString(nil, "OVERLAY")
     title:SetPoint("TOPLEFT", 18, -16)
-    Theme.Heading(title, 16)
+    Theme.Heading(title, 14)
     title:SetText("EVERGEAR DEBUG")
 
     local close = Theme.CloseButton(debugFrame)
@@ -686,7 +686,7 @@ local function BuildWindow()
     local exportButton = Theme.Button(debugFrame, "Export JSON", 96, ShowExport)
     exportButton:SetPoint("LEFT", captureButton, "RIGHT", 6, 0)
 
-    local clearButton = Theme.Button(debugFrame, "Clear captured", 108)
+    local clearButton = Theme.Button(debugFrame, "Clear all", 108)
     clearButton:SetPoint("LEFT", exportButton, "RIGHT", 6, 0)
     clearButton:SetScript("OnClick", function()
         EverGearDB.debugCaptures = {}
@@ -699,7 +699,7 @@ local function BuildWindow()
     local pendingCheck = CreateFrame("CheckButton", nil, debugFrame, "UICheckButtonTemplate")
     Theme.StyleCheckbox(pendingCheck)
     pendingCheck:SetSize(22, 22)
-    pendingCheck:SetPoint("TOPLEFT", 112, -12)
+    pendingCheck:SetPoint("TOPLEFT", 142, -12)
     pendingCheck:SetChecked(EverGearDB.debugShowPending ~= false)
     pendingCheck:SetScript("OnClick", function(self)
         EverGearDB.debugShowPending = self:GetChecked() and true or false

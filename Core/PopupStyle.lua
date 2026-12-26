@@ -52,8 +52,12 @@ end
 local function Restyle(saved, fontString, size, caps)
     local file, oldSize, flags = fontString:GetFont()
     local entry = { fontString, file, oldSize, flags, fontString:GetText() }
+    -- The game's button font has a drop shadow; the Forge buttons have none.
+    local sx, sy = fontString:GetShadowOffset()
+    entry[6], entry[7] = sx or 0, sy or 0
     saved.fonts[#saved.fonts + 1] = entry
     Theme.SetHeadingFont(fontString, size)
+    fontString:SetShadowOffset(0, 0)
     if caps and entry[5] then fontString:SetText(string.upper(entry[5])) end
 end
 
@@ -148,8 +152,9 @@ local function Undress(frame)
     if not saved then return end
     dressed[frame] = nil
     for _, entry in ipairs(saved.fonts) do
-        local fontString, file, size, flags, text = unpack(entry)
+        local fontString, file, size, flags, text, sx, sy = unpack(entry)
         if file then fontString:SetFont(file, size, flags) end
+        fontString:SetShadowOffset(sx or 0, sy or 0)
         if text then fontString:SetText(text) end
     end
     for _, entry in ipairs(saved.alphas) do entry[1]:SetAlpha(entry[2]) end
