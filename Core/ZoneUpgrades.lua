@@ -207,7 +207,7 @@ Draw = function()
         if entry then
             local item = entry.item
             H.SetIconTexture(row.iconFrame, H.SafeGetItemIcon(item.id) or "Interface\\Icons\\INV_Misc_QuestionMark")
-            local _, _, quality = H.SafeGetItemInfo(item.id)
+            local quality = H.GetItemQuality(item.id)
             local r, g, b = H.GetQualityColor(quality)
             row.iconFrame:SetBackdropBorderColor(r, g, b, 1)
             local hex = string.format("%02x%02x%02x", r * 255, g * 255, b * 255)

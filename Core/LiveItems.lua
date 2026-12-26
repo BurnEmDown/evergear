@@ -61,6 +61,8 @@ local function Settle(item)
         -- per item is a lot of memory when thousands of items are unconfirmed.
         if EverGearDB and EverGearDB.debugMode then item.liveRecord = record end
         item.stats = record.stats
+        -- The game just told us the rarity; no need to ask again later.
+        if record.quality and not item.quality then item.quality = record.quality end
         states[item.id] = "live"
         return true
     end

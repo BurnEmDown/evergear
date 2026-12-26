@@ -297,7 +297,7 @@ local function RefreshWantedWindow()
         row.acquiredButton:SetAlpha(acquired and 1 or 0.6)
 
         local item = EverGear:GetItem(entry.itemId)
-        local _, _, quality = H.SafeGetItemInfo(entry.itemId)
+        local quality = H.GetItemQuality(entry.itemId)
         local r, g, b = H.GetQualityColor(quality)
         H.SetIconTexture(row.icon, H.SafeGetItemIcon(entry.itemId) or "Interface\\Icons\\INV_Misc_QuestionMark")
         row.icon:SetBackdropBorderColor(r, g, b, 1)
@@ -747,7 +747,7 @@ local function DrawPickerRows()
         row:SetShown(entry ~= nil)
         if entry then
             H.SetIconTexture(row, H.SafeGetItemIcon(entry.id) or "Interface\\Icons\\INV_Misc_QuestionMark")
-            local quality = entry.quality or select(3, H.SafeGetItemInfo(entry.id))
+            local quality = entry.quality or H.GetItemQuality(entry.id)
             local r, g, b = H.GetQualityColor(quality)
             row.name:SetText((entry.id == current and "> " or "") .. entry.name)
             row.name:SetTextColor(r, g, b)
@@ -1037,7 +1037,7 @@ local function RefreshSetsWindow()
         local itemId = set and set.slots[slotToken]
         btn.itemId = itemId
         if itemId then
-            local _, _, quality = H.SafeGetItemInfo(itemId)
+            local quality = H.GetItemQuality(itemId)
             local r, g, b = H.GetQualityColor(quality)
             local acquired = EverGear:IsAcquired(itemId)
             H.SetIconTexture(btn, H.SafeGetItemIcon(itemId) or "Interface\\Icons\\INV_Misc_QuestionMark")
