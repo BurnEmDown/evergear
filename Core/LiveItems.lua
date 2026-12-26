@@ -14,7 +14,11 @@
 
 EverGear = EverGear or {}
 
-local BATCH = 20
+-- Items are checked in short time slices (about this many milliseconds per frame) rather
+-- than a fixed count: reading a tooltip costs real time and a lot of short-lived strings,
+-- and a few thousand items are unconfirmed.
+local SLICE_MS = 1.5
+local START_DELAY = 15  -- seconds after login, so the checks do not compete with loading in
 local states = {}  -- itemId -> "live" | "missing"; absent while still pending
 local queue, queueIndex
 local refreshPending = false
@@ -25,7 +29,9 @@ local function ItemExists(itemId)
     return instant ~= nil and instant(itemId) ~= nil
 end
 
--- One window refresh for a burst of answers.
+-- One window refresh for a burst of answers. A refresh re-scores every item for every slot,
+-- so answers that keep arriving share one refresh every few seconds.
+local REFRESH_DELAY = 3
 local function ScheduleRefresh()
     if refreshPending then return end
     refreshPending = true
@@ -33,7 +39,7 @@ local function ScheduleRefresh()
         refreshPending = false
         if EverGear.Frame and EverGear.Frame:IsShown() then EverGear:RefreshUI() end
     end
-    if C_Timer and C_Timer.After then C_Timer.After(1, run) else run() end
+    if C_Timer and C_Timer.After then C_Timer.After(REFRESH_DELAY, run) else run() end
 end
 
 -- Settles an unconfirmed item if the game can answer now; true once settled.
@@ -49,7 +55,9 @@ local function Check(item)
     end
     if record and record.stats then
         item.dataStats = item.dataStats or item.stats
-        item.liveRecord = record
+        -- The whole record (tooltip lines and all) is only for the debug report; keeping one
+        -- per item is a lot of memory when thousands of items are unconfirmed.
+        if EverGearDB and EverGearDB.debugMode then item.liveRecord = record end
         item.stats = record.stats
         states[item.id] = "live"
         return true
@@ -69,7 +77,8 @@ local checker = CreateFrame("Frame", "EverGearUnconfirmedChecker")
 checker:Hide()
 checker:SetScript("OnUpdate", function(self)
     local changed = false
-    for _ = 1, BATCH do
+    local started = debugprofilestop and debugprofilestop() or 0
+    repeat
         queueIndex = queueIndex + 1
         local item = queue[queueIndex]
         if not item then
@@ -77,7 +86,7 @@ checker:SetScript("OnUpdate", function(self)
             break
         end
         if not states[item.id] and Check(item) then changed = true end
-    end
+    until not debugprofilestop or debugprofilestop() - started > SLICE_MS
     if changed then ScheduleRefresh() end
 end)
 
@@ -94,17 +103,24 @@ events:RegisterEvent("PLAYER_LOGIN")
 events:RegisterEvent("GET_ITEM_INFO_RECEIVED")
 events:SetScript("OnEvent", function(_, event, itemId, success)
     if event == "PLAYER_LOGIN" then
-        EverGear:CheckUnconfirmedItems()
+        if C_Timer and C_Timer.After then
+            C_Timer.After(START_DELAY, function() EverGear:CheckUnconfirmedItems() end)
+        else
+            EverGear:CheckUnconfirmedItems()
+        end
         return
     end
     local item = EverGear.Items[itemId]
     if not (item and item.unverified) or states[itemId] then return end
     if success == false then
         states[itemId] = "missing"
-    elseif not Check(item) then
-        return
+        ScheduleRefresh()
+    elseif queue then
+        -- Thousands of answers can arrive in one burst after the requests; reading a tooltip
+        -- for each inside the event would stall a frame, so they join the time-sliced queue.
+        queue[#queue + 1] = item
+        checker:Show()
     end
-    ScheduleRefresh()
 end)
 
 -- nil for a confirmed item; "live" (the game has it), "missing" (it doesn't)
