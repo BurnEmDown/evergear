@@ -21,6 +21,7 @@ local SLICE_MS = 1.5
 local START_DELAY = 15  -- seconds after login, so the checks do not compete with loading in
 local states = {}  -- itemId -> "live" | "missing"; absent while still pending
 local queue, queueIndex
+local ready, readyIndex = {}, 0  -- items the game has answered for: read before asking for more
 local refreshPending = false
 
 local function ItemExists(itemId)
@@ -42,8 +43,9 @@ local function ScheduleRefresh()
     if C_Timer and C_Timer.After then C_Timer.After(REFRESH_DELAY, run) else run() end
 end
 
--- Settles an unconfirmed item if the game can answer now; true once settled.
-local function Check(item)
+-- Reads one unconfirmed item from the game. Returns true once it is settled ("live" or
+-- "missing"), false when the client has not loaded the item yet (the caller asks for it).
+local function Settle(item)
     if states[item.id] then return true end
     if not ItemExists(item.id) then
         states[item.id] = "missing"
@@ -68,24 +70,74 @@ local function Check(item)
         states[item.id] = "live"
         return true
     end
-    local load = C_Item and C_Item.RequestLoadItemDataByID
-    if load then load(item.id) end
     return false
+end
+
+-- Items the client has not loaded are asked for a few dozen at a time. Asking for thousands at
+-- once left most of them unanswered (the client drops or delays that many requests), so they
+-- stayed "pending" for the whole session. An unanswered request is repeated after a while.
+local MAX_OUTSTANDING = 60
+local ANSWER_TIMEOUT = 6   -- seconds before an unanswered request is repeated
+local MAX_TRIES = 4
+local requested = {}       -- itemId -> time it was asked for
+local tries = {}           -- itemId -> how many times it was asked for
+local outstanding = 0
+local lastSweep = 0
+
+local function Release(itemId)
+    if requested[itemId] then
+        requested[itemId] = nil
+        outstanding = outstanding - 1
+    end
 end
 
 local checker = CreateFrame("Frame", "EverGearUnconfirmedChecker")
 checker:Hide()
 checker:SetScript("OnUpdate", function(self)
     local changed = false
+    local now = GetTime()
+    if now - lastSweep >= 1 then
+        lastSweep = now
+        for id, askedAt in pairs(requested) do
+            if now - askedAt > ANSWER_TIMEOUT then
+                Release(id)
+                local item = EverGear.Items[id]
+                if item and not states[id] and (tries[id] or 0) < MAX_TRIES then queue[#queue + 1] = item end
+            end
+        end
+    end
     local started = debugprofilestop and debugprofilestop() or 0
     repeat
-        queueIndex = queueIndex + 1
-        local item = queue[queueIndex]
-        if not item then
-            self:Hide()
-            break
+        local answered = ready[readyIndex + 1]
+        if answered then
+            readyIndex = readyIndex + 1
+            ready[readyIndex] = false
+            if not states[answered.id] and Settle(answered) then changed = true end
+            if readyIndex >= 500 and readyIndex == #ready then ready, readyIndex = {}, 0 end
+        else
+            local item = queue[queueIndex + 1]
+            if not item then
+                if outstanding == 0 then self:Hide() end
+                break
+            end
+            if states[item.id] or requested[item.id] then
+                queueIndex = queueIndex + 1
+            elseif Settle(item) then
+                queueIndex = queueIndex + 1
+                changed = true
+            elseif (tries[item.id] or 0) >= MAX_TRIES then
+                queueIndex = queueIndex + 1  -- asked often enough; it stays pending
+            elseif outstanding >= MAX_OUTSTANDING then
+                break  -- wait for answers before asking for more
+            else
+                queueIndex = queueIndex + 1
+                local load = C_Item and C_Item.RequestLoadItemDataByID
+                if load then load(item.id) end
+                requested[item.id] = now
+                tries[item.id] = (tries[item.id] or 0) + 1
+                outstanding = outstanding + 1
+            end
         end
-        if not states[item.id] and Check(item) then changed = true end
     until not debugprofilestop or debugprofilestop() - started > SLICE_MS
     if changed then ScheduleRefresh() end
 end)
@@ -96,6 +148,18 @@ function EverGear:CheckUnconfirmedItems()
         if item.unverified and not states[item.id] then queue[#queue + 1] = item end
     end
     if #queue > 0 then checker:Show() end
+end
+
+-- How far the checking has got: settled, still waiting, and the total.
+function EverGear:GetUnconfirmedProgress()
+    local settled, total = 0, 0
+    for _, item in pairs(self.Items) do
+        if item.unverified then
+            total = total + 1
+            if states[item.id] then settled = settled + 1 end
+        end
+    end
+    return settled, total
 end
 
 local events = CreateFrame("Frame", "EverGearUnconfirmedEvents")
@@ -112,13 +176,14 @@ events:SetScript("OnEvent", function(_, event, itemId, success)
     end
     local item = EverGear.Items[itemId]
     if not (item and item.unverified) or states[itemId] then return end
+    Release(itemId)
     if success == false then
         states[itemId] = "missing"
         ScheduleRefresh()
     elseif queue then
         -- Thousands of answers can arrive in one burst after the requests; reading a tooltip
         -- for each inside the event would stall a frame, so they join the time-sliced queue.
-        queue[#queue + 1] = item
+        ready[#ready + 1] = item
         checker:Show()
     end
 end)
