@@ -21,7 +21,6 @@ EverGear.PendingItems[277259] = "Fermented Restoration Potion"
 EverGear.PendingItems[279392] = "Glimmer"
 EverGear.PendingItems[279393] = "Frostfall"
 EverGear.PendingItems[281628] = "Blade of Bandarion"
-EverGear.PendingItems[284573] = "Ursol'lok's Paws"
 EverGear.PendingItems[284574] = "Snapped Branch Wand"
 EverGear.PendingItems[284667] = "Flame Seared Sword"
 EverGear.PendingItems[284699] = "Still Water Band"
@@ -39,7 +38,6 @@ EverGear.HeldItems[277259] = {id = 277259, name = "Fermented Restoration Potion"
 EverGear.HeldItems[279392] = {id = 279392, name = "Glimmer", slot = "MainHandSlot", armorType = nil, weaponType = "sword", isTwoHand = false, classes = nil, ilvl = 30, minLevel = nil, confirmed = true, bindType = nil, source = nil, stats = {WEAPON_DAMAGE = "26 - 49 Damage", WEAPON_DPS = 18.7, WEAPON_SPEED = 2}, quality = 3}
 EverGear.HeldItems[279393] = {id = 279393, name = "Frostfall", slot = "MainHandSlot", armorType = nil, weaponType = "sword", isTwoHand = false, classes = nil, ilvl = 30, minLevel = nil, confirmed = true, bindType = nil, source = nil, stats = {WEAPON_DAMAGE = "38 - 72 Damage", WEAPON_DPS = 19, WEAPON_SPEED = 2.9}, quality = 3}
 EverGear.HeldItems[281628] = {id = 281628, name = "Blade of Bandarion", slot = "MainHandSlot", armorType = nil, weaponType = "sword", isTwoHand = false, classes = {"PALADIN"}, ilvl = 52, minLevel = nil, confirmed = true, bindType = nil, source = nil, stats = {STAMINA = 11, STRENGTH = 5, WEAPON_DAMAGE = "48 - 90 Damage", WEAPON_DPS = 34.5, WEAPON_SPEED = 2}, quality = 3}
-EverGear.HeldItems[284573] = {id = 284573, name = "Ursol'lok's Paws", slot = "HandsSlot", armorType = "Leather", weaponType = nil, isTwoHand = nil, classes = nil, ilvl = 33, minLevel = 28, confirmed = true, bindType = "BoE", source = nil, stats = {STAMINA = 6, ATTACK_POWER_VS_BEASTS = 18, ARMOR = 61}, quality = 2}
 EverGear.HeldItems[284574] = {id = 284574, name = "Snapped Branch Wand", slot = "RangedSlot", armorType = nil, weaponType = "wand", isTwoHand = nil, classes = nil, ilvl = 27, minLevel = 22, confirmed = true, bindType = "BoE", source = nil, stats = {NATURE_RESISTANCE = 3, WEAPON_DAMAGE = "25 - 47 Nature Damage", WEAPON_SPEED = 1.7, WEAPON_DPS = 21.18}, quality = 2}
 EverGear.HeldItems[284667] = {id = 284667, name = "Flame Seared Sword", slot = "MainHandSlot", armorType = nil, weaponType = "sword", isTwoHand = false, classes = nil, ilvl = 28, minLevel = 23, confirmed = true, bindType = nil, source = nil, stats = {ONHIT_1 = "Burns the target for 33 Fire damage every 3 sec for 15 sec.", WEAPON_DAMAGE = "32 - 60 Damage", WEAPON_DPS = 17.7, WEAPON_SPEED = 2.6}, quality = 3}
 EverGear.HeldItems[284699] = {id = 284699, name = "Still Water Band", slot = "FingerSlot", armorType = nil, weaponType = nil, isTwoHand = nil, classes = nil, ilvl = 29, minLevel = 24, confirmed = true, bindType = "BoE", source = nil, stats = {STAMINA = 4, EQUIP_1 = "Underwater breath lasts 50% longer than normal."}, quality = 2}
