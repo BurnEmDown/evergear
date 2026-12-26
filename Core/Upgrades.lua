@@ -788,6 +788,92 @@ local SCORED_EQUIP_KEYS = {
     RANGED_HIT_CHANCE = true, WEAPON_DAMAGE_BONUS = true,
 }
 
+-- Relics (totems, librams, idols) have only text effects ("Increases the duration of your Flame
+-- Shock ability by 3 sec"), which the stat scoring cannot weigh: they all scored 0 and none was
+-- ever suggested. They are scored per spec instead, from a best-in-slot ordering: { item id,
+-- score } entries, best first. Equal scores are ties; a score of 1 or more still beats having no
+-- relic at all. A relic not listed for the spec scores 0 and is not suggested for it.
+local RELIC_RANKING = {
+    SHAMAN = {
+        Enhancement = {
+            { 272432, 14 } --[[Totem of the Maelstrom]], { 23199, 12 } --[[Totem of the Storm]],
+            { 22395, 10 } --[[Totem of Rage]],
+            { 278440, 6 } --[[Totem of The Undergrove]], { 278963, 6 } --[[Totem of Elders]],
+            { 263412, 4 } --[[Totem of Charged Flames]], { 249443, 2 } --[[Totem of Ancestral Protection]],
+        },
+        Elemental = {
+            { 23199, 16 } --[[Totem of the Storm]], { 228176, 14 } --[[Totem of Thunder]],
+            { 272433, 12 } --[[Burning Totem]], { 249398, 10 } --[[Polished Driftwood Icon]],
+            { 278440, 6 } --[[Totem of The Undergrove]], { 278963, 6 } --[[Totem of Elders]],
+            { 263412, 4 } --[[Totem of Charged Flames]], { 249443, 2 } --[[Totem of Ancestral Protection]],
+        },
+        Restoration = {
+            { 249398, 10 } --[[Polished Driftwood Icon]], { 23200, 8 } --[[Totem of Sustaining]],
+            { 272431, 6 } --[[Tidal Totem]], { 279249, 4 } --[[Totem of Urgency]],
+            { 249443, 2 } --[[Totem of Ancestral Protection]],
+        },
+    },
+    PALADIN = {
+        -- Sentinel's Libram, Libram of the Wild Sky and Libram of Hope share the lowest score.
+        Protection = {
+            { 23203, 10 } --[[Libram of Fervor]], { 272435, 8 } --[[Libram of Law]],
+            { 279247, 6 } --[[Steadfast Libram]], { 249397, 4 } --[[Tenets of the Silver Hand (best against undead)]],
+            { 249442, 3 } --[[Libram of Invocation]],
+            { 272434, 2 } --[[Sentinel's Libram]], { 278278, 2 } --[[Libram of the Wild Sky]],
+            { 22401, 2 } --[[Libram of Hope]],
+        },
+        Retribution = {
+            { 23203, 10 } --[[Libram of Fervor]], { 272435, 8 } --[[Libram of Law]],
+            { 279248, 6 } --[[Libram of Infusion]], { 249442, 3 } --[[Libram of Invocation]],
+            { 272434, 2 } --[[Sentinel's Libram]], { 278278, 2 } --[[Libram of the Wild Sky]],
+            { 22401, 2 } --[[Libram of Hope]],
+        },
+        Holy = {
+            { 272436, 10 } --[[Libram of Economy]], { 279248, 8 } --[[Libram of Infusion]],
+            { 228175, 6 } --[[Libram of Holy Alacrity]], { 23201, 4 } --[[Libram of Divinity]],
+            { 22400, 2 } --[[Libram of Truth]],
+        },
+    },
+    DRUID = {
+        -- The Idol of the Wild Court is "not far behind" the Swarming Idol.
+        Balance = {
+            { 272430, 14 } --[[Swarming Idol]], { 278460, 12 } --[[Idol of the Wild Court]],
+            { 23197, 8 } --[[Idol of the Moon]], { 249441, 4 } --[[Talons of Wrath]],
+        },
+        Restoration = {
+            { 279250, 20 } --[[Idol of Swiftness]], { 272429, 16 } --[[Idol of Synthesis]],
+            { 249396, 12 } --[[Mystic Mushroom]], { 22398, 8 } --[[Idol of Rejuvenation]],
+            { 249441, 4 } --[[Talons of Wrath]],
+        },
+        ["Feral (DPS)"] = {
+            { 220606, 10 } --[[Idol of the Dream]], { 22397, 8 } --[[Idol of Ferocity]],
+            { 278969, 6 } --[[Idol of Primal Attraction]], { 272427, 4 } --[[Howling Idol]],
+            { 263411, 2 } --[[Idol of Shifting Tides]],
+        },
+        ["Feral (Tank)"] = {
+            { 23198, 8 } --[[Idol of Brutality]], { 272428, 6 } --[[Enraged Idol]],
+            { 279251, 4 } --[[Idol of the Ursine Twins]], { 263411, 2 } --[[Idol of Shifting Tides]],
+        },
+    },
+}
+local relicScores = {}  -- class -> spec -> itemId -> score, built on first use
+
+local function RelicScore(classToken, specName, itemId)
+    if not (itemId and classToken) then return 0 end
+    local byClass = relicScores[classToken]
+    if not byClass then
+        byClass = {}
+        for spec, list in pairs(RELIC_RANKING[classToken] or {}) do
+            local scores = {}
+            for _, entry in ipairs(list) do scores[entry[1]] = entry[2] end
+            byClass[spec] = scores
+        end
+        relicScores[classToken] = byClass
+    end
+    local scores = byClass[specName]
+    return scores and scores[itemId] or 0
+end
+
 local function ScoreItem(stats, profile, armorValue, dps, isRanged)
     local score = 0
 
@@ -1489,6 +1575,7 @@ function EverGear:GetUpgradesForSlot(realSlotToken, equippedItemLink, options)
     end
     local isRangedSlot = (realSlotToken == "RangedSlot")
     local currentScore = ScoreItem(equippedStats, profile, equippedArmor, equippedDPS, isRangedSlot)
+    if isRangedSlot then currentScore = currentScore + RelicScore(playerInfo.classToken, charDB.spec, equippedItemId) end
     local worn = WornItemNames(self)
     local equippedName = equippedItemLink and equippedItemLink:match("%[(.-)%]")
 
@@ -1537,6 +1624,7 @@ function EverGear:GetUpgradesForSlot(realSlotToken, equippedItemLink, options)
             local armorValue = (item.stats and item.stats.ARMOR) or 0
             local dpsValue = (item.stats and item.stats.WEAPON_DPS) or 0
             local itemScore = ScoreItem(item.stats, profile, armorValue, dpsValue, isRangedSlot)
+            if isRangedSlot then itemScore = itemScore + RelicScore(playerInfo.classToken, charDB.spec, item.id) end
             local setDelta, setNotes = SetBonusDelta(self, profile, worn, equippedName, equippedItemId, item)
             local score = itemScore + setDelta
             if score > currentScore then
@@ -1595,6 +1683,7 @@ function EverGear:GetWearableItemsForSlot(realSlotToken, maxLevel)
         then
             local stats = item.stats
             local score = ScoreItem(stats, profile, (stats and stats.ARMOR) or 0, (stats and stats.WEAPON_DPS) or 0, isRangedSlot)
+            if isRangedSlot then score = score + RelicScore(playerInfo.classToken, charDB.spec, item.id) end
             table.insert(results, { item = item, score = score, requiredLevel = requiredLevel })
         end
     end
@@ -1622,7 +1711,11 @@ function EverGear:ScoreItemForSlot(itemIdOrLink, realSlotToken)
         local link = type(itemIdOrLink) == "string" and itemIdOrLink or ("item:" .. itemId)
         stats, armor, dps = NormalizeLiveStats(link)
     end
-    return ScoreItem(stats, profile, armor or 0, dps or 0, realSlotToken == "RangedSlot")
+    local score = ScoreItem(stats, profile, armor or 0, dps or 0, realSlotToken == "RangedSlot")
+    if realSlotToken == "RangedSlot" then
+        score = score + RelicScore(playerInfo.classToken, self:GetCharDB().spec, itemId)
+    end
+    return score
 end
 
 -- EP score of a bare stat bundle (not an item) with the active profile, plus
