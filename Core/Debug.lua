@@ -29,11 +29,12 @@
 
 EverGear = EverGear or {}
 
-local GOLD = { 1, 0.82, 0 }
+local Theme = EverGear.Theme
+local GOLD = Theme.colors.heading
 local RED = { 1, 0.35, 0.35 }
 local ORANGE = { 1, 0.65, 0.2 }
 local GREEN = { 0.4, 1, 0.4 }
-local PARCHMENT = { 0.9, 0.86, 0.75 }
+local PARCHMENT = Theme.colors.text
 
 -- ===== Item identification: slot / type from the client's own item data =====
 
@@ -593,13 +594,6 @@ local exportPopup, exportEditBox
 local current  -- { record, status, diffs, notes, addonStats }
 local currentExportText = ""
 
-local function OpaqueBackground(frame)
-    local bg = frame:CreateTexture(nil, "BACKGROUND", nil, -8)
-    bg:SetPoint("TOPLEFT", 4, -4)
-    bg:SetPoint("BOTTOMRIGHT", -4, 4)
-    bg:SetColorTexture(0.04, 0.04, 0.05, 1)
-end
-
 local function RefreshCaptureUI()
     if not debugFrame then return end
     local already = current and Captures()[current.record.id]
@@ -627,13 +621,7 @@ local function BuildWindow()
     debugFrame:EnableMouse(true)
     debugFrame:RegisterForDrag("LeftButton")
     debugFrame:SetClampedToScreen(true)
-    debugFrame:SetBackdrop({
-        bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
-        edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
-        tile = true, tileSize = 32, edgeSize = 32,
-        insets = { left = 11, right = 12, top = 12, bottom = 11 },
-    })
-    OpaqueBackground(debugFrame)
+    Theme.Window(debugFrame)
     local pos = EverGearDB.debugPos
     if pos then
         debugFrame:SetPoint(pos.point, UIParent, pos.relPoint, pos.x, pos.y)
@@ -648,13 +636,13 @@ local function BuildWindow()
     end)
     debugFrame:Hide()
 
-    local title = debugFrame:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    local title = debugFrame:CreateFontString(nil, "OVERLAY")
     title:SetPoint("TOPLEFT", 18, -16)
-    title:SetText("EverGear Debug")
-    title:SetTextColor(unpack(GOLD))
+    Theme.Heading(title, 14)
+    title:SetText("EVERGEAR DEBUG")
 
-    local close = CreateFrame("Button", nil, debugFrame, "UIPanelCloseButton")
-    close:SetPoint("TOPRIGHT", -2, -2)
+    local close = Theme.CloseButton(debugFrame)
+    close:SetPoint("TOPRIGHT", -9, -9)
 
     nameText = debugFrame:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
     nameText:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -8)
@@ -678,6 +666,7 @@ local function BuildWindow()
     sourceLabel:SetTextColor(unpack(PARCHMENT))
 
     sourceBox = CreateFrame("EditBox", nil, debugFrame, "InputBoxTemplate")
+    Theme.StyleEditBox(sourceBox)
     sourceBox:SetSize(316, 20)
     sourceBox:SetPoint("BOTTOMLEFT", 22, 40)
     sourceBox:SetAutoFocus(false)
@@ -685,10 +674,8 @@ local function BuildWindow()
     sourceBox:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
     sourceBox:SetScript("OnEnterPressed", function(self) self:ClearFocus() end)
 
-    captureButton = CreateFrame("Button", nil, debugFrame, "UIPanelButtonTemplate")
-    captureButton:SetSize(100, 22)
+    captureButton = Theme.Button(debugFrame, "Capture", 108, nil, "primary")
     captureButton:SetPoint("BOTTOMLEFT", 18, 14)
-    captureButton:SetText("Capture")
     captureButton:SetScript("OnClick", function()
         if not current then return end
         StoreCapture(current.record, current.status, current.diffs, current.notes, current.addonStats, sourceBox:GetText())
@@ -696,16 +683,11 @@ local function BuildWindow()
         RefreshCaptureUI()
     end)
 
-    local exportButton = CreateFrame("Button", nil, debugFrame, "UIPanelButtonTemplate")
-    exportButton:SetSize(100, 22)
+    local exportButton = Theme.Button(debugFrame, "Export JSON", 96, ShowExport)
     exportButton:SetPoint("LEFT", captureButton, "RIGHT", 6, 0)
-    exportButton:SetText("Export JSON")
-    exportButton:SetScript("OnClick", ShowExport)
 
-    local clearButton = CreateFrame("Button", nil, debugFrame, "UIPanelButtonTemplate")
-    clearButton:SetSize(100, 22)
+    local clearButton = Theme.Button(debugFrame, "Clear all", 108)
     clearButton:SetPoint("LEFT", exportButton, "RIGHT", 6, 0)
-    clearButton:SetText("Clear captured")
     clearButton:SetScript("OnClick", function()
         EverGearDB.debugCaptures = {}
         EverGearDB.debugEnchantCaptures = {}
@@ -715,8 +697,9 @@ local function BuildWindow()
 
     -- Items that are in the backend DB but held back from the addon (no source yet).
     local pendingCheck = CreateFrame("CheckButton", nil, debugFrame, "UICheckButtonTemplate")
+    Theme.StyleCheckbox(pendingCheck)
     pendingCheck:SetSize(22, 22)
-    pendingCheck:SetPoint("TOPLEFT", 112, -12)
+    pendingCheck:SetPoint("TOPLEFT", 142, -12)
     pendingCheck:SetChecked(EverGearDB.debugShowPending ~= false)
     pendingCheck:SetScript("OnClick", function(self)
         EverGearDB.debugShowPending = self:GetChecked() and true or false
@@ -743,22 +726,16 @@ local function BuildWindow()
     exportPopup:SetPoint("CENTER")
     exportPopup:SetFrameStrata("FULLSCREEN_DIALOG")
     exportPopup:EnableMouse(true)
-    exportPopup:SetBackdrop({
-        bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
-        edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
-        tile = true, tileSize = 32, edgeSize = 32,
-        insets = { left = 11, right = 12, top = 12, bottom = 11 },
-    })
-    OpaqueBackground(exportPopup)
+    Theme.Window(exportPopup)
     exportPopup:Hide()
 
-    local exportTitle = exportPopup:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    exportTitle:SetPoint("TOP", 0, -14)
-    exportTitle:SetText("Captured items (JSON)")
-    exportTitle:SetTextColor(unpack(GOLD))
+    local exportTitle = exportPopup:CreateFontString(nil, "OVERLAY")
+    exportTitle:SetPoint("TOP", 0, -15)
+    Theme.Heading(exportTitle, 16)
+    exportTitle:SetText("CAPTURED ITEMS (JSON)")
 
-    local exportClose = CreateFrame("Button", nil, exportPopup, "UIPanelCloseButton")
-    exportClose:SetPoint("TOPRIGHT", -2, -2)
+    local exportClose = Theme.CloseButton(exportPopup)
+    exportClose:SetPoint("TOPRIGHT", -9, -9)
 
     local hint = exportPopup:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     hint:SetPoint("TOP", exportTitle, "BOTTOM", 0, -6)
@@ -770,16 +747,17 @@ local function BuildWindow()
     local panel = CreateFrame("Frame", nil, exportPopup, "BackdropTemplate")
     panel:SetSize(420, 220)
     panel:SetPoint("TOP", hint, "BOTTOM", 0, -10)
-    panel:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = 1 })
-    panel:SetBackdropColor(0.02, 0.02, 0.03, 1)
-    panel:SetBackdropBorderColor(0.4, 0.37, 0.28, 1)
+    Theme.Inset(panel)
+    panel:SetBackdropBorderColor(unpack(Theme.colors.border))
 
     local scroll = CreateFrame("ScrollFrame", nil, panel, "UIPanelScrollFrameTemplate")
     scroll:SetPoint("TOPLEFT", 6, -6)
     scroll:SetPoint("BOTTOMRIGHT", -26, 6)
+    Theme.StyleScrollBar(scroll)
     exportEditBox = CreateFrame("EditBox", nil, scroll)
     exportEditBox:SetMultiLine(true)
     exportEditBox:SetFontObject(ChatFontNormal)
+    exportEditBox:SetTextColor(unpack(Theme.colors.text))
     exportEditBox:SetWidth(384)
     exportEditBox:SetAutoFocus(false)
     exportEditBox:EnableMouse(true)
@@ -792,11 +770,8 @@ local function BuildWindow()
     end)
     scroll:SetScrollChild(exportEditBox)
 
-    local done = CreateFrame("Button", nil, exportPopup, "UIPanelButtonTemplate")
-    done:SetSize(100, 22)
+    local done = Theme.Button(exportPopup, "Done", 100, function() exportPopup:Hide() end, "primary")
     done:SetPoint("BOTTOM", 0, 14)
-    done:SetText("Done")
-    done:SetScript("OnClick", function() exportPopup:Hide() end)
 end
 
 local function ShowFlaggedItem(record, status, diffs, notes, addonStats)

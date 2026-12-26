@@ -35,6 +35,8 @@ local close = EverGear.Theme.CloseButton(panel)
 close:SetPoint("TOPRIGHT", -10, -8)
 
 local zoneDropdown = CreateFrame("Frame", "EverGearZoneUpgradesDropdown", panel, "UIDropDownMenuTemplate")
+
+EverGear.Theme.StyleDropdown(zoneDropdown)
 zoneDropdown:SetPoint("TOP", 0, -30)
 UIDropDownMenu_SetWidth(zoneDropdown, 220)
 

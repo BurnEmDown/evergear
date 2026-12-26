@@ -484,6 +484,8 @@ local function CreateDropdown(name, width, labelText, x, y, buildMenu, currentLa
     label:SetTextColor(unpack(THEME.gold))
 
     local dropdown = CreateFrame("Frame", name, frame, "UIDropDownMenuTemplate")
+
+    EverGear.Theme.StyleDropdown(dropdown)
     dropdown:SetPoint("TOPLEFT", x, y - 12)
     UIDropDownMenu_SetWidth(dropdown, width)
     UIDropDownMenu_Initialize(dropdown, function(self, level, menuList)

@@ -242,6 +242,8 @@ Theme.Inset(controlsPanel)
 EverGear:GetCharDB().spec = EverGear:GetCharDB().spec or EverGear:GetDefaultSpec(EverGear:GetPlayerInfo().classToken)
 
 local specDropdown = CreateFrame("Frame", "EverGearSpecDropdown", mainFrame, "UIDropDownMenuTemplate")
+
+EverGear.Theme.StyleDropdown(specDropdown)
 -- -44, not -34 -- dropped 10px per user feedback on the M3 layout.
 specDropdown:SetPoint("TOP", mainFrame, "TOP", -8, -44)
 UIDropDownMenu_SetWidth(specDropdown, 150)
@@ -305,6 +307,8 @@ EverGear:GetCharDB().profileId = EverGear:GetCharDB().profileId
     or EverGear:GetDefaultProfileId(EverGear:GetPlayerInfo().classToken, EverGear:GetCharDB().spec)
 
 local profileDropdown = CreateFrame("Frame", "EverGearProfileDropdown", mainFrame, "UIDropDownMenuTemplate")
+
+EverGear.Theme.StyleDropdown(profileDropdown)
 -- +1, not -14 -- raised 15px per user feedback. Anchored directly off
 -- specDropdown (not chained through profileLabel below) so this offset
 -- alone determines its position -- the label is purely cosmetic and

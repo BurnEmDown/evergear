@@ -220,6 +220,7 @@ local GRID_HEIGHT = EDITOR_HEIGHT - 110
 local GRID_WIDTH = EDITOR_WIDTH - 34 - GRID_X
 
 local scrollFrame = CreateFrame("ScrollFrame", "EverGearProfileEditorScroll", editorFrame, "UIPanelScrollFrameTemplate")
+EverGear.Theme.StyleScrollBar(scrollFrame)
 scrollFrame:SetPoint("TOPLEFT", GRID_X, -54)
 scrollFrame:SetSize(GRID_WIDTH, GRID_HEIGHT)
 
@@ -603,6 +604,8 @@ copyClassLabel:SetText("Class")
 copyClassLabel:SetTextColor(unpack(GOLD_DIM))
 
 local copyClassDropdown = CreateFrame("Frame", "EverGearCopyClassDropdown", copyPopup, "UIDropDownMenuTemplate")
+
+EverGear.Theme.StyleDropdown(copyClassDropdown)
 copyClassDropdown:SetPoint("TOP", copyClassLabel, "BOTTOM", 8, -2)
 UIDropDownMenu_SetWidth(copyClassDropdown, 150)
 
@@ -612,6 +615,8 @@ copySpecLabel:SetText("Spec")
 copySpecLabel:SetTextColor(unpack(GOLD_DIM))
 
 local copySpecDropdown = CreateFrame("Frame", "EverGearCopySpecDropdown", copyPopup, "UIDropDownMenuTemplate")
+
+EverGear.Theme.StyleDropdown(copySpecDropdown)
 copySpecDropdown:SetPoint("TOP", copySpecLabel, "BOTTOM", 8, -2)
 UIDropDownMenu_SetWidth(copySpecDropdown, 150)
 
@@ -730,6 +735,7 @@ local function CreateScrollingTextPanel(parent, width, height)
     panel:SetBackdropBorderColor(unpack(Theme.colors.border))
 
     local scroll = CreateFrame("ScrollFrame", nil, panel, "UIPanelScrollFrameTemplate")
+    EverGear.Theme.StyleScrollBar(scroll)
     scroll:SetPoint("TOPLEFT", 6, -6)
     -- -26 on the right leaves room for this template's scrollbar, same
     -- reasoning as the weight grid's own GRID_WIDTH margin above.
