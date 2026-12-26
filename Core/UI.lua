@@ -35,7 +35,13 @@ local FRAME_WIDTH = 334
 -- paperdoll content panel's own size is unaffected. -56 when the two rows of
 -- source checkboxes moved into the Filters window (Filters.lua), with
 -- TOP_INSET below losing the same 56px.
-local FRAME_HEIGHT = 565
+-- The branded header (name, ornament line, tagline) is taller than the plain
+-- title was; HEADER_EXTRA is that difference. It is added to the window height
+-- and to TOP_INSET below, so the paperdoll panel keeps its size, and to every
+-- control that is placed from the window's top edge.
+local HEADER_EXTRA = 20
+EverGear.HEADER_EXTRA = HEADER_EXTRA
+local FRAME_HEIGHT = 565 + HEADER_EXTRA
 
 local LEFT_MARGIN = 24
 local RIGHT_MARGIN = 24
@@ -47,7 +53,7 @@ local ROW_SPACING = 42
 local ICON_SIZE = 37
 -- Distance from the window's top edge to where the paperdoll content panel
 -- starts: title + spec dropdown + profile dropdown + look-ahead row.
-local TOP_INSET = 160
+local TOP_INSET = 160 + HEADER_EXTRA
 -- Distance from the window's bottom edge to where the paperdoll content
 -- panel ends -- the plain window background left below it.
 local BOTTOM_INSET = 7
@@ -202,16 +208,41 @@ mainFrame:SetResizable(false)
 tinsert(UISpecialFrames, "EverGearFrame")
 
 local title = mainFrame:CreateFontString(nil, "OVERLAY")
-title:SetPoint("TOP", 0, -15)
-Theme.Heading(title, 18)
+title:SetPoint("TOP", 0, -11)
+Theme.Heading(title, 20)
 title:SetText("EVERGEAR")
+
+-- Ornament under the name: a bronze line each side of an ember diamond, then
+-- the tagline.
+local ornamentY = -38
+local diamond = mainFrame:CreateTexture(nil, "ARTWORK")
+diamond:SetSize(7, 7)
+diamond:SetPoint("TOP", mainFrame, "TOP", 0, ornamentY)
+diamond:SetColorTexture(unpack(Theme.colors.accent))
+-- Turned into a diamond where the client can rotate textures; a small square otherwise.
+pcall(diamond.SetRotation, diamond, math.pi / 4)
+for _, side in ipairs({ "RIGHT", "LEFT" }) do
+    local line = mainFrame:CreateTexture(nil, "ARTWORK")
+    line:SetSize(70, 1)
+    line:SetColorTexture(unpack(Theme.colors.border))
+    if side == "RIGHT" then
+        line:SetPoint("RIGHT", diamond, "LEFT", -8, 0)
+    else
+        line:SetPoint("LEFT", diamond, "RIGHT", 8, 0)
+    end
+end
+local tagline = mainFrame:CreateFontString(nil, "OVERLAY")
+tagline:SetPoint("TOP", mainFrame, "TOP", 0, ornamentY - 8)
+Theme.SetHeadingFont(tagline, 10)
+tagline:SetTextColor(unpack(Theme.colors.tabText))
+tagline:SetText("GEAR UPGRADE ADVISOR")
 
 -- Addon's own icon (Icon.tga, see MinimapButton.lua for the same texture)
 -- beside the title instead of a bare text label -- kept to the title's left
 -- at the same vertical position (rather than stacked above it) so it adds
 -- branding without pushing every control below it further down.
 local titleIcon = mainFrame:CreateTexture(nil, "ARTWORK")
-titleIcon:SetSize(18, 18)
+titleIcon:SetSize(22, 22)
 titleIcon:SetPoint("RIGHT", title, "LEFT", -6, 0)
 titleIcon:SetTexture("Interface\\AddOns\\EverGear\\Icon")
 
@@ -229,8 +260,8 @@ local controlsPanel = CreateFrame("Frame", nil, mainFrame, "BackdropTemplate")
 -- x insets matched exactly to `content` (the suggestions/paperdoll panel
 -- below it) -- 6px from each edge -- so the two panels line up flush on
 -- both the left and right, same width, instead of drifting independently.
-controlsPanel:SetPoint("TOPLEFT", mainFrame, "TOPLEFT", 6, -38)
-controlsPanel:SetPoint("TOPRIGHT", mainFrame, "TOPRIGHT", -6, -38)
+controlsPanel:SetPoint("TOPLEFT", mainFrame, "TOPLEFT", 6, -(38 + HEADER_EXTRA))
+controlsPanel:SetPoint("TOPRIGHT", mainFrame, "TOPRIGHT", -6, -(38 + HEADER_EXTRA))
 controlsPanel:SetPoint("BOTTOM", mainFrame, "TOP", 0, -(TOP_INSET - 4))
 Theme.Inset(controlsPanel)
 
@@ -245,7 +276,7 @@ local specDropdown = CreateFrame("Frame", "EverGearSpecDropdown", mainFrame, "UI
 
 EverGear.Theme.StyleDropdown(specDropdown)
 -- -44, not -34 -- dropped 10px per user feedback on the M3 layout.
-specDropdown:SetPoint("TOP", mainFrame, "TOP", -8, -44)
+specDropdown:SetPoint("TOP", mainFrame, "TOP", -8, -(44 + HEADER_EXTRA))
 UIDropDownMenu_SetWidth(specDropdown, 150)
 
 -- Forward-declared: the Profile dropdown is built just below (needs the spec
@@ -452,7 +483,7 @@ local lookaheadRow = CreateFrame("Frame", nil, mainFrame)
 lookaheadRow:SetSize(200, 34)
 -- -106: -60 originally, +26 to clear the new Profile dropdown row (M3), then
 -- +20 more per user feedback on that layout.
-lookaheadRow:SetPoint("TOP", mainFrame, "TOP", 0, -106)
+lookaheadRow:SetPoint("TOP", mainFrame, "TOP", 0, -(106 + HEADER_EXTRA))
 
 local lookaheadLabel = lookaheadRow:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
 lookaheadLabel:SetPoint("TOP", lookaheadRow, "TOP", 0, 0)
@@ -1797,10 +1828,10 @@ local function CreateCornerButton(name, y, texture, title, line, onClick)
     return b
 end
 
-CreateCornerButton("EverGearWantedButton", -44, "Interface\\TargetingFrame\\UI-RaidTargetingIcon_1",
+CreateCornerButton("EverGearWantedButton", -(44 + HEADER_EXTRA), "Interface\\TargetingFrame\\UI-RaidTargetingIcon_1",
     "Wanted list", "Items this character wants. Alt-click any item, or use the star in Suggested Upgrades, to add one.",
     function() EverGear:OpenWishlistWindow("ToggleWantedWindow") end)
-CreateCornerButton("EverGearSetsButton", -68, "Interface\\Icons\\INV_Chest_Chain_05",
+CreateCornerButton("EverGearSetsButton", -(68 + HEADER_EXTRA), "Interface\\Icons\\INV_Chest_Chain_05",
     "Gear sets", "Build gear sets for this character and see which pieces you have.",
     function() EverGear:OpenWishlistWindow("ToggleSetsWindow") end)
 

@@ -325,7 +325,7 @@ end
 -- Opening button: under the Filters button on the main window's right edge.
 local openButton = CreateFrame("Button", "EverGearZoneUpgradesButton", EverGear.Frame)
 openButton:SetSize(20, 20)
-openButton:SetPoint("TOPRIGHT", EverGear.Frame, "TOPRIGHT", -16, -68)
+openButton:SetPoint("TOPRIGHT", EverGear.Frame, "TOPRIGHT", -16, -(68 + (EverGear.HEADER_EXTRA or 0)))
 openButton:SetNormalTexture("Interface\\Icons\\INV_Misc_Spyglass_02")
 openButton:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
 openButton:SetScript("OnClick", function() EverGear:ToggleZoneUpgrades() end)
