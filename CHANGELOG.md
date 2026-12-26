@@ -1,5 +1,34 @@
 # Changelog
 
+## [1.0.0] - 2026-12-27
+
+### Added
+- A new look for the whole addon.
+- A new addon icon and minimap button.
+- About 2,740 more items from the Wowhead Forever item list, across
+  zones, dungeons, crafting, reputation and quests, plus 92 more from
+  Onyxia's Lair, Hyjal Summit and Barrow Deeps.
+- Six more item sets with their bonuses: Imperial Plate, Blessed Plate,
+  Stormshroud Armor, Blue and Black Dragon Mail, and Volcanic Armor.
+- Totems, librams and idols are now suggested. Each Shaman, Paladin and
+  Druid spec has its own ranking of them.
+
+### Changed
+- The EP Profile editor groups its stats into sections: Core, Weapon,
+  Physical Damage, Spell Damage, Healing and Defensive.
+- Corrected stats on a few items: Sharpened Cutlery,
+  Blump Family Fishing Pole, both Rune of Duty items, Totem of the
+  Maelstrom (it was named Totem of the Storm), Bad Hat and High
+  Priestess's Kilt.
+- Ranged hit chance, weapon damage bonus, spell crit chance and holy
+  resistance written in item effect text are now read correctly.
+- Mining picks, skinning knives and fishing poles are never suggested as
+  upgrades.
+
+### Fixed
+- The upgrade badge on a slot could lose a side of its border.
+- The Eye of the Beast and the PvP rank tooltip.
+
 ## [0.8.3] - 2026-12-21
 
 ### Added
