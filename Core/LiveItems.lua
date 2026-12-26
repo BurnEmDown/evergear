@@ -117,7 +117,10 @@ checker:SetScript("OnUpdate", function(self)
         else
             local item = queue[queueIndex + 1]
             if not item then
-                if outstanding == 0 then self:Hide() end
+                if outstanding == 0 then
+                    self:Hide()
+                    EverGear:ScheduleNextRound()
+                end
                 break
             end
             if states[item.id] or requested[item.id] then
@@ -141,6 +144,24 @@ checker:SetScript("OnUpdate", function(self)
     until not debugprofilestop or debugprofilestop() - started > SLICE_MS
     if changed then ScheduleRefresh() end
 end)
+
+-- The game answers slowly for some items: one that stayed unanswered through its tries is
+-- asked for again in a later round, a limited number of times.
+local MAX_ROUNDS = 12
+local ROUND_DELAY = 20
+local rounds, roundScheduled = 0, false
+function EverGear:ScheduleNextRound()
+    if roundScheduled or rounds >= MAX_ROUNDS or not (C_Timer and C_Timer.After) then return end
+    local settled, total = self:GetUnconfirmedProgress()
+    if settled >= total then return end
+    roundScheduled = true
+    C_Timer.After(ROUND_DELAY, function()
+        roundScheduled = false
+        rounds = rounds + 1
+        tries = {}
+        self:CheckUnconfirmedItems()
+    end)
+end
 
 function EverGear:CheckUnconfirmedItems()
     queue, queueIndex = {}, 0
