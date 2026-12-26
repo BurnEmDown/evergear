@@ -69,7 +69,12 @@ def render(variant, rings=True):
     if rings:
         ctx.arc(128, 128, 120, 0, 2 * math.pi); ctx.set_source_rgba(*rgb(BRONZE_DK)); ctx.set_line_width(6); ctx.stroke()
         ctx.arc(128, 128, 108, 0, 2 * math.pi); ctx.set_source_rgba(*rgb(BG_RING)); ctx.set_line_width(2); ctx.stroke()
+    # Without the ring the picture fills the circle, like other addons' minimap icons.
+    ctx.save()
+    if not rings:
+        ctx.translate(128, 128); ctx.scale(1.18, 1.18); ctx.translate(-128, -128)
     (shield if variant == "shield" else helm)(ctx)
+    ctx.restore()
     badge(ctx)
     data = bytes(surf.get_data())
     im = Image.frombuffer("RGBA", (SIZE, SIZE), data, "raw", "BGRA", 0, 1)  # premultiplied, but fully opaque here
