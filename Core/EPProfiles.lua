@@ -831,8 +831,12 @@ local CORE_STAT_FIELDS = {
     { key = "INTELLECT", label = "Intellect" },
     { key = "SPIRIT", label = "Spirit" },
 }
+-- Plain numbers on `weights` itself. Armor is the one scalar that stays in Core; the rest
+-- are weapon numbers and form the "Weapon" section.
 local CORE_SCALAR_FIELDS = {
     { key = "armorWeight", label = "Armor" },
+}
+local WEAPON_SCALAR_FIELDS = {
     { key = "dpsWeight", label = "Melee Weapon DPS" },
     { key = "rangedDpsWeight", label = "Ranged Weapon DPS" },
     { key = "avgDamageWeight", label = "Avg Weapon Damage" },
@@ -858,7 +862,8 @@ end
 --       fields = { { key, label, subtable = weights.stats (stat rows) or
 --                                nil (armor/DPS rows, read off `weights`
 --                                itself) }, ... } },
---     { title = "Secondary Stats", fields = {...}, subtable = weights.secondary } }
+--     { title = "Weapon" / "Physical Damage" / "Spell Damage" / "Healing" / "Defensive" /
+--       "Other", fields = {...} } }  (a section with no fields is left out)
 -- Every field now carries its OWN `subtable` (falling back to the section's,
 -- if any) rather than one subtable per whole section -- Core needs that,
 -- since its stat rows live in weights.stats but its armor/DPS rows are
@@ -878,71 +883,75 @@ function EverGear:GetWeightFieldLayout(weights)
     end
     table.insert(sections, { title = "Core", fields = coreFields })
 
-    -- Ordered by category (per user feedback) rather than alphabetically --
-    -- physical-damage stats first, then spell-damage/caster stats, then
-    -- defensive/survivability stats, so a quick scan down the grid roughly
-    -- matches "offense, then defense" instead of an arbitrary A-Z jumble.
-    -- Alphabetical WITHIN each category (no finer ordering requested yet).
-    -- Any key not listed here (a new stat added to SPEC_PROFILES's
-    -- `secondary` tables later, say) falls into "Other" at the very bottom
-    -- rather than being silently dropped -- same spirit as this whole
-    -- function already being generated from whatever keys actually exist
-    -- instead of a hand-maintained list.
-    -- Resistances sit in their own category, last of all -- per user
-    -- feedback, below even "Other" (they used to live inside "Defensive",
-    -- but the player wants them dropped to the very bottom of the list
-    -- rather than mixed in with mitigation/avoidance stats).
-    local SECONDARY_CATEGORY_ORDER = { "Physical Damage", "Spell Damage", "Defensive", "Other", "Resistances" }
-    local SECONDARY_STAT_CATEGORY = {
+    -- Every other stat (weights.secondary) goes into one of these sections, in this order:
+    -- weapon numbers, physical damage, spell damage, healing, defensive. Inside a section the
+    -- stats are alphabetical, except resistances, which end the Defensive section in a fixed
+    -- order. A key not listed below (a new stat added to SPEC_PROFILES later, say) lands in
+    -- "Other" at the bottom rather than being dropped.
+    local SECTION_ORDER = { "Weapon", "Physical Damage", "Spell Damage", "Healing", "Defensive", "Other" }
+    local STAT_SECTION = {
+        -- Weapon (the scalar weapon numbers come first, see below)
+        WEAPON_DAMAGE_BONUS = "Weapon",
         -- Physical Damage
         ATTACK_POWER = "Physical Damage", RANGED_ATTACK_POWER = "Physical Damage",
         HIT_CHANCE = "Physical Damage", CRIT_CHANCE = "Physical Damage", HASTE = "Physical Damage",
         ARMOR_PENETRATION = "Physical Damage", DODGE_PARRY_REDUCTION = "Physical Damage",
-        PHYSICAL_DAMAGE = "Physical Damage", RANGED_HIT_CHANCE = "Physical Damage", WEAPON_DAMAGE_BONUS = "Physical Damage",
+        PHYSICAL_DAMAGE = "Physical Damage", RANGED_HIT_CHANCE = "Physical Damage",
         ATTACK_POWER_VS_BEASTS = "Physical Damage",
         ATTACK_POWER_VS_HUMANOIDS = "Physical Damage", ATTACK_POWER_VS_UNDEAD = "Physical Damage",
         ATTACK_POWER_VS_DEMONS = "Physical Damage", ATTACK_POWER_VS_DRAGONKIN = "Physical Damage",
         ATTACK_POWER_VS_ELEMENTALS = "Physical Damage", ATTACK_POWER_VS_GIANTS = "Physical Damage",
-        -- Spell Damage (includes healing -- same "caster" stat family, and
-        -- MP5, whose entire relevance is feeding spellcasting)
-        SPELL_HEALING = "Spell Damage", SPELL_HIT_CHANCE = "Spell Damage",
-        SPELL_CRIT_CHANCE = "Spell Damage", SPELL_HASTE = "Spell Damage", MANA_REGEN = "Spell Damage",
+        -- Spell Damage
+        SPELL_HIT_CHANCE = "Spell Damage", SPELL_CRIT_CHANCE = "Spell Damage", SPELL_HASTE = "Spell Damage",
         SPELL_PENETRATION = "Spell Damage", SPELL_DAMAGE = "Spell Damage", FIRE_DAMAGE = "Spell Damage",
         SHADOW_DAMAGE = "Spell Damage", ARCANE_DAMAGE = "Spell Damage", FROST_DAMAGE = "Spell Damage",
-        NATURE_DAMAGE = "Spell Damage", HOLY_DAMAGE = "Spell Damage", MP5 = "Spell Damage",
+        NATURE_DAMAGE = "Spell Damage", HOLY_DAMAGE = "Spell Damage",
         SPELL_DAMAGE_VS_DEMONS = "Spell Damage", SPELL_DAMAGE_VS_ELEMENTALS = "Spell Damage",
         SPELL_DAMAGE_VS_UNDEAD = "Spell Damage",
-        -- Defensive (mitigation/avoidance, and HP5/threat reduction --
-        -- survivability, not offense; resistances used to live here too,
-        -- see "Resistances" below)
+        -- Healing (mana regeneration is here too: its whole use is keeping casters going)
+        SPELL_HEALING = "Healing", MP5 = "Healing", MANA_REGEN = "Healing",
+        -- Defensive
         DODGE_CHANCE = "Defensive", PARRY_CHANCE = "Defensive", BLOCK_CHANCE = "Defensive",
-        BLOCK_VALUE = "Defensive", DEFENSE = "Defensive",
+        BLOCK_VALUE = "Defensive", DEFENSE = "Defensive", HEALTH = "Defensive", HP5 = "Defensive",
         MOVEMENT_IMPAIRING_REDUCTION = "Defensive", SPELL_DAMAGE_REDUCTION = "Defensive",
-        HP5 = "Defensive", THREAT_REDUCTION = "Defensive", HEALTH = "Defensive",
-        -- Resistances (last of all -- see comment on SECONDARY_CATEGORY_ORDER)
-        ARCANE_RESISTANCE = "Resistances", FIRE_RESISTANCE = "Resistances", FROST_RESISTANCE = "Resistances",
-        NATURE_RESISTANCE = "Resistances", SHADOW_RESISTANCE = "Resistances", HOLY_RESISTANCE = "Resistances",
+        THREAT_REDUCTION = "Defensive",
+        ARCANE_RESISTANCE = "Defensive", FIRE_RESISTANCE = "Defensive", FROST_RESISTANCE = "Defensive",
+        NATURE_RESISTANCE = "Defensive", SHADOW_RESISTANCE = "Defensive", HOLY_RESISTANCE = "Defensive",
     }
-    local SECONDARY_CATEGORY_RANK = {}
-    for i, name in ipairs(SECONDARY_CATEGORY_ORDER) do SECONDARY_CATEGORY_RANK[name] = i end
+    local RESISTANCE_KEYS = {
+        ARCANE_RESISTANCE = true, FIRE_RESISTANCE = true, FROST_RESISTANCE = true,
+        NATURE_RESISTANCE = true, SHADOW_RESISTANCE = true, HOLY_RESISTANCE = true,
+    }
 
-    local function addSubtableSection(title, subtable)
-        local keys = {}
-        for k in pairs(subtable or {}) do table.insert(keys, k) end
-        table.sort(keys, function(a, b)
-            local rankA = SECONDARY_CATEGORY_RANK[SECONDARY_STAT_CATEGORY[a] or "Other"]
-            local rankB = SECONDARY_CATEGORY_RANK[SECONDARY_STAT_CATEGORY[b] or "Other"]
-            if rankA ~= rankB then return rankA < rankB end
-            return a < b
-        end)
-        local fields = {}
-        for _, k in ipairs(keys) do
-            table.insert(fields, { key = k, label = HumanizeStatKey(k) })
-        end
-        table.insert(sections, { title = title, fields = fields, subtable = subtable })
+    local byTitle = {}
+    for _, title in ipairs(SECTION_ORDER) do byTitle[title] = {} end
+    for k in pairs(weights.secondary or {}) do
+        local title = STAT_SECTION[k] or "Other"
+        table.insert(byTitle[title], k)
     end
 
-    addSubtableSection("Secondary Stats", weights.secondary)
+    -- The weapon numbers (scalars on `weights`) open the Weapon section, shown even when the
+    -- profile has no secondary weapon stat.
+    local weaponFields = {}
+    for _, f in ipairs(WEAPON_SCALAR_FIELDS) do
+        table.insert(weaponFields, { key = f.key, label = f.label })
+    end
+
+    for _, title in ipairs(SECTION_ORDER) do
+        local keys = byTitle[title]
+        table.sort(keys, function(a, b)
+            local ra, rb = RESISTANCE_KEYS[a] and 1 or 0, RESISTANCE_KEYS[b] and 1 or 0
+            if ra ~= rb then return ra < rb end
+            return a < b
+        end)
+        local fields = title == "Weapon" and weaponFields or {}
+        for _, k in ipairs(keys) do
+            table.insert(fields, { key = k, label = HumanizeStatKey(k), subtable = weights.secondary })
+        end
+        if #fields > 0 then
+            table.insert(sections, { title = title, fields = fields })
+        end
+    end
 
     return sections
 end
