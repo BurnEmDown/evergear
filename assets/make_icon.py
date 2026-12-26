@@ -3,7 +3,7 @@
 Run from the repo root:  python3 assets/make_icon.py [shield|helm] [outdir]
 Needs cairocffi and Pillow. Without outdir the files are written into the repo root.
 Icon.tga is a square on a dark background (the addon list shows it as is);
-MinimapIcon.tga is the same picture cut to a circle with transparent corners.
+MinimapIcon.tga is the same picture without its own ring, cut to a circle with transparent corners.
 The green arrow badge is the same one the slot buttons use (UpgradeArrow.tga).
 """
 import math, os, sys
@@ -62,12 +62,13 @@ def badge(ctx):
     ctx.set_source_rgba(*rgb(GREEN_ARROW)); ctx.set_line_join(cairo.LINE_JOIN_ROUND); ctx.fill()
 
 
-def render(variant):
+def render(variant, rings=True):
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, SIZE, SIZE)
     ctx = cairo.Context(surf)
     ctx.set_source_rgba(*rgb(BG)); ctx.paint()
-    ctx.arc(128, 128, 120, 0, 2 * math.pi); ctx.set_source_rgba(*rgb(BRONZE_DK)); ctx.set_line_width(6); ctx.stroke()
-    ctx.arc(128, 128, 108, 0, 2 * math.pi); ctx.set_source_rgba(*rgb(BG_RING)); ctx.set_line_width(2); ctx.stroke()
+    if rings:
+        ctx.arc(128, 128, 120, 0, 2 * math.pi); ctx.set_source_rgba(*rgb(BRONZE_DK)); ctx.set_line_width(6); ctx.stroke()
+        ctx.arc(128, 128, 108, 0, 2 * math.pi); ctx.set_source_rgba(*rgb(BG_RING)); ctx.set_line_width(2); ctx.stroke()
     (shield if variant == "shield" else helm)(ctx)
     badge(ctx)
     data = bytes(surf.get_data())
@@ -83,7 +84,9 @@ if __name__ == "__main__":
     icon = im.resize((128, 128), Image.LANCZOS)
     icon.save(os.path.join(out, "Icon.tga"))
     # Minimap: the same picture inside a circle, transparent outside it.
-    mini = icon.copy()
+    # No ring of its own: the minimap button draws the game's gold ring around it, like
+    # the other addons' buttons.
+    mini = render(variant, rings=False).resize((128, 128), Image.LANCZOS)
     mask = Image.new("L", (512, 512), 0)
     from PIL import ImageDraw
     ImageDraw.Draw(mask).ellipse((8, 8, 503, 503), fill=255)

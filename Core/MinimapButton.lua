@@ -36,12 +36,6 @@ local border = button:CreateTexture(nil, "OVERLAY")
 border:SetSize(54, 54)
 border:SetPoint("TOPLEFT", 0, 0)
 border:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
--- Tinted from the stock gold to the Forge bronze.
-if EverGear.Theme then
-    local bronze = EverGear.Theme.colors.iconBorder
-    border:SetDesaturated(true)
-    border:SetVertexColor(bronze[1], bronze[2], bronze[3])
-end
 
 local function UpdatePosition()
     local angle = math.rad(EverGearDB.minimapAngle or 225)
