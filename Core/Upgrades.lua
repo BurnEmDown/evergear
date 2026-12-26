@@ -794,12 +794,12 @@ local SCORED_EQUIP_KEYS = {
 -- best first). A relic's score is its place in the list: the first of n gets n * RELIC_STEP, the
 -- last gets RELIC_STEP. Some entries have an exact value instead ({ id, value }) where two relics
 -- are close. A relic not listed for the spec scores 0 and is not suggested for it.
--- Not in the data yet: Totem of the Maelstrom (Enhancement's best).
 local RELIC_STEP = 4
 local RELIC_RANKING = {
     SHAMAN = {
-        Enhancement = { 272432 --[[Totem of the Storm (Maelstrom Weapon)]], 22395 --[[Totem of Rage]] },
-        Elemental = { 23199 --[[Totem of the Storm (Lightning Bolt)]], 228176 --[[Totem of Thunder]],
+        Enhancement = { 272432 --[[Totem of the Maelstrom]], 23199 --[[Totem of the Storm]],
+            22395 --[[Totem of Rage]] },
+        Elemental = { 23199 --[[Totem of the Storm]], 228176 --[[Totem of Thunder]],
             272433 --[[Burning Totem]], 249398 --[[Polished Driftwood Icon]] },
         Restoration = { 249398 --[[Polished Driftwood Icon]], 23200 --[[Totem of Sustaining]],
             272431 --[[Tidal Totem]] },
