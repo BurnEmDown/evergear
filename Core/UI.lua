@@ -1482,6 +1482,26 @@ local function SafeGetItemInfo(itemId)
     return nil
 end
 
+-- An item's rarity (0-5). Our data does not carry it, so it comes from the game's item cache,
+-- which has nothing for an item the client has not loaded yet. Once known it is remembered
+-- (and saved between sessions), so a window that lists the item again shows the right color
+-- at once instead of the neutral fallback until the game answers. Takes an id or a link.
+local function GetItemQuality(itemIdOrLink)
+    local itemId = type(itemIdOrLink) == "number" and itemIdOrLink or EverGear:GetItemIDFromLink(itemIdOrLink)
+    local data = itemId and EverGear.Items[itemId]
+    if data and data.quality then return data.quality end
+    local db = EverGearDB
+    local remembered = db and db.itemQuality and itemId and db.itemQuality[itemId]
+    if remembered then return remembered end
+    local _, _, live = SafeGetItemInfo(itemIdOrLink)
+    if live and itemId and db then
+        db.itemQuality = db.itemQuality or {}
+        db.itemQuality[itemId] = live
+    end
+    return live
+end
+EverGear.GetItemQuality = GetItemQuality
+
 local function SafeGetItemIcon(itemId)
     if C_Item and C_Item.GetItemIconByID then
         return C_Item.GetItemIconByID(itemId)
@@ -1521,6 +1541,7 @@ EverGear.UIHelpers = {
     SetIconTexture = SetIconTexture,
     GetQualityColor = GetQualityColor,
     SafeGetItemInfo = SafeGetItemInfo,
+    GetItemQuality = GetItemQuality,
     SafeGetItemIcon = SafeGetItemIcon,
     BuildItemLink = BuildItemLink,
     MakeModelTurnable = MakeModelTurnable,
@@ -1728,7 +1749,7 @@ function EverGear:ShowUpgradeDetail(slotToken)
             -- GET_ITEM_INFO_RECEIVED watcher near the end of this file
             -- re-runs this once the real data arrives, so it self-corrects
             -- in place instead of needing the panel closed and reopened.
-            local _, _, quality = SafeGetItemInfo(itemLink)
+            local quality = GetItemQuality(itemLink)
             local qr, qg, qb = GetQualityColor(quality)
             row.icon:SetBackdropBorderColor(qr, qg, qb, 1)
 

@@ -49,6 +49,8 @@ local function Check(item)
     end
     if record and record.stats then
         item.dataStats = item.dataStats or item.stats
+        -- The game just told us the rarity; no need to ask again later.
+        if record.quality and not item.quality then item.quality = record.quality end
         item.liveRecord = record
         item.stats = record.stats
         states[item.id] = "live"

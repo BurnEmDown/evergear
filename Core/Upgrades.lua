@@ -1391,11 +1391,7 @@ local function PassesFilterPanels(self, item, charDB, ignoreZone)
     if qualityFilter and next(qualityFilter) then
         local quality = item.quality
         if not quality then
-            local helpers = EverGear.UIHelpers
-            if helpers and helpers.SafeGetItemInfo then
-                local _, _, liveQuality = helpers.SafeGetItemInfo(item.id)
-                quality = liveQuality
-            end
+            quality = self.GetItemQuality and self.GetItemQuality(item.id)
         end
         if quality and qualityFilter[quality] == false then return false end
     end

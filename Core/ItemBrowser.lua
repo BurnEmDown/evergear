@@ -113,7 +113,7 @@ end
 local function Quality(itemId)
     local item = EverGear.Items[itemId] or (EverGear.HeldItems and EverGear.HeldItems[itemId])
     if item and item.quality then return item.quality end
-    local _, _, quality = H.SafeGetItemInfo(itemId)
+    local quality = H.GetItemQuality(itemId)
     return quality
 end
 
