@@ -20,6 +20,7 @@ EverGear = EverGear or {}
 
 local H = EverGear.UIHelpers
 local THEME = H.THEME
+local Theme = EverGear.Theme
 local mainFrame = EverGear.Frame
 
 local WINDOW_TOP = -64        -- where a tab's contents start, below the title and tabs
@@ -51,22 +52,17 @@ local function Refresh() EverGear:RefreshUI() end
 -- ===== The window =====
 
 local window = CreateFrame("Frame", "EverGearFiltersPanel", mainFrame, "BackdropTemplate")
-window:SetBackdrop({
-    bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
-    edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
-    tile = true, tileSize = 32, edgeSize = 32,
-    insets = { left = 11, right = 12, top = 12, bottom = 11 }
-})
+Theme.Window(window)
 window:SetPoint("TOPLEFT", mainFrame, "TOPRIGHT", 8, 0)
 window:Hide()
 
-local closeButton = CreateFrame("Button", nil, window, "UIPanelCloseButton")
-closeButton:SetPoint("TOPRIGHT", -2, -2)
+local closeButton = Theme.CloseButton(window)
+closeButton:SetPoint("TOPRIGHT", -16, -10)
 
-local title = window:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-title:SetPoint("TOP", 0, -14)
-title:SetText("Filters")
-title:SetTextColor(unpack(THEME.gold))
+local title = window:CreateFontString(nil, "OVERLAY")
+title:SetPoint("TOPLEFT", 20, -14)
+Theme.Heading(title, 16)   -- gives it its font; a font string needs one before any text
+title:SetText("FILTERS")
 
 local function Note(parent, text, template)
     local fs = parent:CreateFontString(nil, "OVERLAY", template or "GameFontDisableSmall")
@@ -96,6 +92,7 @@ local function Checkbox(parent, name, label, x, y, isOn, setOn, small)
         text:SetText(label)
         if small then text:SetFontObject("GameFontHighlightSmall") end
     end
+    Theme.StyleCheckbox(cb)
     cb.isOn = isOn
     cb:SetScript("OnClick", function(self)
         setOn(self:GetChecked() and true or false)
@@ -108,15 +105,11 @@ end
 local function SetEnabled(cb, enabled)
     if enabled then cb:Enable() else cb:Disable() end
     local text = cb:GetName() and _G[cb:GetName() .. "Text"]
-    if text then text:SetTextColor(enabled and 1 or 0.5, enabled and 1 or 0.5, enabled and 1 or 0.5) end
+    if text then text:SetTextColor(unpack(enabled and Theme.colors.text or Theme.colors.textDim)) end
 end
 
 local function SmallButton(parent, label, width, onClick)
-    local b = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
-    b:SetSize(width, 20)
-    b:SetText(label)
-    b:SetScript("OnClick", onClick)
-    return b
+    return Theme.Button(parent, label, width, onClick)
 end
 
 -- ===== Tabs =====
@@ -133,13 +126,13 @@ for i, key in ipairs(TAB_ORDER) do
     page:Hide()
     pages[key] = page
 
-    local tab = CreateFrame("Button", "EverGearFiltersTab" .. TAB_LABELS[key], window, "UIPanelButtonTemplate")
-    tab:SetSize(90, 22)
-    tab:SetPoint("TOPLEFT", 18 + (i - 1) * 94, -34)
-    tab:SetText(TAB_LABELS[key])
-    tab:SetScript("OnClick", function() EverGear:SelectFiltersTab(key) end)
+    local tab = Theme.Tab(window, "EverGearFiltersTab" .. TAB_LABELS[key], TAB_LABELS[key], 92, 24,
+        function() EverGear:SelectFiltersTab(key) end)
+    tab:SetPoint("TOPLEFT", 16 + (i - 1) * 94, -33)
     tabButtons[key] = tab
 end
+-- The line the tabs sit on; added after them so it draws under the tabs.
+Theme.TabStrip(window, -57)
 
 -- ===== Sources tab =====
 
@@ -180,8 +173,7 @@ y = y - ROW
 local pvpRankCheck = Checkbox(sourcesPage, "EverGearFilterPvPRank", "Only what my rank allows", 16 + INDENT, y + 2,
     function() return not Table("pvpFilter").ignoreRank end,
     function(on) Table("pvpFilter").ignoreRank = not on or nil end, true)
-Tooltip(pvpRankCheck, "Only what my rank allows", "Leave out items that need a higher PvP rank than you have. "
-    .. "Most PvP gear needs no rank; the weapons, cloaks, necks and insignias do.")
+Tooltip(pvpRankCheck, "Only what my rank allows", "Leave out items that need a higher PvP rank than you have.")
 table.insert(sourceChecks, pvpRankCheck)
 y = y - SUB_ROW
 local pvpRankText = Note(sourcesPage, "", "GameFontNormalSmall")
@@ -195,13 +187,7 @@ pvpRankSlider:SetOrientation("HORIZONTAL")
 pvpRankSlider:SetSize(150, 17)
 pvpRankSlider:SetPoint("TOPLEFT", 16 + INDENT + 6, y)
 pvpRankSlider:SetHitRectInsets(0, 0, -6, -6)
-pvpRankSlider:SetThumbTexture("Interface\\Buttons\\UI-SliderBar-Button-Horizontal")
-pvpRankSlider:SetBackdrop({
-    bgFile = "Interface\\Buttons\\UI-SliderBar-Background",
-    edgeFile = "Interface\\Buttons\\UI-SliderBar-Border",
-    tile = true, tileSize = 8, edgeSize = 8,
-    insets = { left = 3, right = 3, top = 6, bottom = 6 },
-})
+Theme.StyleSlider(pvpRankSlider)
 pvpRankSlider:SetMinMaxValues(0, 14)
 pvpRankSlider:SetValueStep(1)
 if pvpRankSlider.SetObeyStepOnDrag then pvpRankSlider:SetObeyStepOnDrag(true) end
@@ -289,13 +275,7 @@ y = y - LINE - 8
 local repBox = CreateFrame("Frame", "EverGearFiltersReputationList", sourcesPage, "BackdropTemplate")
 repBox:SetPoint("TOPLEFT", REP_BOX_LEFT, y)
 repBox:SetSize(REP_BOX_RIGHT - REP_BOX_LEFT, REP_ROWS * REP_ROW_HEIGHT + 2 * REP_PAD)
-repBox:SetBackdrop({
-    bgFile = "Interface\\Buttons\\WHITE8X8",
-    edgeFile = "Interface\\Buttons\\WHITE8X8",
-    edgeSize = 1,
-})
-repBox:SetBackdropColor(unpack(THEME.panelBg))
-repBox:SetBackdropBorderColor(unpack(THEME.panelBorder))
+Theme.Inset(repBox)
 local repListTop = -REP_PAD   -- inside the box
 
 local repScroll = CreateFrame("ScrollFrame", "EverGearFiltersReputationScroll", repBox, "FauxScrollFrameTemplate")
@@ -338,6 +318,7 @@ for i = 1, REP_ROWS do
     local rowY = repListTop - (i - 1) * REP_ROW_HEIGHT
     local check = CreateFrame("CheckButton", "EverGearFiltersReputationRow" .. i, repBox, "UICheckButtonTemplate")
     check:SetSize(20, 20)
+    Theme.StyleCheckbox(check)
     check:SetPoint("TOPLEFT", REP_PAD - 2, rowY + 1)
     -- Faction on the left, standing right-aligned; a long name is cut short
     -- rather than wrapping onto the next line.
@@ -383,7 +364,7 @@ local craftCheck = SourceCheck("craft", "Craft", COLUMN_2, WINDOW_TOP)
 Tooltip(craftCheck, "Craft", "Crafted items. Pick the professions below; for a profession you don't have, BoE Only "
     .. "keeps just the Bind on Equip items you could buy from other players.")
 local boeHeader = Note(sourcesPage, "BoE Only", "GameFontNormalSmall")
-boeHeader:SetTextColor(unpack(THEME.goldDim))
+boeHeader:SetTextColor(unpack(Theme.colors.heading))
 boeHeader:SetPoint("TOPRIGHT", sourcesPage, "TOPLEFT", COLUMN_2 + 226, WINDOW_TOP - ROW - 2)
 
 local professionChecks = {}
@@ -623,12 +604,13 @@ end
 local function ZoneHeader(text, x)
     local header = Note(zonesPage, text, "GameFontNormalSmall")
     header:SetPoint("TOPLEFT", x, ZONE_TOP_Y + 18)
-    header:SetTextColor(unpack(THEME.goldDim))
+    header:SetTextColor(unpack(Theme.colors.heading))
 end
 
 local function AddZoneCheckbox(zone, x, y)
     local cb = CreateFrame("CheckButton", nil, zonesPage, "UICheckButtonTemplate")
     cb:SetSize(22, 22)
+    Theme.StyleCheckbox(cb)
     cb:SetPoint("TOPLEFT", x, y)
     local label = cb:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     label:SetPoint("LEFT", cb, "RIGHT", 1, 1)
@@ -730,20 +712,53 @@ local function FilterZonesToLookaheadLevel()
     Refresh()
 end
 
+-- Splits a sorted list of places into two columns by continent: Kalimdor on the
+-- left, the Eastern Kingdoms on the right. Places on neither (or not in
+-- EverGear.ZONE_CONTINENTS) go under an "Elsewhere" heading at the bottom of
+-- the shorter column. Each column is a list of rows: a place name, or
+-- { heading = "..." }.
+local function ContinentColumns(list)
+    local left, right, other = {}, {}, {}
+    for _, zone in ipairs(list) do
+        local continent = EverGear.ZONE_CONTINENTS[zone]
+        table.insert(continent == "kalimdor" and left or (continent == "eastern" and right or other), zone)
+    end
+    if #other > 0 then
+        local shorter = #left <= #right and left or right
+        table.insert(shorter, { heading = "Elsewhere" })
+        for _, zone in ipairs(other) do table.insert(shorter, zone) end
+    end
+    return left, right
+end
+
+-- Draws one column of rows starting at x; returns how many rows it has.
+local function AddZoneColumn(rows, x)
+    for i, entry in ipairs(rows) do
+        local y = ZONE_TOP_Y - (i - 1) * ZONE_ROW_HEIGHT
+        if type(entry) == "table" then
+            local heading = Note(zonesPage, entry.heading, "GameFontNormalSmall")
+            heading:SetPoint("TOPLEFT", x + 4, y - 4)
+            heading:SetTextColor(unpack(Theme.colors.heading))
+        else
+            AddZoneCheckbox(entry, x, y)
+        end
+    end
+    return #rows
+end
+
 -- Built on first open (the item data isn't loaded yet when this file runs):
 -- the dungeons in two columns, the raids in a column of their own, then the zones
--- in two columns. Splitting them keeps the tab short.
+-- in two columns. In each pair of columns the left one is Kalimdor and the right
+-- one the Eastern Kingdoms (EverGear.ZONE_CONTINENTS).
 local function BuildZonesPage()
     if zoneButtons then return end
     local dungeons, zones, raids = EverGear.CollectSourceZones()
     local left = 16
-    local dungeonRows = math.ceil(#dungeons / 2)
-    ZoneHeader("Dungeons", left + 4)
-    for i, zone in ipairs(dungeons) do
-        local col = math.floor((i - 1) / dungeonRows)
-        local row = (i - 1) % dungeonRows
-        AddZoneCheckbox(zone, left + col * ZONE_DUNGEON_COL_WIDTH, ZONE_TOP_Y - row * ZONE_ROW_HEIGHT)
-    end
+    local dungeonsKal, dungeonsEast = ContinentColumns(dungeons)
+    ZoneHeader("Dungeons: Kalimdor", left + 4)
+    ZoneHeader("Dungeons: Eastern Kingdoms", left + ZONE_DUNGEON_COL_WIDTH + 4)
+    local dungeonRows = math.max(AddZoneColumn(dungeonsKal, left),
+        AddZoneColumn(dungeonsEast, left + ZONE_DUNGEON_COL_WIDTH))
     local raidLeft = left + 2 * ZONE_DUNGEON_COL_WIDTH
     local raidRows = 0
     if #raids > 0 then
@@ -754,13 +769,11 @@ local function BuildZonesPage()
         raidRows = #raids
     end
     local zoneLeft = raidLeft + ZONE_RAID_COL_WIDTH
-    local perColumn = math.ceil(#zones / 2)
-    ZoneHeader("Zones", zoneLeft + 4)
-    for i, zone in ipairs(zones) do
-        local col = math.floor((i - 1) / perColumn)
-        local row = (i - 1) % perColumn
-        AddZoneCheckbox(zone, zoneLeft + col * ZONE_ZONE_COL_WIDTH, ZONE_TOP_Y - row * ZONE_ROW_HEIGHT)
-    end
+    local zonesKal, zonesEast = ContinentColumns(zones)
+    ZoneHeader("Zones: Kalimdor", zoneLeft + 4)
+    ZoneHeader("Zones: Eastern Kingdoms", zoneLeft + ZONE_ZONE_COL_WIDTH + 4)
+    local perColumn = math.max(AddZoneColumn(zonesKal, zoneLeft),
+        AddZoneColumn(zonesEast, zoneLeft + ZONE_ZONE_COL_WIDTH))
     local rows = math.max(dungeonRows, raidRows, perColumn)
     local bottom = ZONE_TOP_Y - rows * ZONE_ROW_HEIGHT
 
@@ -834,7 +847,7 @@ function EverGear:SelectFiltersTab(tab)
     for key, page in pairs(pages) do
         page:SetShown(key == tab)
         local button = tabButtons[key]
-        if key == tab then button:LockHighlight() else button:UnlockHighlight() end
+        button:SetSelected(key == tab)
     end
     self:SyncFiltersWindow()
 end
@@ -892,7 +905,7 @@ end
 
 local button = CreateFrame("Button", "EverGearFiltersButton", mainFrame)
 button:SetSize(20, 20)
-button:SetPoint("TOPRIGHT", mainFrame, "TOPRIGHT", -16, -44)
+button:SetPoint("TOPRIGHT", mainFrame, "TOPRIGHT", -16, -(44 + (EverGear.HEADER_EXTRA or 0)))
 button:SetNormalTexture("Interface\\Icons\\INV_Misc_Gear_01")
 button:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
 button:SetScript("OnClick", function() EverGear:ToggleFiltersWindow() end)

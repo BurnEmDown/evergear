@@ -9,6 +9,8 @@
 ## SavedVariables: EverGearDB
 
 Core\Constants.lua
+Core\Theme.lua
+Core\PopupStyle.lua
 Core\SetBonuses.lua
 Core\Database.lua
 Core\Character.lua
@@ -92,6 +94,7 @@ Data\Items_LochModan.lua
 Data\Items_Darkshore.lua
 Data\Items_RedridgeMountains.lua
 Data\Items_Teldrassil.lua
+Data\Items_Darnassus.lua
 Data\Items_DunMorogh.lua
 Data\Items_TirisfalGlades.lua
 Data\Items_ZephrasIsle.lua

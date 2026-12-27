@@ -158,10 +158,10 @@ EverGear.SPEC_PROFILES = {
             -- A stat the source JSON omits is an explicit 0.
             stats = { STRENGTH = 2.2, AGILITY = 1.91, STAMINA = 0, INTELLECT = 0, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 16.65, rangedDpsWeight = 0, avgDamageWeight = 0, slowWeaponWeight = 50, rangedSpeedWeight = 0,
             secondary = {
-                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
+                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, RANGED_HIT_CHANCE = 0, WEAPON_DAMAGE_BONUS = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
                 SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
                 FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
-                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
+                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, HOLY_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 1, HIT_CHANCE = 51.6, DODGE_PARRY_REDUCTION = 15.88,
                 CRIT_CHANCE = 34.81, HASTE = 10.24, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
                 BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
@@ -174,10 +174,10 @@ EverGear.SPEC_PROFILES = {
             -- A stat the source JSON omits is an explicit 0.
             stats = { STRENGTH = 2.2, AGILITY = 1.98, STAMINA = 0, INTELLECT = 0, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 10.5, rangedDpsWeight = 0, avgDamageWeight = 0, slowWeaponWeight = 50, rangedSpeedWeight = 0,
             secondary = {
-                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
+                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, RANGED_HIT_CHANCE = 0, WEAPON_DAMAGE_BONUS = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
                 SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
                 FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
-                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
+                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, HOLY_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 1, HIT_CHANCE = 17.64, DODGE_PARRY_REDUCTION = 24.22,
                 CRIT_CHANCE = 35.24, HASTE = 18.75, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
                 BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
@@ -195,10 +195,10 @@ EverGear.SPEC_PROFILES = {
                     profile = {
                         stats = { STRENGTH = 0.02, AGILITY = 0.91, STAMINA = 1, INTELLECT = 0, SPIRIT = 0 }, armorWeight = 0.05, dpsWeight = 0, rangedDpsWeight = 0, avgDamageWeight = 0, slowWeaponWeight = 0, rangedSpeedWeight = 0,
                         secondary = {
-                            SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
+                            SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, RANGED_HIT_CHANCE = 0, WEAPON_DAMAGE_BONUS = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
                             SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
                             FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
-                            FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
+                            FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, HOLY_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                             SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 0, HIT_CHANCE = 0, DODGE_PARRY_REDUCTION = 0,
                             CRIT_CHANCE = 0, HASTE = 0, ARMOR_PENETRATION = 0, DODGE_CHANCE = 16.29, PARRY_CHANCE = 16.29,
                             BLOCK_CHANCE = 0, BLOCK_VALUE = 0.43, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
@@ -213,10 +213,10 @@ EverGear.SPEC_PROFILES = {
                     profile = {
                         stats = { STRENGTH = 2, AGILITY = 1.05, STAMINA = 0, INTELLECT = 0, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 7.5, rangedDpsWeight = 0, avgDamageWeight = 0, slowWeaponWeight = 0, rangedSpeedWeight = 0,
                         secondary = {
-                            SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
+                            SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, RANGED_HIT_CHANCE = 0, WEAPON_DAMAGE_BONUS = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
                             SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
                             FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
-                            FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
+                            FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, HOLY_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                             SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 1, HIT_CHANCE = 27, DODGE_PARRY_REDUCTION = 0,
                             CRIT_CHANCE = 22, HASTE = 0, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 7.47,
                             BLOCK_CHANCE = 0, BLOCK_VALUE = 0.9, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
@@ -237,7 +237,7 @@ EverGear.SPEC_PROFILES = {
                 SPELL_HEALING = 1, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 20, SPELL_HASTE = 0, MANA_REGEN = 0.06,
                 SPELL_PENETRATION = 0, SPELL_DAMAGE = 1, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
                 FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
-                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
+                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, HOLY_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 0, HIT_CHANCE = 0, DODGE_PARRY_REDUCTION = 0,
                 CRIT_CHANCE = 20, HASTE = 0, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
                 BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
@@ -250,7 +250,7 @@ EverGear.SPEC_PROFILES = {
             secondary = {
                 -- Caster-exclusive stats -- 0 for this melee/physical role, except
                 -- spell damage (Holy Shield, Consecration and Seal threat)
-                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0,
+                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, RANGED_HIT_CHANCE = 0, WEAPON_DAMAGE_BONUS = 0,
                 SPELL_HASTE = 0, MANA_REGEN = 0, SPELL_PENETRATION = 0, SPELL_DAMAGE = 1.2,
                 FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0, FROST_DAMAGE = 0,
                 NATURE_DAMAGE = 0,
@@ -271,10 +271,10 @@ EverGear.SPEC_PROFILES = {
             -- A stat the source JSON omits is an explicit 0.
             stats = { STRENGTH = 2.4, AGILITY = 1.91, STAMINA = 0, INTELLECT = 1.48, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 14.14, rangedDpsWeight = 0, avgDamageWeight = 0, slowWeaponWeight = 50, rangedSpeedWeight = 0,
             secondary = {
-                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
+                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, RANGED_HIT_CHANCE = 0, WEAPON_DAMAGE_BONUS = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
                 SPELL_PENETRATION = 0, SPELL_DAMAGE = 1.95, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
                 FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
-                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
+                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, HOLY_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 1, HIT_CHANCE = 8.9, DODGE_PARRY_REDUCTION = 54.42,
                 CRIT_CHANCE = 38.07, HASTE = 36.14, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
                 BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
@@ -289,10 +289,10 @@ EverGear.SPEC_PROFILES = {
             -- A stat the source JSON omits is an explicit 0.
             stats = { STRENGTH = 0, AGILITY = 2.94, STAMINA = 0, INTELLECT = 1.88, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 0, rangedDpsWeight = 9.68, avgDamageWeight = 0, slowWeaponWeight = 0, rangedSpeedWeight = 100,
             secondary = {
-                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
+                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, RANGED_HIT_CHANCE = 0, WEAPON_DAMAGE_BONUS = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
                 SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
                 FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
-                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
+                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, HOLY_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 1, HIT_CHANCE = 37.06, DODGE_PARRY_REDUCTION = 0,
                 CRIT_CHANCE = 35.82, HASTE = 22.06, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
                 BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
@@ -305,10 +305,10 @@ EverGear.SPEC_PROFILES = {
             -- A stat the source JSON omits is an explicit 0.
             stats = { STRENGTH = 0, AGILITY = 2.94, STAMINA = 0, INTELLECT = 1.88, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 0, rangedDpsWeight = 9.68, avgDamageWeight = 0, slowWeaponWeight = 0, rangedSpeedWeight = 100,
             secondary = {
-                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
+                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, RANGED_HIT_CHANCE = 0, WEAPON_DAMAGE_BONUS = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
                 SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
                 FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
-                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
+                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, HOLY_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 1, HIT_CHANCE = 37.06, DODGE_PARRY_REDUCTION = 0,
                 CRIT_CHANCE = 35.82, HASTE = 22.06, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
                 BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
@@ -323,12 +323,12 @@ EverGear.SPEC_PROFILES = {
                 -- omitted is an explicit 0 here (confirmed convention), not a
                 -- mechanically-rescaled placeholder -- this is a pure-DPS EP
                 -- metric, not a survivability-aware one.
-                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0,
+                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, RANGED_HIT_CHANCE = 0, WEAPON_DAMAGE_BONUS = 0,
                 SPELL_HASTE = 0, MANA_REGEN = 0, SPELL_PENETRATION = 0, SPELL_DAMAGE = 0,
                 FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0, FROST_DAMAGE = 0,
                 NATURE_DAMAGE = 0,
                 ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0, FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0,
-                SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0, SPELL_DAMAGE_REDUCTION = 0,
+                SHADOW_RESISTANCE = 0, HOLY_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0, SPELL_DAMAGE_REDUCTION = 0,
                 -- HASTE here stands in for sixtyupgrades' "rangedSpeed" --
                 -- confirmed to mean the Haste stat, not the weapon's own
                 -- base speed (already fully captured by dpsWeight/WEAPON_DPS).
@@ -347,10 +347,10 @@ EverGear.SPEC_PROFILES = {
             -- A stat the source JSON omits is an explicit 0.
             stats = { STRENGTH = 1.1, AGILITY = 1.96, STAMINA = 0, INTELLECT = 0, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 7.34, rangedDpsWeight = 0, avgDamageWeight = 9.61, slowWeaponWeight = 50, rangedSpeedWeight = 0,
             secondary = {
-                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
+                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, RANGED_HIT_CHANCE = 0, WEAPON_DAMAGE_BONUS = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
                 SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
                 FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
-                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
+                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, HOLY_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 1, HIT_CHANCE = 20.25, DODGE_PARRY_REDUCTION = 25.62,
                 CRIT_CHANCE = 26.53, HASTE = 14.78, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
                 BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
@@ -363,10 +363,10 @@ EverGear.SPEC_PROFILES = {
             -- A stat the source JSON omits is an explicit 0.
             stats = { STRENGTH = 1.1, AGILITY = 1.89, STAMINA = 0, INTELLECT = 0, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 10.1, rangedDpsWeight = 0, avgDamageWeight = 7.71, slowWeaponWeight = 50, rangedSpeedWeight = 0,
             secondary = {
-                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
+                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, RANGED_HIT_CHANCE = 0, WEAPON_DAMAGE_BONUS = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
                 SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
                 FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
-                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
+                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, HOLY_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 1, HIT_CHANCE = 18.86, DODGE_PARRY_REDUCTION = 22.3,
                 CRIT_CHANCE = 21.96, HASTE = 12.38, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
                 BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
@@ -379,10 +379,10 @@ EverGear.SPEC_PROFILES = {
             -- A stat the source JSON omits is an explicit 0.
             stats = { STRENGTH = 1.1, AGILITY = 1.87, STAMINA = 0, INTELLECT = 0, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 8.19, rangedDpsWeight = 0, avgDamageWeight = 8.07, slowWeaponWeight = 50, rangedSpeedWeight = 0,
             secondary = {
-                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
+                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, RANGED_HIT_CHANCE = 0, WEAPON_DAMAGE_BONUS = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
                 SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
                 FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
-                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
+                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, HOLY_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 1, HIT_CHANCE = 16.11, DODGE_PARRY_REDUCTION = 23.05,
                 CRIT_CHANCE = 21.82, HASTE = 13.58, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
                 BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
@@ -400,7 +400,7 @@ EverGear.SPEC_PROFILES = {
                 SPELL_HEALING = 1, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 9.94, SPELL_HASTE = 1.38,
                 MANA_REGEN = 0, SPELL_PENETRATION = 0, SPELL_DAMAGE = 1, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0,
                 ARCANE_DAMAGE = 0, FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
-                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
+                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, HOLY_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 0, HIT_CHANCE = 0, DODGE_PARRY_REDUCTION = 0,
                 CRIT_CHANCE = 9.94, HASTE = 1.38, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
                 BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
@@ -416,7 +416,7 @@ EverGear.SPEC_PROFILES = {
                 SPELL_HEALING = 1, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 9.94, SPELL_HASTE = 1.38,
                 MANA_REGEN = 0, SPELL_PENETRATION = 0, SPELL_DAMAGE = 1, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0,
                 ARCANE_DAMAGE = 0, FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
-                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
+                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, HOLY_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 0, HIT_CHANCE = 0, DODGE_PARRY_REDUCTION = 0,
                 CRIT_CHANCE = 9.94, HASTE = 1.38, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
                 BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
@@ -432,7 +432,7 @@ EverGear.SPEC_PROFILES = {
                 SPELL_HEALING = 0, SPELL_HIT_CHANCE = 12.28, SPELL_CRIT_CHANCE = 13.91, SPELL_HASTE = 0.94,
                 MANA_REGEN = 0, SPELL_PENETRATION = 2.5, SPELL_DAMAGE = 1, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 1,
                 ARCANE_DAMAGE = 0, FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
-                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
+                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, HOLY_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 0, HIT_CHANCE = 12.28, DODGE_PARRY_REDUCTION = 0,
                 CRIT_CHANCE = 13.91, HASTE = 0.94, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
                 BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
@@ -450,7 +450,7 @@ EverGear.SPEC_PROFILES = {
                 SPELL_HEALING = 0, SPELL_HIT_CHANCE = 14.99, SPELL_CRIT_CHANCE = 10.72, SPELL_HASTE = 10.65,
                 MANA_REGEN = 0, SPELL_PENETRATION = 2.28, SPELL_DAMAGE = 1, FIRE_DAMAGE = 0.12, SHADOW_DAMAGE = 0,
                 ARCANE_DAMAGE = 0, FROST_DAMAGE = 0, NATURE_DAMAGE = 0.88, ARCANE_RESISTANCE = 0,
-                FIRE_RESISTANCE = 0, FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0,
+                FIRE_RESISTANCE = 0, FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, HOLY_RESISTANCE = 0,
                 MOVEMENT_IMPAIRING_REDUCTION = 0, SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 0, HIT_CHANCE = 14.99,
                 DODGE_PARRY_REDUCTION = 0, CRIT_CHANCE = 10.72, HASTE = 10.65, ARMOR_PENETRATION = 0,
                 DODGE_CHANCE = 0, PARRY_CHANCE = 0, BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0,
@@ -464,10 +464,10 @@ EverGear.SPEC_PROFILES = {
             -- A stat the source JSON omits is an explicit 0.
             stats = { STRENGTH = 2.2, AGILITY = 1.66, STAMINA = 0, INTELLECT = 2.24, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 14.42, rangedDpsWeight = 0, avgDamageWeight = 0, slowWeaponWeight = 50, rangedSpeedWeight = 0,
             secondary = {
-                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
+                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, RANGED_HIT_CHANCE = 0, WEAPON_DAMAGE_BONUS = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
                 SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
                 FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
-                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
+                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, HOLY_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 1, HIT_CHANCE = 23.82, DODGE_PARRY_REDUCTION = 51.28,
                 CRIT_CHANCE = 40.25, HASTE = 24.58, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
                 BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
@@ -483,7 +483,7 @@ EverGear.SPEC_PROFILES = {
                 SPELL_HEALING = 1, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 10, SPELL_HASTE = 12, MANA_REGEN = 0.07,
                 SPELL_PENETRATION = 0, SPELL_DAMAGE = 1, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
                 FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
-                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
+                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, HOLY_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 0, HIT_CHANCE = 0, DODGE_PARRY_REDUCTION = 0,
                 CRIT_CHANCE = 10, HASTE = 12, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
                 BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
@@ -501,7 +501,7 @@ EverGear.SPEC_PROFILES = {
                 SPELL_HEALING = 0, SPELL_HIT_CHANCE = 14.21, SPELL_CRIT_CHANCE = 9, SPELL_HASTE = 22.6,
                 MANA_REGEN = 0.02, SPELL_PENETRATION = 2.58, SPELL_DAMAGE = 1, FIRE_DAMAGE = 0.11, SHADOW_DAMAGE = 0,
                 ARCANE_DAMAGE = 0.89, FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0,
-                FIRE_RESISTANCE = 0, FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0,
+                FIRE_RESISTANCE = 0, FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, HOLY_RESISTANCE = 0,
                 MOVEMENT_IMPAIRING_REDUCTION = 0, SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 0, HIT_CHANCE = 14.21,
                 DODGE_PARRY_REDUCTION = 0, CRIT_CHANCE = 9, HASTE = 22.6, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0,
                 PARRY_CHANCE = 0, BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
@@ -517,7 +517,7 @@ EverGear.SPEC_PROFILES = {
                 SPELL_HEALING = 0, SPELL_HIT_CHANCE = 15.1, SPELL_CRIT_CHANCE = 12.06, SPELL_HASTE = 10.14,
                 MANA_REGEN = 0.01, SPELL_PENETRATION = 2.23, SPELL_DAMAGE = 1, FIRE_DAMAGE = 0.88, SHADOW_DAMAGE = 0,
                 ARCANE_DAMAGE = 0.12, FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0,
-                FIRE_RESISTANCE = 0, FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0,
+                FIRE_RESISTANCE = 0, FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, HOLY_RESISTANCE = 0,
                 MOVEMENT_IMPAIRING_REDUCTION = 0, SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 0, HIT_CHANCE = 15.1,
                 DODGE_PARRY_REDUCTION = 0, CRIT_CHANCE = 12.06, HASTE = 10.14, ARMOR_PENETRATION = 0,
                 DODGE_CHANCE = 0, PARRY_CHANCE = 0, BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0,
@@ -534,7 +534,7 @@ EverGear.SPEC_PROFILES = {
                 SPELL_HEALING = 0, SPELL_HIT_CHANCE = 14.93, SPELL_CRIT_CHANCE = 9.62, SPELL_HASTE = 10.74,
                 MANA_REGEN = 0.01, SPELL_PENETRATION = 2.18, SPELL_DAMAGE = 1, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0,
                 ARCANE_DAMAGE = 0, FROST_DAMAGE = 1, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
-                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
+                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, HOLY_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 0, HIT_CHANCE = 14.93, DODGE_PARRY_REDUCTION = 0,
                 CRIT_CHANCE = 9.62, HASTE = 10.74, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
                 BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
@@ -552,7 +552,7 @@ EverGear.SPEC_PROFILES = {
                 SPELL_HEALING = 0, SPELL_HIT_CHANCE = 6.4, SPELL_CRIT_CHANCE = 9.79, SPELL_HASTE = 3.66,
                 MANA_REGEN = 0, SPELL_PENETRATION = 0.19, SPELL_DAMAGE = 1, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 1,
                 ARCANE_DAMAGE = 0, FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
-                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
+                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, HOLY_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 0, HIT_CHANCE = 6.4, DODGE_PARRY_REDUCTION = 0,
                 CRIT_CHANCE = 9.79, HASTE = 3.66, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
                 BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
@@ -568,7 +568,7 @@ EverGear.SPEC_PROFILES = {
                 SPELL_HEALING = 0, SPELL_HIT_CHANCE = 11.86, SPELL_CRIT_CHANCE = 9.76, SPELL_HASTE = 8.18,
                 MANA_REGEN = 0, SPELL_PENETRATION = 1.2, SPELL_DAMAGE = 1, FIRE_DAMAGE = 0.17, SHADOW_DAMAGE = 0.81,
                 ARCANE_DAMAGE = 0, FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
-                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
+                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, HOLY_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 0, HIT_CHANCE = 11.86, DODGE_PARRY_REDUCTION = 0,
                 CRIT_CHANCE = 9.76, HASTE = 8.18, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
                 BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
@@ -584,7 +584,7 @@ EverGear.SPEC_PROFILES = {
                 SPELL_HEALING = 0, SPELL_HIT_CHANCE = 10.68, SPELL_CRIT_CHANCE = 9.66, SPELL_HASTE = 7.24,
                 MANA_REGEN = 0, SPELL_PENETRATION = 1.37, SPELL_DAMAGE = 1, FIRE_DAMAGE = 0.64, SHADOW_DAMAGE = 0.34,
                 ARCANE_DAMAGE = 0, FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
-                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
+                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, HOLY_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 0, HIT_CHANCE = 10.68, DODGE_PARRY_REDUCTION = 0,
                 CRIT_CHANCE = 9.66, HASTE = 7.24, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
                 BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
@@ -602,7 +602,7 @@ EverGear.SPEC_PROFILES = {
                 SPELL_HEALING = 0, SPELL_HIT_CHANCE = 11.5, SPELL_CRIT_CHANCE = 10.08, SPELL_HASTE = 10,
                 MANA_REGEN = 0, SPELL_PENETRATION = 1.92, SPELL_DAMAGE = 1, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0,
                 ARCANE_DAMAGE = 0.62, FROST_DAMAGE = 0, NATURE_DAMAGE = 0.38, ARCANE_RESISTANCE = 0,
-                FIRE_RESISTANCE = 0, FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0,
+                FIRE_RESISTANCE = 0, FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, HOLY_RESISTANCE = 0,
                 MOVEMENT_IMPAIRING_REDUCTION = 0, SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 0, HIT_CHANCE = 11.5,
                 DODGE_PARRY_REDUCTION = 0, CRIT_CHANCE = 10.08, HASTE = 10, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0,
                 PARRY_CHANCE = 0, BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
@@ -615,10 +615,10 @@ EverGear.SPEC_PROFILES = {
             -- A stat the source JSON omits is an explicit 0.
             stats = { STRENGTH = 2.434, AGILITY = 2.684, STAMINA = 0, INTELLECT = 0, SPIRIT = 0 }, armorWeight = 0, dpsWeight = 8.779, rangedDpsWeight = 0, avgDamageWeight = 7.635, slowWeaponWeight = 0, rangedSpeedWeight = 0,
             secondary = {
-                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
+                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, RANGED_HIT_CHANCE = 0, WEAPON_DAMAGE_BONUS = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
                 SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
                 FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
-                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
+                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, HOLY_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 1, HIT_CHANCE = 21.361, DODGE_PARRY_REDUCTION = 20.098,
                 CRIT_CHANCE = 29.016, HASTE = 16.111, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
                 BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
@@ -631,10 +631,10 @@ EverGear.SPEC_PROFILES = {
             -- A stat the source JSON omits is an explicit 0.
             stats = { STRENGTH = 0.485, AGILITY = 0.432, STAMINA = 1, INTELLECT = 0, SPIRIT = 0 }, armorWeight = 0.173, dpsWeight = 3.084, rangedDpsWeight = 0, avgDamageWeight = 1.363, slowWeaponWeight = 0, rangedSpeedWeight = 0,
             secondary = {
-                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
+                SPELL_HEALING = 0, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 0, RANGED_HIT_CHANCE = 0, WEAPON_DAMAGE_BONUS = 0, SPELL_HASTE = 0, MANA_REGEN = 0,
                 SPELL_PENETRATION = 0, SPELL_DAMAGE = 0, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
                 FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
-                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
+                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, HOLY_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 0.22, HIT_CHANCE = 6.858, DODGE_PARRY_REDUCTION = 17.707,
                 CRIT_CHANCE = 5.071, HASTE = 3.57, ARMOR_PENETRATION = 0, DODGE_CHANCE = 1.285, PARRY_CHANCE = 0,
                 BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
@@ -650,7 +650,7 @@ EverGear.SPEC_PROFILES = {
                 SPELL_HEALING = 1, SPELL_HIT_CHANCE = 0, SPELL_CRIT_CHANCE = 10, SPELL_HASTE = 0, MANA_REGEN = 0.02,
                 SPELL_PENETRATION = 0, SPELL_DAMAGE = 1, FIRE_DAMAGE = 0, SHADOW_DAMAGE = 0, ARCANE_DAMAGE = 0,
                 FROST_DAMAGE = 0, NATURE_DAMAGE = 0, ARCANE_RESISTANCE = 0, FIRE_RESISTANCE = 0,
-                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
+                FROST_RESISTANCE = 0, NATURE_RESISTANCE = 0, SHADOW_RESISTANCE = 0, HOLY_RESISTANCE = 0, MOVEMENT_IMPAIRING_REDUCTION = 0,
                 SPELL_DAMAGE_REDUCTION = 0, ATTACK_POWER = 0, HIT_CHANCE = 0, DODGE_PARRY_REDUCTION = 0,
                 CRIT_CHANCE = 10, HASTE = 0, ARMOR_PENETRATION = 0, DODGE_CHANCE = 0, PARRY_CHANCE = 0,
                 BLOCK_CHANCE = 0, BLOCK_VALUE = 0, PHYSICAL_DAMAGE = 0, ATTACK_POWER_VS_BEASTS = 0,
@@ -741,6 +741,24 @@ end
 -- skewed its score under every melee/tank profile that hadn't explicitly
 -- zeroed those keys.
 local function StatWeight(profile, statName)
+    -- Ranged-only hit counts like plain Hit for any spec that values ranged weapons
+    -- (hunters); everyone else leaves it at 0. An estimate, not from data -- tune freely.
+    -- "+N Weapon Damage" adds N to every swing. Attack Power adds AP/14 DPS, i.e. AP/14 x
+    -- speed per swing, so one point equals 14/speed AP. Priced as that many AP points at an
+    -- assumed typical weapon speed of 2.6 (the real speed depends on the weapon worn) --
+    -- an estimate; only for specs that value melee weapon DPS.
+    if statName == "WEAPON_DAMAGE_BONUS" then
+        if (profile.dpsWeight or 0) > 0 and profile.secondary then
+            return (profile.secondary.ATTACK_POWER or 0) * 14 / 2.6
+        end
+        return 0
+    end
+    if statName == "RANGED_HIT_CHANCE" then
+        if (profile.rangedDpsWeight or 0) > 0 and profile.secondary then
+            return profile.secondary.HIT_CHANCE or 0
+        end
+        return 0
+    end
     if profile.stats[statName] then
         return profile.stats[statName]
     elseif profile.secondary[statName] then
@@ -763,6 +781,98 @@ local function ParsedEquipText(text)
     return parsed
 end
 
+-- Parsed "Equip:" text keys that count towards the score. Only these: other raw lines also
+-- parse, and scoring them would change existing items' scores.
+local SCORED_EQUIP_KEYS = {
+    DODGE_PARRY_REDUCTION = true, SPELL_CRIT_CHANCE = true,
+    RANGED_HIT_CHANCE = true, WEAPON_DAMAGE_BONUS = true,
+}
+
+-- Relics (totems, librams, idols) have only text effects ("Increases the duration of your Flame
+-- Shock ability by 3 sec"), which the stat scoring cannot weigh: they all scored 0 and none was
+-- ever suggested. They are scored per spec instead, from a best-in-slot ordering: { item id,
+-- score } entries, best first. Equal scores are ties; a score of 1 or more still beats having no
+-- relic at all. A relic not listed for the spec scores 0 and is not suggested for it.
+local RELIC_RANKING = {
+    SHAMAN = {
+        Enhancement = {
+            { 272432, 14 } --[[Totem of the Maelstrom]], { 22395, 10 } --[[Totem of Rage]],
+            { 278440, 6 } --[[Totem of The Undergrove]], { 278963, 6 } --[[Totem of Elders]],
+            { 263412, 4 } --[[Totem of Charged Flames]], { 249443, 2 } --[[Totem of Ancestral Protection]],
+        },
+        Elemental = {
+            { 23199, 16 } --[[Totem of the Storm]], { 228176, 14 } --[[Totem of Thunder]],
+            { 272433, 12 } --[[Burning Totem]], { 249398, 10 } --[[Polished Driftwood Icon]],
+            { 278440, 6 } --[[Totem of The Undergrove]], { 278963, 6 } --[[Totem of Elders]],
+            { 263412, 4 } --[[Totem of Charged Flames]], { 249443, 2 } --[[Totem of Ancestral Protection]],
+        },
+        Restoration = {
+            { 249398, 10 } --[[Polished Driftwood Icon]], { 23200, 8 } --[[Totem of Sustaining]],
+            { 272431, 6 } --[[Tidal Totem]], { 279249, 4 } --[[Totem of Urgency]],
+            { 249443, 2 } --[[Totem of Ancestral Protection]],
+        },
+    },
+    PALADIN = {
+        -- Sentinel's Libram, Libram of the Wild Sky and Libram of Hope share the lowest score.
+        Protection = {
+            { 23203, 10 } --[[Libram of Fervor]], { 272435, 8 } --[[Libram of Law]],
+            { 279247, 6 } --[[Steadfast Libram]], { 249397, 4 } --[[Tenets of the Silver Hand (best against undead)]],
+            { 249442, 3 } --[[Libram of Invocation]],
+            { 272434, 2 } --[[Sentinel's Libram]], { 278278, 2 } --[[Libram of the Wild Sky]],
+            { 22401, 2 } --[[Libram of Hope]],
+        },
+        Retribution = {
+            { 23203, 10 } --[[Libram of Fervor]], { 272435, 8 } --[[Libram of Law]],
+            { 279248, 6 } --[[Libram of Infusion]], { 249442, 3 } --[[Libram of Invocation]],
+            { 272434, 2 } --[[Sentinel's Libram]], { 278278, 2 } --[[Libram of the Wild Sky]],
+            { 22401, 2 } --[[Libram of Hope]],
+        },
+        Holy = {
+            { 272436, 10 } --[[Libram of Economy]], { 279248, 8 } --[[Libram of Infusion]],
+            { 228175, 6 } --[[Libram of Holy Alacrity]], { 23201, 4 } --[[Libram of Divinity]],
+            { 22400, 2 } --[[Libram of Truth]],
+        },
+    },
+    DRUID = {
+        -- The Idol of the Wild Court is "not far behind" the Swarming Idol.
+        Balance = {
+            { 272430, 14 } --[[Swarming Idol]], { 278460, 12 } --[[Idol of the Wild Court]],
+            { 23197, 8 } --[[Idol of the Moon]], { 249441, 4 } --[[Talons of Wrath]],
+        },
+        Restoration = {
+            { 279250, 20 } --[[Idol of Swiftness]], { 272429, 16 } --[[Idol of Synthesis]],
+            { 249396, 12 } --[[Mystic Mushroom]], { 22398, 8 } --[[Idol of Rejuvenation]],
+            { 249441, 4 } --[[Talons of Wrath]],
+        },
+        ["Feral (DPS)"] = {
+            { 220606, 10 } --[[Idol of the Dream]], { 22397, 8 } --[[Idol of Ferocity]],
+            { 278969, 6 } --[[Idol of Primal Attraction]], { 272427, 4 } --[[Howling Idol]],
+            { 263411, 2 } --[[Idol of Shifting Tides]],
+        },
+        ["Feral (Tank)"] = {
+            { 23198, 8 } --[[Idol of Brutality]], { 272428, 6 } --[[Enraged Idol]],
+            { 279251, 4 } --[[Idol of the Ursine Twins]], { 263411, 2 } --[[Idol of Shifting Tides]],
+        },
+    },
+}
+local relicScores = {}  -- class -> spec -> itemId -> score, built on first use
+
+local function RelicScore(classToken, specName, itemId)
+    if not (itemId and classToken) then return 0 end
+    local byClass = relicScores[classToken]
+    if not byClass then
+        byClass = {}
+        for spec, list in pairs(RELIC_RANKING[classToken] or {}) do
+            local scores = {}
+            for _, entry in ipairs(list) do scores[entry[1]] = entry[2] end
+            byClass[spec] = scores
+        end
+        relicScores[classToken] = byClass
+    end
+    local scores = byClass[specName]
+    return scores and scores[itemId] or 0
+end
+
 local function ScoreItem(stats, profile, armorValue, dps, isRanged)
     local score = 0
 
@@ -771,7 +881,7 @@ local function ScoreItem(stats, profile, armorValue, dps, isRanged)
             local parsed = ParsedEquipText(value)
             if parsed then
                 for _, kv in ipairs(parsed) do
-                    if kv[1] == "DODGE_PARRY_REDUCTION" then
+                    if SCORED_EQUIP_KEYS[kv[1]] then
                         score = score + kv[2] * StatWeight(profile, kv[1])
                     end
                 end
@@ -852,7 +962,15 @@ end
 -- a piece that completes a threshold adds that bonus; taking off a piece of a set
 -- loses the bonus it gave. Only bonuses that are plain stats count (see
 -- EverGear.ParseBonusText). Returns the EP difference and a short note for the tooltip.
+local NO_SET_NOTES = {}  -- shared; the notes are only read
+
 local function SetBonusDelta(self, profile, worn, equippedName, equippedId, candidate)
+    -- Most items belong to no set: leave before building anything. This runs for every
+    -- candidate item of a slot on every refresh.
+    local equippedEntry = equippedName and self:GetItemSet(equippedName, equippedId)
+    local candidateEntry = (not worn[candidate.name]) and self:GetItemSet(candidate.name, candidate.id) or nil
+    if not equippedEntry and not candidateEntry then return 0, NO_SET_NOTES end
+
     local changes = {}  -- set name -> { variant, before, after }
     local function Change(entry, step)
         if not entry then return end
@@ -864,8 +982,8 @@ local function SetBonusDelta(self, profile, worn, equippedName, equippedId, cand
         end
         c.after = c.after + step
     end
-    if equippedName then Change(self:GetItemSet(equippedName, equippedId), -1) end
-    if not worn[candidate.name] then Change(self:GetItemSet(candidate.name, candidate.id), 1) end
+    Change(equippedEntry, -1)
+    Change(candidateEntry, 1)
 
     local delta, notes = 0, {}
     for _, c in pairs(changes) do
@@ -928,6 +1046,14 @@ local function ScanWeaponRangeFromLink(itemLink)
                 local spd = text:match("^Speed ([%d%.]+)$")
                 if spd then speed = tonumber(spd) end
             end
+        end
+        -- The weapon speed is in the tooltip's right-hand column ("1 - 3 Damage" on the left,
+        -- "Speed 1.90" on the right), so reading only the left column never found it.
+        if not speed then
+            local rightLine = _G["EverGear_ScanTooltipTextRight" .. i]
+            local rightText = rightLine and rightLine:GetText()
+            local spd = rightText and rightText:match("^Speed ([%d%.]+)$")
+            if spd then speed = tonumber(spd) end
         end
     end
     return damageText, speed
@@ -1141,8 +1267,14 @@ function EverGear:IsWeaponFilterKeyUsable(filterKey, classToken)
     return whitelist ~= nil and whitelist[baseType] == true
 end
 
+-- Tools that go in a weapon slot but have nothing to do with combat (mining pick, skinning
+-- knife-style tools, fishing poles...). "tool" is one catch-all type for all of them, and
+-- they are never suggested as an upgrade to anyone.
+local NON_COMBAT_WEAPON_TYPES = { tool = true, ["fishing pole"] = true }
+
 local function IsWeaponTypeAllowed(item, classToken)
     if not item.weaponType then return true end  -- not a weapon/shield
+    if NON_COMBAT_WEAPON_TYPES[item.weaponType] then return false end
     local oneHandOnly = CLASS_ONE_HAND_ONLY[classToken]
     if item.isTwoHand and oneHandOnly and oneHandOnly[item.weaponType] then return false end
     if item.weaponType == "shield" then
@@ -1172,7 +1304,7 @@ end
 local WEAPON_SUBCLASS_TYPES = {
     [0] = "axe", [1] = "axe", [2] = "bow", [3] = "gun", [4] = "mace", [5] = "mace",
     [6] = "polearm", [7] = "sword", [8] = "sword", [10] = "staff", [13] = "fist weapon",
-    [15] = "dagger", [16] = "thrown", [18] = "crossbow", [19] = "wand",
+    [14] = "tool", [15] = "dagger", [16] = "thrown", [18] = "crossbow", [19] = "wand", [20] = "fishing pole",
 }
 local ARMOR_SUBCLASS_TYPES = { [1] = "Cloth", [2] = "Leather", [3] = "Mail", [4] = "Plate" }
 -- Armor subclasses: 9 (Totems) and 11 (Relic) are both the Shaman's "Relic" type.
@@ -1341,7 +1473,7 @@ function EverGear:GetPlayerStanding(factionId)
     return tonumber(standingId) or 4
 end
 
-local function PassesFilterPanels(self, item, charDB, ignoreZone)
+local function PassesFilterPanels(self, item, charDB, ignoreZone, playerInfo)
     -- Unconfirmed items: one the game doesn't have is never suggested; one it
     -- has is a normal item (LiveItems.lua); one it hasn't answered for yet
     -- follows "Show unconfirmed items".
@@ -1360,11 +1492,7 @@ local function PassesFilterPanels(self, item, charDB, ignoreZone)
     if qualityFilter and next(qualityFilter) then
         local quality = item.quality
         if not quality then
-            local helpers = EverGear.UIHelpers
-            if helpers and helpers.SafeGetItemInfo then
-                local _, _, liveQuality = helpers.SafeGetItemInfo(item.id)
-                quality = liveQuality
-            end
+            quality = self.GetItemQuality and self.GetItemQuality(item.id)
         end
         if quality and qualityFilter[quality] == false then return false end
     end
@@ -1386,7 +1514,7 @@ local function PassesFilterPanels(self, item, charDB, ignoreZone)
         local pvpFilter = charDB.pvpFilter or {}
         if pvpFilter.hidden and item.source.battleground then return false end
         local reputationFilter = charDB.reputationFilter or {}
-        local _, repFactionId = self:GetRepRequirement(item.source, self:GetPlayerInfo().faction)
+        local _, repFactionId = self:GetRepRequirement(item.source, (playerInfo or self:GetPlayerInfo()).faction)
         if (reputationFilter.hiddenFactions or {})[repFactionId] then return false end
         local needed = self.STANDING_IDS[item.source.standing]
         local ignoreStanding = reputationFilter.ignoreStanding
@@ -1398,7 +1526,14 @@ local function PassesFilterPanels(self, item, charDB, ignoreZone)
     -- unticked (a vendor item can have vendors in several zones).
     if not ignoreZone then
         local zoneFilter = charDB.zoneFilter or {}
-        local zones = self:GetSourceZones(item, self:GetPlayerInfo().faction)
+        -- The zones an item can come from do not change while playing; they are worked out once
+        -- per item (and faction) instead of building new tables on every refresh.
+        local faction = (playerInfo or self:GetPlayerInfo()).faction
+        local zones = item.zoneCache
+        if not zones or item.zoneCacheFaction ~= (faction or false) then
+            zones = self:GetSourceZones(item, faction)
+            item.zoneCache, item.zoneCacheFaction = zones, faction or false
+        end
         if #zones > 0 then
             local anyShown = false
             for _, zone in ipairs(zones) do
@@ -1447,6 +1582,7 @@ function EverGear:GetUpgradesForSlot(realSlotToken, equippedItemLink, options)
     end
     local isRangedSlot = (realSlotToken == "RangedSlot")
     local currentScore = ScoreItem(equippedStats, profile, equippedArmor, equippedDPS, isRangedSlot)
+    if isRangedSlot then currentScore = currentScore + RelicScore(playerInfo.classToken, charDB.spec, equippedItemId) end
     local worn = WornItemNames(self)
     local equippedName = equippedItemLink and equippedItemLink:match("%[(.-)%]")
 
@@ -1489,12 +1625,13 @@ function EverGear:GetUpgradesForSlot(realSlotToken, equippedItemLink, options)
             and IsWeaponTypeAllowed(item, playerInfo.classToken)
             and IsClassAllowed(item, playerInfo.classToken)
             and factionAllowed
-            and PassesFilterPanels(self, item, charDB, options and options.ignoreZoneFilter)
+            and PassesFilterPanels(self, item, charDB, options and options.ignoreZoneFilter, playerInfo)
             and not (tankShieldOnly and item.weaponType and item.weaponType ~= "shield" and item.weaponType ~= "offhand")
         then
             local armorValue = (item.stats and item.stats.ARMOR) or 0
             local dpsValue = (item.stats and item.stats.WEAPON_DPS) or 0
             local itemScore = ScoreItem(item.stats, profile, armorValue, dpsValue, isRangedSlot)
+            if isRangedSlot then itemScore = itemScore + RelicScore(playerInfo.classToken, charDB.spec, item.id) end
             local setDelta, setNotes = SetBonusDelta(self, profile, worn, equippedName, equippedItemId, item)
             local score = itemScore + setDelta
             if score > currentScore then
@@ -1549,10 +1686,11 @@ function EverGear:GetWearableItemsForSlot(realSlotToken, maxLevel)
             and IsWeaponTypeAllowed(item, playerInfo.classToken)
             and IsClassAllowed(item, playerInfo.classToken)
             and self:IsSourceTypeEnabled(item, sourceFilters)
-            and PassesFilterPanels(self, item, charDB)
+            and PassesFilterPanels(self, item, charDB, nil, playerInfo)
         then
             local stats = item.stats
             local score = ScoreItem(stats, profile, (stats and stats.ARMOR) or 0, (stats and stats.WEAPON_DPS) or 0, isRangedSlot)
+            if isRangedSlot then score = score + RelicScore(playerInfo.classToken, charDB.spec, item.id) end
             table.insert(results, { item = item, score = score, requiredLevel = requiredLevel })
         end
     end
@@ -1580,7 +1718,11 @@ function EverGear:ScoreItemForSlot(itemIdOrLink, realSlotToken)
         local link = type(itemIdOrLink) == "string" and itemIdOrLink or ("item:" .. itemId)
         stats, armor, dps = NormalizeLiveStats(link)
     end
-    return ScoreItem(stats, profile, armor or 0, dps or 0, realSlotToken == "RangedSlot")
+    local score = ScoreItem(stats, profile, armor or 0, dps or 0, realSlotToken == "RangedSlot")
+    if realSlotToken == "RangedSlot" then
+        score = score + RelicScore(playerInfo.classToken, self:GetCharDB().spec, itemId)
+    end
+    return score
 end
 
 -- EP score of a bare stat bundle (not an item) with the active profile, plus

@@ -22,24 +22,21 @@ local ICON = 30
 local panel = CreateFrame("Frame", "EverGearZoneUpgradesPanel", EverGear.Frame, "BackdropTemplate")
 panel:SetSize(PANEL_WIDTH, -LIST_TOP + ROWS * ROW_HEIGHT + 36)
 panel:SetPoint("TOPLEFT", EverGear.Frame, "TOPRIGHT", 8, 0)
-panel:SetBackdrop({
-    bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
-    edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
-    tile = true, tileSize = 32, edgeSize = 32,
-    insets = { left = 11, right = 12, top = 12, bottom = 11 }
-})
+EverGear.Theme.Window(panel)
 panel:EnableMouse(true)
 panel:EnableMouseWheel(true)
 panel:Hide()
 
-local title = panel:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-title:SetPoint("TOP", 0, -14)
-title:SetText("Upgrades by Zone")
-title:SetTextColor(unpack(THEME.gold))
-local close = CreateFrame("Button", nil, panel, "UIPanelCloseButton")
-close:SetPoint("TOPRIGHT", -2, -2)
+local title = panel:CreateFontString(nil, "OVERLAY")
+title:SetPoint("TOP", 0, -13)
+EverGear.Theme.Heading(title, 14)
+title:SetText("UPGRADES BY ZONE")
+local close = EverGear.Theme.CloseButton(panel)
+close:SetPoint("TOPRIGHT", -10, -8)
 
 local zoneDropdown = CreateFrame("Frame", "EverGearZoneUpgradesDropdown", panel, "UIDropDownMenuTemplate")
+
+EverGear.Theme.StyleDropdown(zoneDropdown)
 zoneDropdown:SetPoint("TOP", 0, -30)
 UIDropDownMenu_SetWidth(zoneDropdown, 220)
 
@@ -210,7 +207,7 @@ Draw = function()
         if entry then
             local item = entry.item
             H.SetIconTexture(row.iconFrame, H.SafeGetItemIcon(item.id) or "Interface\\Icons\\INV_Misc_QuestionMark")
-            local _, _, quality = H.SafeGetItemInfo(item.id)
+            local quality = H.GetItemQuality(item.id)
             local r, g, b = H.GetQualityColor(quality)
             row.iconFrame:SetBackdropBorderColor(r, g, b, 1)
             local hex = string.format("%02x%02x%02x", r * 255, g * 255, b * 255)
@@ -328,7 +325,7 @@ end
 -- Opening button: under the Filters button on the main window's right edge.
 local openButton = CreateFrame("Button", "EverGearZoneUpgradesButton", EverGear.Frame)
 openButton:SetSize(20, 20)
-openButton:SetPoint("TOPRIGHT", EverGear.Frame, "TOPRIGHT", -16, -68)
+openButton:SetPoint("TOPRIGHT", EverGear.Frame, "TOPRIGHT", -16, -(68 + (EverGear.HEADER_EXTRA or 0)))
 openButton:SetNormalTexture("Interface\\Icons\\INV_Misc_Spyglass_02")
 openButton:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
 openButton:SetScript("OnClick", function() EverGear:ToggleZoneUpgrades() end)

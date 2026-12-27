@@ -11,6 +11,7 @@ EverGear = EverGear or {}
 
 local H = EverGear.UIHelpers
 local THEME = H.THEME
+local Theme = EverGear.Theme
 
 local WANTED_WIDTH, WANTED_HEIGHT = 320, 400
 local WANTED_ROW_HEIGHT = 44
@@ -32,23 +33,18 @@ local function CreateWindow(name, width, height, titleText)
     local frame = CreateFrame("Frame", name, UIParent, "BackdropTemplate")
     frame:SetSize(width, height)
     frame:EnableMouse(true)
-    frame:SetBackdrop({
-        bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
-        edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
-        tile = true, tileSize = 32, edgeSize = 32,
-        insets = { left = 11, right = 12, top = 12, bottom = 11 }
-    })
+    Theme.Window(frame)
     frame:SetFrameStrata("HIGH")
     frame:Hide()
 
-    local title = frame:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
-    title:SetPoint("TOP", 0, -16)
-    title:SetText(titleText)
-    title:SetTextColor(unpack(THEME.gold))
+    local title = frame:CreateFontString(nil, "OVERLAY")
+    title:SetPoint("TOP", 0, -15)
+    Theme.Heading(title, 18)
+    title:SetText(string.upper(titleText))
     frame.title = title
 
-    local close = CreateFrame("Button", nil, frame, "UIPanelCloseButton")
-    close:SetPoint("TOPRIGHT", -4, -4)
+    local close = Theme.CloseButton(frame)
+    close:SetPoint("TOPRIGHT", -10, -9)
     return frame
 end
 
@@ -301,7 +297,7 @@ local function RefreshWantedWindow()
         row.acquiredButton:SetAlpha(acquired and 1 or 0.6)
 
         local item = EverGear:GetItem(entry.itemId)
-        local _, _, quality = H.SafeGetItemInfo(entry.itemId)
+        local quality = H.GetItemQuality(entry.itemId)
         local r, g, b = H.GetQualityColor(quality)
         H.SetIconTexture(row.icon, H.SafeGetItemIcon(entry.itemId) or "Interface\\Icons\\INV_Misc_QuestionMark")
         row.icon:SetBackdropBorderColor(r, g, b, 1)
@@ -327,25 +323,24 @@ wantedFrame:SetScript("OnShow", RefreshWantedWindow)
 -- ===== Gear sets window =====
 
 local setPicker = CreateFrame("Frame", "EverGearSetPicker", setsFrame, "UIDropDownMenuTemplate")
+
+EverGear.Theme.StyleDropdown(setPicker)
 setPicker:SetPoint("TOPLEFT", 4, -40)
 UIDropDownMenu_SetWidth(setPicker, 150)
 
 local function CreateSmallButton(text, width, onClick)
-    local b = CreateFrame("Button", nil, setsFrame, "UIPanelButtonTemplate")
-    b:SetSize(width, 22)
-    b:SetText(text)
-    b:SetScript("OnClick", onClick)
-    return b
+    return Theme.Button(setsFrame, text, width, onClick)
 end
 
 local newSetButton = CreateSmallButton("New", 50, function() StaticPopup_Show("EVERGEAR_NEW_SET") end)
 newSetButton:SetPoint("LEFT", setPicker, "RIGHT", -8, 2)
 if newSetButton.SetMotionScriptsWhileDisabled then newSetButton:SetMotionScriptsWhileDisabled(true) end
-newSetButton:SetScript("OnEnter", function(self)
+-- HookScript, so the button keeps its own hover look.
+newSetButton:HookScript("OnEnter", function(self)
     if self:IsEnabled() then return end
     Tooltip(self, "Gear set limit reached", "A character can have up to " .. EverGear.MAX_GEAR_SETS .. " gear sets. Delete one to make room.")
 end)
-newSetButton:SetScript("OnLeave", function() GameTooltip:Hide() end)
+newSetButton:HookScript("OnLeave", function() GameTooltip:Hide() end)
 local renameSetButton = CreateSmallButton("Rename", 64, function()
     local index = EverGear:GetActiveSetIndex()
     if index then StaticPopup_Show("EVERGEAR_RENAME_SET", nil, nil, index) end
@@ -652,30 +647,27 @@ local PICKER_DUAL_WIELD = { WARRIOR = true, ROGUE = true, HUNTER = true }
 local picker = CreateFrame("Frame", "EverGearSetItemPicker", setsFrame, "BackdropTemplate")
 picker:SetSize(PICKER_WIDTH, 122 + PICKER_ROWS * PICKER_ROW_HEIGHT)
 picker:SetPoint("TOPRIGHT", setsFrame, "TOPLEFT", -4, 0)
-picker:SetBackdrop({
-    bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
-    edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
-    tile = true, tileSize = 32, edgeSize = 32,
-    insets = { left = 11, right = 12, top = 12, bottom = 11 }
-})
+Theme.Window(picker)
 picker:EnableMouse(true)
 picker:EnableMouseWheel(true)
 picker:Hide()
 
-local pickerTitle = picker:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
-pickerTitle:SetPoint("TOP", 0, -16)
-pickerTitle:SetTextColor(unpack(THEME.gold))
-local pickerClose = CreateFrame("Button", nil, picker, "UIPanelCloseButton")
-pickerClose:SetPoint("TOPRIGHT", -4, -4)
+local pickerTitle = picker:CreateFontString(nil, "OVERLAY")
+pickerTitle:SetPoint("TOP", 0, -15)
+Theme.Heading(pickerTitle, 16)
+local pickerClose = Theme.CloseButton(picker)
+pickerClose:SetPoint("TOPRIGHT", -10, -9)
 
 local pickerSearch = CreateFrame("EditBox", "EverGearSetItemPickerSearch", picker, "InputBoxTemplate")
 pickerSearch:SetSize(PICKER_WIDTH - 48, 20)
 pickerSearch:SetPoint("TOP", 0, -42)
 pickerSearch:SetAutoFocus(false)
 pickerSearch:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
+Theme.StyleEditBox(pickerSearch)
 
 local pickerLevelCheck = CreateFrame("CheckButton", "EverGearSetItemPickerLevelCheck", picker, "UICheckButtonTemplate")
 pickerLevelCheck:SetSize(22, 22)
+Theme.StyleCheckbox(pickerLevelCheck)
 pickerLevelCheck:SetPoint("TOPLEFT", 18, -64)
 pickerLevelCheck:SetChecked(true)
 local pickerLevelLabel = picker:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
@@ -755,7 +747,7 @@ local function DrawPickerRows()
         row:SetShown(entry ~= nil)
         if entry then
             H.SetIconTexture(row, H.SafeGetItemIcon(entry.id) or "Interface\\Icons\\INV_Misc_QuestionMark")
-            local quality = entry.quality or select(3, H.SafeGetItemInfo(entry.id))
+            local quality = entry.quality or H.GetItemQuality(entry.id)
             local r, g, b = H.GetQualityColor(quality)
             row.name:SetText((entry.id == current and "> " or "") .. entry.name)
             row.name:SetTextColor(r, g, b)
@@ -1045,7 +1037,7 @@ local function RefreshSetsWindow()
         local itemId = set and set.slots[slotToken]
         btn.itemId = itemId
         if itemId then
-            local _, _, quality = H.SafeGetItemInfo(itemId)
+            local quality = H.GetItemQuality(itemId)
             local r, g, b = H.GetQualityColor(quality)
             local acquired = EverGear:IsAcquired(itemId)
             H.SetIconTexture(btn, H.SafeGetItemIcon(itemId) or "Interface\\Icons\\INV_Misc_QuestionMark")
@@ -1057,7 +1049,7 @@ local function RefreshSetsWindow()
             H.SetIconTexture(btn, EverGear.EMPTY_SLOT_TEXTURES[slotToken])
             btn.icon:SetDesaturated(false)
             btn.icon:SetAlpha(0.4)
-            btn:SetBackdropBorderColor(0.6, 0.56, 0.42, 1)
+            btn:SetBackdropBorderColor(unpack(Theme.colors.iconBorder))
             btn.check:Hide()
         end
     end
@@ -1093,20 +1085,15 @@ setTextPopup:SetSize(400, 300)
 setTextPopup:SetPoint("CENTER")
 setTextPopup:SetFrameStrata("DIALOG")
 setTextPopup:EnableMouse(true)
-setTextPopup:SetBackdrop({
-    bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
-    edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
-    tile = true, tileSize = 32, edgeSize = 32,
-    insets = { left = 11, right = 12, top = 12, bottom = 11 }
-})
+Theme.Window(setTextPopup)
 setTextPopup:Hide()
 tinsert(UISpecialFrames, "EverGearSetTextPopup")  -- Escape closes it
 
-local setTextTitle = setTextPopup:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+local setTextTitle = setTextPopup:CreateFontString(nil, "OVERLAY")
 setTextTitle:SetPoint("TOP", 0, -16)
-setTextTitle:SetTextColor(unpack(THEME.gold))
-local setTextClose = CreateFrame("Button", nil, setTextPopup, "UIPanelCloseButton")
-setTextClose:SetPoint("TOPRIGHT", -4, -4)
+Theme.Heading(setTextTitle, 14)
+local setTextClose = Theme.CloseButton(setTextPopup)
+setTextClose:SetPoint("TOPRIGHT", -10, -9)
 
 local setTextHint = setTextPopup:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 setTextHint:SetPoint("TOP", setTextTitle, "BOTTOM", 0, -8)
@@ -1116,10 +1103,10 @@ setTextHint:SetTextColor(unpack(THEME.parchment))
 local setTextPanel = CreateFrame("Frame", nil, setTextPopup, "BackdropTemplate")
 setTextPanel:SetSize(360, 170)
 setTextPanel:SetPoint("TOP", setTextHint, "BOTTOM", 0, -8)
-setTextPanel:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = 1 })
-setTextPanel:SetBackdropColor(0, 0, 0, 0.6)
-setTextPanel:SetBackdropBorderColor(0.6, 0.56, 0.42, 1)
+Theme.Inset(setTextPanel)
+setTextPanel:SetBackdropBorderColor(unpack(Theme.colors.border))
 local setTextScroll = CreateFrame("ScrollFrame", "EverGearSetTextScroll", setTextPanel, "UIPanelScrollFrameTemplate")
+EverGear.Theme.StyleScrollBar(setTextScroll)
 setTextScroll:SetPoint("TOPLEFT", 6, -6)
 setTextScroll:SetPoint("BOTTOMRIGHT", -26, 6)
 local setTextBox = CreateFrame("EditBox", "EverGearSetTextBox", setTextScroll)
@@ -1135,8 +1122,7 @@ setTextError:SetPoint("TOP", setTextPanel, "BOTTOM", 0, -6)
 setTextError:SetWidth(360)
 setTextError:SetTextColor(1, 0.3, 0.3)
 
-local setTextAction = CreateFrame("Button", "EverGearSetTextAction", setTextPopup, "UIPanelButtonTemplate")
-setTextAction:SetSize(100, 22)
+local setTextAction = Theme.Button(setTextPopup, "", 100, nil, "primary", "EverGearSetTextAction")
 setTextAction:SetPoint("BOTTOM", 0, 16)
 
 -- Export: read-only in effect (an edit snaps back) but still selectable, so
@@ -1150,8 +1136,8 @@ setTextBox:SetScript("OnTextChanged", function(self, userInput)
 end)
 
 -- Export format switch (its label names the format shown): sixtyupgrades.com's, or wowsims'.
-local setTextFormat = CreateFrame("Button", "EverGearSetTextFormat", setTextPopup, "UIPanelButtonTemplate")
-setTextFormat:SetSize(120, 22)
+local setTextFormat = Theme.Button(setTextPopup, "", 120, nil, nil, "EverGearSetTextFormat")
+setTextFormat:SetCaps(false)   -- shows a site's own spelling, "sixtyupgrades"
 setTextFormat:SetPoint("BOTTOMRIGHT", -20, 16)
 setTextFormat:Hide()
 local exportSimFormat = false
@@ -1274,12 +1260,30 @@ end
 -- Icons and quality colors for items the client hadn't cached yet arrive later.
 local cacheWatcher = CreateFrame("Frame")
 cacheWatcher:RegisterEvent("GET_ITEM_INFO_RECEIVED")
+local cacheRefreshPending, cacheArrived = false, {}
 cacheWatcher:SetScript("OnEvent", function(_, _, itemId)
-    if wantedFrame:IsShown() then RefreshWantedWindow() end
-    if setsFrame:IsShown() then
-        -- An item the model couldn't put on before it was cached: redress.
-        if ActiveSetHasItem(itemId) then dressedSetKey = nil end
-        RefreshSetsWindow()
+    if not (wantedFrame:IsShown() or setsFrame:IsShown()) then return end
+    cacheArrived[itemId] = true
+    if cacheRefreshPending then return end
+    local function run()
+        cacheRefreshPending = false
+        local arrived = cacheArrived
+        cacheArrived = {}
+        if wantedFrame:IsShown() then RefreshWantedWindow() end
+        if setsFrame:IsShown() then
+            -- An item the model couldn't put on before it was cached: redress.
+            for id in pairs(arrived) do
+                if ActiveSetHasItem(id) then dressedSetKey = nil break end
+            end
+            RefreshSetsWindow()
+        end
+    end
+    -- One refresh for a burst of answers (see the main window's watcher).
+    if C_Timer and C_Timer.After then
+        cacheRefreshPending = true
+        C_Timer.After(0.5, run)
+    else
+        run()
     end
 end)
 
