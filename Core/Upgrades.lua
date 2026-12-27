@@ -1047,6 +1047,14 @@ local function ScanWeaponRangeFromLink(itemLink)
                 if spd then speed = tonumber(spd) end
             end
         end
+        -- The weapon speed is in the tooltip's right-hand column ("1 - 3 Damage" on the left,
+        -- "Speed 1.90" on the right), so reading only the left column never found it.
+        if not speed then
+            local rightLine = _G["EverGear_ScanTooltipTextRight" .. i]
+            local rightText = rightLine and rightLine:GetText()
+            local spd = rightText and rightText:match("^Speed ([%d%.]+)$")
+            if spd then speed = tonumber(spd) end
+        end
     end
     return damageText, speed
 end
