@@ -82,6 +82,13 @@ function EverGear.ParseEquipText(text)
     if v then return { { "CRIT_CHANCE", tonumber(v) } } end
     v = t:match("^%+(%d+) weapon damage%.?$")
     if v then return { { "WEAPON_DAMAGE_BONUS", tonumber(v) } } end
+    -- "Melee attacks with this weapon deal 41 Frost damage." (or "19 to 30"): extra damage
+    -- on every hit, scored like +N weapon damage (the average of a range). Only the
+    -- always-on line; "Chance on hit" procs stay unscored.
+    v = t:match("^melee attacks with this weapon deal (%d+) %a+ damage%.?$")
+    if v then return { { "WEAPON_DAMAGE_BONUS", tonumber(v) } } end
+    local lo, hi = t:match("^melee attacks with this weapon deal (%d+) to (%d+) %a+ damage%.?$")
+    if lo then return { { "WEAPON_DAMAGE_BONUS", (tonumber(lo) + tonumber(hi)) / 2 } } end
     for _, school in ipairs(SCHOOLS) do
         v = t:match("^increases damage done by " .. school:lower() .. " spells and effects by up to (%d+)%.?$")
         if v then return { { SCHOOL_UPPER[school] .. "_DAMAGE", tonumber(v) } } end
