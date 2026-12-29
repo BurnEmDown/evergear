@@ -1,5 +1,28 @@
 # Changelog
 
+## [1.1.0] - 2026-12-29
+
+### Added
+- 97 more items that were missing from the addon: 23 from Blackrock
+  Depths, 28 from the Temple of Atal'Hakkar, 14 from Razorfen Downs,
+  11 from Uldaman, and 21 from Scholomance, Dire Maul, Blackrock
+  Spire, Stratholme and Zul'Farrak.
+
+### Changed
+- Corrected stats, levels and drop sources on many of those items
+  and on a few others, for example Stone of the Earth, Warrior's
+  Embrace, Blade of Reckoning, Tome of the Lost, Funeral Pyre
+  Vestment and Shriveled Heart. Six Dire Maul items moved from the
+  East wing to the West wing.
+- Rune of the Guard Captain, Cleansed Vilebranch Medallion and Jewel
+  of the Guard Captain now count their Attack Power and Spell Power
+  in suggestions.
+
+### Fixed
+- Weapons that deal extra damage on every hit are now scored for it.
+  Iceblade Hacker was scored without its 41 Frost damage and had
+  hundreds of weaker weapons suggested as upgrades.
+
 ## [1.0.0] - 2026-12-27
 
 ### Added
