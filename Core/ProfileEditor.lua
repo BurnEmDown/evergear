@@ -468,6 +468,24 @@ end
 
 -- ===== New / Duplicate / Rename / Delete popups =====
 
+-- Presses a StaticPopup's first button (the accept one). The game's newer popup frames no
+-- longer expose it as popup.button1, so Enter in the name box failed with "attempt to index
+-- field 'button1' (a nil value)". Tries every place the button has lived; with none found it
+-- runs the dialog's OnAccept and closes, which is what pressing the button does.
+function EverGear.ClickPopupAccept(popup)
+    local button = popup.button1 or popup.Button1
+        or (popup.ButtonContainer and popup.ButtonContainer.Button1)
+        or (popup.Buttons and popup.Buttons[1])
+    if button and button.Click then
+        button:Click()
+        return
+    end
+    local dialog = popup.which and StaticPopupDialogs[popup.which]
+    if dialog and dialog.OnAccept then
+        if not dialog.OnAccept(popup, popup.data, popup.data2) then popup:Hide() end
+    end
+end
+
 StaticPopupDialogs["EVERGEAR_NEW_PROFILE"] = {
     text = "New EP profile name:",
     button1 = "Create",
@@ -494,7 +512,7 @@ StaticPopupDialogs["EVERGEAR_NEW_PROFILE"] = {
         if EverGear.RefreshProfileDropdown then EverGear.RefreshProfileDropdown() end
         ActivateIfCurrentSpec(editorClassToken, editorSpecName, id)
     end,
-    EditBoxOnEnterPressed = function(self) self:GetParent().button1:Click() end,
+    EditBoxOnEnterPressed = function(self) EverGear.ClickPopupAccept(self:GetParent()) end,
     timeout = 0, whileDead = true, hideOnEscape = true,
 }
 
@@ -530,7 +548,7 @@ StaticPopupDialogs["EVERGEAR_DUPLICATE_PROFILE"] = {
         if EverGear.RefreshProfileDropdown then EverGear.RefreshProfileDropdown() end
         ActivateIfCurrentSpec(editorClassToken, editorSpecName, id)
     end,
-    EditBoxOnEnterPressed = function(self) self:GetParent().button1:Click() end,
+    EditBoxOnEnterPressed = function(self) EverGear.ClickPopupAccept(self:GetParent()) end,
     timeout = 0, whileDead = true, hideOnEscape = true,
 }
 
@@ -561,7 +579,7 @@ StaticPopupDialogs["EVERGEAR_RENAME_PROFILE"] = {
         RefreshProfileList()
         if EverGear.RefreshProfileDropdown then EverGear.RefreshProfileDropdown() end
     end,
-    EditBoxOnEnterPressed = function(self) self:GetParent().button1:Click() end,
+    EditBoxOnEnterPressed = function(self) EverGear.ClickPopupAccept(self:GetParent()) end,
     timeout = 0, whileDead = true, hideOnEscape = true,
 }
 
@@ -920,7 +938,7 @@ StaticPopupDialogs["EVERGEAR_IMPORT_NAME_COLLISION"] = {
         pendingImportWeights = nil
     end,
     OnCancel = function() pendingImportWeights = nil end,
-    EditBoxOnEnterPressed = function(self) self:GetParent().button1:Click() end,
+    EditBoxOnEnterPressed = function(self) EverGear.ClickPopupAccept(self:GetParent()) end,
     timeout = 0, whileDead = true, hideOnEscape = true,
 }
 
