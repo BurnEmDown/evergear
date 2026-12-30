@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1] - 2026-12-30
+
+### Fixed
+- Pressing Enter in the name box when creating, duplicating, renaming
+  or importing an EP Profile showed an error instead of confirming
+  the name.
+
 ## [1.1.0] - 2026-12-29
 
 ### Added
